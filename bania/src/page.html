@@ -11,7 +11,7 @@
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.pr span{font-size:16px}
 .facts{position:absolute;inset:auto 0 0;margin:0;padding:0 var(--gut) 28px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 36px;font-size:16px}
-.facts li:last-child{margin-left:auto}
+.facts{align-items:center}.facts a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}.facts .z{font-size:clamp(26px,2.1vw,34px)}.facts a:hover{color:var(--brass-l)}.facts svg{width:30px;height:30px;flex:none}.facts .metro{font-weight:600;font-size:18px;border-bottom:0}.facts li:last-child{margin-left:auto}
 @media (max-width:760px),(orientation:portrait) and (max-width:1100px){
  .hero{min-height:max(100svh,640px)}
  .stage{width:max(100vw,64.29svh,425px);aspect-ratio:9/14}
@@ -20,7 +20,7 @@
  .shade{background:linear-gradient(180deg,rgb(20 17 15/.93) 0,rgb(20 17 15/.84) 34%,transparent 60%),linear-gradient(0deg,rgb(20 17 15) 76px,rgb(20 17 15/.8) 130px,transparent 27%)}
  .copy{align-self:start;max-width:none;padding:84px var(--gut) 0;gap:14px}
 }
-@media(max-width:760px){.facts{padding-bottom:84px;font-size:15px;gap:2px 18px}.facts li:last-child{margin:0;flex-basis:100%}}
+@media(max-width:760px){.facts{padding-bottom:82px;font-size:15px;gap:0 14px}.facts li:last-child{margin:0 0 0 auto}.facts .z{font-size:22px}.facts svg{width:26px;height:26px}.facts .metro{font-size:16px;gap:7px}}
 @media(max-height:680px) and (min-width:761px){.copy{padding:88px var(--gut) 76px;gap:16px}h1{font-size:min(64px,10.5vh)}}
 @media(max-width:760px){h1{font-size:clamp(42px,12.7vw,62px)}}
 @media(min-width:761px) and (max-width:900px){.facts{justify-content:space-between;gap:6px 20px;font-size:15px}.facts li:last-child{margin:0}}
@@ -33,47 +33,51 @@
 <div class="copy"><h1 data-t="h1">Лазні на&nbsp;дровах на&nbsp;березі&nbsp;Дніпра у&nbsp;Києві</h1>
 <p class="lead" data-t="lead">Гаряча пара, крижана ополонка і ваш окремий будиночок на&nbsp;воді.</p>
 <div class="pr"><p class="price" data-t="price">від 1100 грн/год</p><span data-t="per">за всю лазню, а не з людини</span></div>
-<div class="cta"><button type="button" class="btn hot" data-soon data-t="book">Забронювати</button><a class="btn ghost" style="text-decoration:none" href="#lazni" data-t="pick">Обрати лазню</a></div></div>
-<ul class="facts"><li data-t="f.0">4 приватні лазні</li><li data-t="f.1">до 12 гостей</li><li data-t="f.2">щодня 8:00–24:00</li><li data-t="where">Осокорки, біля метро Славутич</li></ul>
+<div class="cta"><button type="button" class="btn hot" data-cart data-t="book">Забронювати</button><a class="btn ghost" style="text-decoration:none" href="#lazni" data-t="pick">Обрати лазню</a></div></div>
+<ul class="facts"><li><a class="z" href="#lazni" data-t="f.0">4 приватні лазні</a></li><li class="z" data-t="f.1">24/7</li><li><a class="metro" data-a="wa" href="https://www.google.com/maps/dir/?api=1&amp;origin=%D1%81%D1%82%D0%B0%D0%BD%D1%86%D1%96%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A1%D0%BB%D0%B0%D0%B2%D1%83%D1%82%D0%B8%D1%87%2C%20%D0%9A%D0%B8%D1%97%D0%B2&amp;destination=50.3992739,30.6000305&amp;travelmode=walking" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1f9d4d"/><path d="M7.500 23 11 8.800l5 9.600 5-9.600L24.500 23" fill="none" stroke="#fff" stroke-width="3.400" stroke-linejoin="miter" stroke-miterlimit="6"/></svg><span data-t="where">Славутич</span></a></li></ul>
 </div>
 <section id="lazni"><h2 class="rise" data-t="b.h">Оберіть свою лазню</h2><p class="lead rise" data-t="b.p"></p>
 <form class="pickr rise"><fieldset><legend data-t="b.g">Скільки вас</legend><div class="step"><button type="button" id="less" data-l="b.less">−</button><output id="guests" aria-live="polite">4</output><button type="button" id="more" data-l="b.more">+</button></div></fieldset>
 <fieldset><legend data-t="b.d">Коли</legend><div class="seg"><label><input type="radio" name="day" value="wd" checked><span data-t="b.wd">Будні</span></label><label><input type="radio" name="day" value="we"><span data-t="b.we">Вихідні</span></label></div></fieldset><p class="big" aria-live="polite"></p></form>
-<ul class="baths"></ul><p class="note" data-t="b.note"></p></section>
-<section class="river light"><div class="view"><img class="pic winter off" src="img/cold-split.webp" alt="" loading="lazy" style="object-position:82% 60%"><img class="pic summer" src="img/summer.webp" alt="" loading="lazy" style="object-position:42% 78%"></div>
-<div class="box"><h2 class="rise" data-t="w.h">З парної просто в Дніпро</h2><div class="rise"><p id="season" aria-live="polite"></p><div class="seg" role="group"><label><input type="radio" name="season" value="s" checked><span data-t="w.s">Літо</span></label><label><input type="radio" name="season" value="z"><span data-t="w.z">Зима</span></label></div></div></div></section>
-<section id="posluhy" class="serv"><div class="ph"><img class="pic" src="img/still.webp" alt="" loading="lazy"></div><div class="tx"><h2 class="rise" data-t="s.h">Паріння, віники і мангал</h2><p class="lead rise" data-t="s.p"></p><ul class="plist"></ul></div></section>
+<ul class="baths"></ul></section>
+<section id="posluhy" class="serv"><div class="ph"><img class="pic" src="img/still.webp" alt="" loading="lazy"></div><div class="tx"><h2 class="rise" data-t="s.h">Паріння, віники і мангал</h2><p class="lead rise" data-t="s.p"></p><ul class="plist"></ul><button type="button" class="btn hot tocart" data-cart></button></div></section>
 <section class="occ"><h2 class="rise" data-t="e.h">Привід зібратися</h2><ul></ul></section>
-<section id="vidguky" class="light"><h2 class="rise" data-t="r.h">Що кажуть гості</h2><p class="gg" data-t="r.g"></p><div class="rev"></div><a class="all" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener" data-t="r.a">Усі відгуки на Google Maps</a></section>
+<section id="vidguky" class="light"><h2 class="rise" data-t="r.h">Що кажуть гості</h2><a class="gg" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener"></a><div class="rev"></div><a class="all" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener" data-t="r.a">Усі відгуки на Google Maps</a></section>
+<div id="way" class="way"><div class="scr"><div class="cv"></div><p class="cap" aria-live="polite"></p><button type="button" class="btn hot go"></button></div><ol class="steps"></ol><p class="sm"></p><a class="all" target="_blank" rel="noopener"></a></div>
 <section class="faq light"><h2 class="rise" data-t="q.h">Часті запитання</h2><div class="qs"></div></section>
 <section id="kontakty" class="cont"><div><h2 class="rise" data-t="c.h">Чекаємо на Осокорках</h2><address><span data-t="c.a"></span><span data-t="c.m"></span><span data-t="c.t"></span></address><a class="ph1" href="tel:+380972327080">+38 097 232 70 80</a><a class="ph1" href="tel:+380502327080">+38 050 232 70 80</a>
 <div class="cta2"><a class="btn hot" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.3992739,30.6000305" target="_blank" rel="noopener" data-t="c.go">Прокласти маршрут</a><a class="btn ghost" style="text-decoration:none" href="viber://chat?number=%2B380972327080" data-t="c.v">Написати у Viber</a></div></div>
-<div class="map"><img class="pic" id="mapbg" alt="" loading="lazy" style="object-position:30% 50%"><button type="button" class="btn ghost" id="map" data-t="c.map">Показати карту</button></div></section>
+<div class="map"><img class="pic" id="mapbg" src="img/cold-split.webp" alt="" loading="lazy" style="object-position:30% 50%"><button type="button" class="btn ghost" id="map" data-t="c.map">Показати карту</button></div></section>
 </main>
 <footer class="foot"><span class="z" data-t="end">З легкою парою!</span><span data-t="mock">Макет головної сторінки</span></footer>
 <i id="i-prytulok" hidden data-src="img/prytulok.webp"></i><i id="i-silver" hidden data-src="img/silver.webp"></i><i id="i-mayachok" hidden data-src="img/mayachok.webp"></i><i id="i-bilyi" hidden data-src="img/bilyi.webp"></i>
 <!--BAR-->
+<dialog class="cartd" aria-labelledby="ch"><div class="chd"><h2 id="ch"></h2><button type="button" class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="cb"></div><div class="cf"></div></dialog>
+<dialog class="view3" aria-labelledby="vh"><div class="cv"></div><div class="vt"><h2 id="vh"></h2><button type="button" class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p class="vl" role="status"></p>
+<div class="vb"><div class="seg rooms"><label><input type="radio" name="room" value="outside" checked><span></span></label><label><input type="radio" name="room" value="steam"><span></span></label><label><input type="radio" name="room" value="lounge"><span></span></label></div><div class="ppl"><span class="pl"></span><div class="step"><button type="button" class="pm">−</button><output aria-live="polite"></output><button type="button" class="pp">+</button></div></div><button type="button" class="btn ghost sp"></button><button type="button" class="btn ghost bu"></button><button type="button" class="btn hot tk"></button><p class="vn"></p></div></dialog>
 <script>/*TEXT*/
 document.documentElement.classList.add('js');
-const day=()=>document.querySelector('[name=day]:checked').value;let guests=4;
+const day=()=>document.querySelector('[name=day]:checked').value;let guests=4,tt;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const GLOGO='<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-2.800-.4-4.100H24v7.500h12c-.2 2-1.500 5-4.500 7l6.900 5.400C42.500 36.500 45 31 45 24.500"/><path fill="#34A853" d="M24 46c6 0 11-2 14.600-5.300L31.600 35c-1.900 1.300-4.400 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.200l-7.200 5.500C7.900 41 15.400 46 24 46"/><path fill="#FBBC05" d="M11.500 28a13 13 0 0 1 0-8.400l-7.200-5.600a22 22 0 0 0 0 19.600z"/><path fill="#EA4335" d="M24 10.500c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.200 30 2 24 2 15.400 2 7.900 7 4.300 14l7.200 5.600c1.800-5.300 6.700-9.100 12.500-9.100"/></svg>',STARS='<svg class="stars" viewBox="0 0 120 24" aria-hidden="true"><path fill="#fbbc04" d="'+[0,24,48,72,96].map(x=>`M${x+12} 2.500l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800-6.100-3.400-6.100 3.400 1.400-6.800-5.100-4.700 6.900-.8z`).join('')+'"/></svg>',CUBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.800 20 7.300v9.400l-8 4.500-8-4.500V7.300zM4 7.300l8 4.600 8-4.600M12 11.900v9.300"/></svg>';
 function pickBath(){const t=L().b;$('#guests').textContent=guests;$('#less').disabled=guests<=1;$('#more').disabled=guests>=12;$('.big').textContent=guests>=12?t.big:'';
  $$('.bath').forEach((li,i)=>{const b=BATHS[i],ok=guests<=b.max,p=b[day()];li.classList.toggle('no',!ok);$('.cost',li).firstChild.data=p+' ';$('.cost small',li).textContent=t.hr;$('.each',li).textContent=ok?t.each(Math.round(p/guests)):t.no(b.max)})}
-function season(){const z=$('[name=season]:checked').value==='z',t=L().w;$('.winter').classList.toggle('off',!z);$('.summer').classList.toggle('off',z);$('#season').textContent=z?t.zt:t.st;$('.winter').alt=z?t.zs:'';$('.summer').alt=z?'':t.ss}
 function lists(){const t=L();$$('[data-l]').forEach(e=>e.setAttribute('aria-label',e.dataset.l.split('.').reduce((o,k)=>o[k],t)));
- if(!$('.bath'))BATHS.forEach(b=>{const li=el('li','bath'),f=el('figure'),im=new Image();im.src=$('#i-'+b.id).dataset.src;im.loading='lazy';im.width=im.height=900;im.alt='';f.append(im,el('h3'),el('figcaption'));const d=el('div','in'),c=el('div','cost','');c.append('0 ',el('small'));const k=el('button','btn hot');k.type='button';k.dataset.soon='';d.append(c,el('div','each'),el('p'),k);li.append(f,d);$('.baths').append(li)});
- $$('.bath').forEach((li,i)=>{$('h3',li).textContent=t.b.i[i][0];$('p',li).textContent=t.b.i[i][1]+' '+t.b.max(BATHS[i].max).replace(/^./,c=>c.toUpperCase())+'.';$('figcaption',li).textContent=t.b.pic;$('.btn',li).textContent=t.book;$('.btn',li).setAttribute('aria-label',t.book+': '+t.b.i[i][0].replace('\u00ad',''))});
- $('.plist').replaceChildren(...t.s.i.map((n,i)=>{const li=el('li');li.append(el('span','',n),el('b','',(i===5?t.s.from:'')+PRICES[i]+t.s.cur));return li}));
+ if(!$('.bath'))BATHS.forEach((b,i)=>{const li=el('li','bath'),f=el('button','pic3'),im=new Image();f.type='button';f.dataset.see=i;im.src=$('#i-'+b.id).dataset.src;im.loading='lazy';im.width=800;im.height=600;im.alt='';const s=el('span','see');s.innerHTML=CUBE;s.append(el('span'));f.append(im,s);const d=el('div','in'),c=el('div','cost','');c.append('0 ',el('small'));const k=el('button','btn hot');k.type='button';k.dataset.take=i;d.append(el('h3'),c,el('div','each'),el('p'),k);li.append(f,d);$('.baths').append(li)});
+ $$('.bath').forEach((li,i)=>{const n=t.b.i[i][0];$('h3',li).textContent=n;$('p',li).textContent=t.b.i[i][1]+' '+t.b.max(BATHS[i].max).replace(/^./,c=>c.toUpperCase())+'.';$('.see span',li).textContent=t.v.see;$('.pic3',li).setAttribute('aria-label',n.replace('\u00ad','')+': '+t.v.see);$('.btn',li).textContent=t.book;$('.btn',li).setAttribute('aria-label',t.book+': '+n.replace('\u00ad',''))});
+ if(!$('.plist li'))$('.plist').append(...PRICES.map((p,i)=>{const li=el('li');li.append(el('span'),el('b'),el('div','qty'));return li}));
+ $$('.plist li').forEach((li,i)=>{$('span',li).textContent=t.s.i[i];$('b',li).textContent=(i===5?t.s.from:'')+PRICES[i]+t.s.cur});
  $('.occ ul').replaceChildren(...t.e.i.map(([a,b])=>{const li=el('li');li.append(el('h3','',a),el('p','',b));return li}));
- const q=r=>{const b=el('blockquote');b.append(el('p','',r[document.documentElement.lang]),el('footer','',r.n+', Google'+(t.r.tr||'')));return b},one=q(REVIEWS[0]),two=el('div','two');one.className='one';two.append(q(REVIEWS[1]),q(REVIEWS[2]));$('.rev').replaceChildren(one,two);
- $('.qs').replaceChildren(...t.q.i.map(([a,b],i)=>{const d=el('details');d.open=!i;d.append(el('summary','',a),el('p','',b));return d}));
- pickBath();season()}
+ $('.gg').innerHTML=GLOGO+STARS;$('.gg').append(el('span','',t.r.g));
+ $('.rev').replaceChildren(...REVIEWS.map((r,i)=>{const a=el('a','gcard');a.href='https://maps.google.com/?cid=12659498005558091542';a.target='_blank';a.rel='noopener';const h=el('span','who'),av=el('span','av',r.n[0]);av.style.background=['#1a73e8','#00897b','#a142f4'][i];av.setAttribute('aria-hidden','true');const nm=el('span');nm.append(el('b','',r.n));const st=el('span','st');st.innerHTML=STARS;st.setAttribute('role','img');st.setAttribute('aria-label',t.r.st);nm.append(st);h.append(av,nm);h.insertAdjacentHTML('beforeend',GLOGO);const f=el('span','more',t.r.c);a.append(h,el('span','say',r[document.documentElement.lang]));if(t.r.tr)a.append(el('span','tr',t.r.tr));a.append(f);return a}));
+ const op=$$('.qs details').map(d=>d.open);if(!$('.qs details'))$('.qs').append(...t.q.i.map((_,i)=>{const d=el('details');d.open=!i;d.append(el('summary'),el('p'));if(!i)d.append($('#way'));return d}));$$('.qs details').forEach((d,i)=>{$('summary',d).textContent=t.q.i[i][0];$('p',d).textContent=t.q.i[i][1]});wayUI();viewUI();
+ pickBath();cartUI()}
 /*COMMON*/
-$('#less').onclick=()=>{guests--;pickBath()};$('#more').onclick=()=>{guests++;pickBath()};
-$$('[name=day]').forEach(e=>e.onchange=pickBath);$$('[name=season]').forEach(e=>e.onchange=season);
+$('#less').onclick=()=>{guests--;setG(guests)};$('#more').onclick=()=>{guests++;setG(guests)};
+$$('[name=day]').forEach(e=>e.onchange=()=>{pickBath();cartUI()});/*SHOP*/
+
 setLang(T[store.get()]?store.get():'uk');
-let tt;document.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){$('.toast').textContent=L().soon;clearTimeout(tt);tt=setTimeout(()=>$('.toast').textContent='',6000)}});
-$('#mapbg').src=$('.winter').src;
+document.addEventListener('click',e=>{if(e.target.closest('[data-soon]'))say(L().soon)});
 $('#map').onclick=e=>{const f=el('iframe');f.src='https://maps.google.com/maps?cid=12659498005558091542&z=14&output=embed&hl='+document.documentElement.lang;f.title=L().c.mt;f.referrerPolicy='no-referrer-when-downgrade';$('.map').append(f);e.currentTarget.remove()};
 const mb=$('.menu'),nv=$('.nav'),menu=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))};
 mb.onclick=()=>menu(!nv.classList.contains('open'));nv.onclick=e=>{if(e.target.closest('a'))menu(false)};document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
@@ -86,3 +90,4 @@ atmosphere($('.fx'),m?[{img:s,n:11,x:.62,y:.5,w:.3,r:.1,v:.035,drift:.1,life:9,o
  :[{img:s,n:13,x:.77,y:.36,w:.16,r:.06,v:.014,drift:-.2,life:9,o:.32},{img:s,n:8,x:.6,y:.95,w:.9,r:.17,v:.016,drift:.14,life:15,o:.34}],
  ()=>m?{x:.66,y:.6,w:.2,h:.05}:{x:.77,y:.66,w:.1,h:.09});}
 </script>
+<!--PACKS-->
