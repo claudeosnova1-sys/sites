@@ -1,0 +1,67 @@
+<style>
+body{background:var(--river)}
+.hero{min-height:100svh;display:grid;grid-template-rows:minmax(300px,1fr) auto}
+.split{position:relative;overflow:hidden;--x:50%;touch-action:pan-y;user-select:none;cursor:ew-resize;background:var(--coal)}
+.side{position:absolute;inset:0}
+.side.h{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.side .pic{object-position:100% 60%}
+/* парная зеркально: печь остаётся на видимой половине */
+.side.h .pic{transform:scaleX(-1);object-position:100% 78%}
+.fire{position:absolute;opacity:0}.fire.live{opacity:1;background:radial-gradient(90% 80% at 50% 100%,#6a2208,#1c0a04 75%)}
+.top{position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgb(20 17 15/.8),transparent);pointer-events:none}
+.div{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:var(--steam)}
+.knob{position:absolute;left:50%;top:58%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:0;padding:0;background:var(--steam);color:var(--coal);display:grid;place-items:center;cursor:ew-resize;box-shadow:0 8px 26px rgb(0 0 0/.45);touch-action:none}
+.knob svg{width:34px}
+.tag{position:absolute;bottom:22px;font:500 clamp(24px,2.6vw,40px)/1 Lora,Georgia,serif;text-shadow:0 2px 18px rgb(0 0 0/.75);pointer-events:none;transition:opacity .2s}.tag.off{opacity:0}
+.tag.h{left:var(--gut)}.tag.c{right:var(--gut)}
+.copy{background:var(--river);padding:clamp(24px,3vw,44px) var(--gut) clamp(24px,2.6vw,38px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(32px,6vw,110px);align-items:end}
+h1{font-size:clamp(34px,3.9vw,60px)}
+.l,.r{display:grid;gap:16px;justify-items:start}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.pr span{font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{grid-column:1/-1;margin:0;padding:16px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:16px;border-top:1px solid rgb(243 238 230/.22)}
+.facts li:last-child{margin-left:auto}
+@media(max-width:760px){
+ .hero{padding-bottom:76px;grid-template-rows:minmax(280px,1fr) auto}
+ .side .pic{object-position:100% 70%}.side.h .pic{object-position:100% 66%}
+ .copy{grid-template-columns:1fr;gap:12px;padding-block:20px 16px}h1{font-size:clamp(28px,8.2vw,36px)}.l,.r{gap:10px}
+ .lead{font-size:16px}.facts{font-size:15px;padding-top:10px;gap:2px 16px}.facts li:last-child{margin:0;flex-basis:100%}
+ .tag{bottom:14px}.knob{width:56px;height:56px;top:54%}.bar{background:var(--river)}
+}
+@media(max-height:680px) and (min-width:761px){.hero{grid-template-rows:minmax(240px,1fr) auto}.copy{padding-block:18px 14px;gap:10px 60px}h1{font-size:34px}.l,.r{gap:8px}.lead{font-size:16px}.btn{min-height:48px}.facts{padding-top:10px}}
+@media(max-width:760px) and (max-height:700px){.hero{grid-template-rows:minmax(190px,1fr) auto}.copy{gap:8px;padding-block:14px 8px}h1{font-size:26px}.l,.r{gap:6px}.facts{gap:0 14px;font-size:14px;padding-top:8px}}
+</style>
+<!--HEAD-->
+<main id="main" class="hero">
+<div class="split"><div class="side c"><picture><source media="(max-width:760px)" srcset="img/cold-tall.webp"><img class="pic" src="img/cold-split.webp" alt="" fetchpriority="high"></picture><canvas class="fx" aria-hidden="true"></canvas></div>
+<div class="side h"><picture><source media="(max-width:760px)" srcset="img/hot-tall.webp"><img class="pic" src="img/hot-wide.webp" alt="" fetchpriority="high"></picture><canvas class="fire" aria-hidden="true"></canvas><canvas class="fx" aria-hidden="true"></canvas></div>
+<div class="top"></div><span class="tag h" data-t="hot">Парна</span><span class="tag c" data-t="cold">Ополонка</span>
+<div class="div"><button type="button" class="knob" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-a="drag" aria-label="Межа між парною та ополонкою"><svg viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 3 8l6 6M25 2l6 6-6 6"/></svg></button></div></div>
+<div class="copy"><div class="l"><h1 data-t="h1">Лазні на&nbsp;дровах на&nbsp;березі Дніпра у&nbsp;Києві</h1><p class="lead" data-t="lead">Гаряча пара, крижана ополонка і ваш окремий будиночок на&nbsp;воді.</p></div>
+<div class="r"><div class="pr"><p class="price" data-t="price">від 1100 грн/год</p><span data-t="per">за всю лазню, а не з людини</span></div>
+<div class="cta"><button type="button" class="btn hot" data-soon data-t="book">Забронювати</button><button type="button" class="btn ghost" data-soon data-t="pick">Обрати лазню</button></div></div>
+<ul class="facts"><li data-t="f.0">4 приватні лазні</li><li data-t="f.1">до 12 гостей</li><li data-t="f.2">щодня 8:00–24:00</li><li data-t="where">Осокорки, біля метро Славутич</li></ul></div>
+</main>
+<!--BAR-->
+<script>/*COMMON*/
+{const im=$('.side.h .pic'),fc=$('.fire');
+// огонь стоит ровно в дверце печи при любом кадрировании картинки
+const fit=()=>{const W=im.clientWidth,H=im.clientHeight,iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!W)return;
+  const [px,py]=getComputedStyle(im).objectPosition.split(' ').map(v=>parseFloat(v)/100),k=Math.max(W/iw,H/ih),[l,t,w,h]=iw>ih?[.708,.573,.125,.166]:[.532,.594,.258,.1];
+  Object.assign(fc.style,{width:w*iw*k+'px',height:h*ih*k+'px',top:(H-ih*k)*py+t*ih*k+'px',left:W-((W-iw*k)*px+(l+w)*iw*k)+'px'})};
+new ResizeObserver(fit).observe(im);im.addEventListener('load',fit);fit();flames(fc);
+const sp=$('.split'),k=$('.knob');let x=50,anim=0;
+const set=v=>{x=Math.max(8,Math.min(92,v));sp.style.setProperty('--x',x+'%');k.setAttribute('aria-valuenow',Math.round(x));const W=sp.clientWidth;for(const [t,room] of [[$('.tag.h'),x/100*W],[$('.tag.c'),(1-x/100)*W]])t.classList.toggle('off',room<t.offsetWidth+parseFloat(getComputedStyle(t)[t.matches('.h')?'left':'right'])+20)};
+const at=e=>{const r=sp.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+const stop=()=>{cancelAnimationFrame(anim);anim=0};
+let drag=false;
+sp.addEventListener('pointerdown',e=>{stop();drag=true;if(e.pointerType==='mouse'||e.target.closest('.knob')){at(e);sp.setPointerCapture(e.pointerId)}});
+sp.addEventListener('pointermove',e=>{if(drag)at(e)});
+for(const n of ['pointerup','pointercancel'])sp.addEventListener(n,()=>drag=false);
+k.addEventListener('keydown',e=>{const d={ArrowLeft:-4,ArrowDown:-4,ArrowRight:4,ArrowUp:4}[e.key];if(d){stop();set(x+d);e.preventDefault()}else if(e.key==='Home'){stop();set(8);e.preventDefault()}else if(e.key==='End'){stop();set(92);e.preventDefault()}});
+set(50);
+if(!calm.matches){let t0;const f=t=>{t0??=t;const s=(t-t0)/1000-.7;if(s>3){set(50);anim=0;return}if(s>0)set(50+Math.sin(s/3*Math.PI*2)*11*(1-s/3*.35));anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+const w=puff('243,226,206'),c=puff('214,232,240'),[fxc,fh]=$$('.fx'),m=innerWidth<=760;
+atmosphere(fh,[{img:w,n:12,x:.5,y:1,w:1,r:.13,v:.03,drift:.12,life:11,o:.38}],null);
+atmosphere(fxc,[{img:c,n:9,x:.76,y:.9,w:.3,r:.07,v:.03,drift:.12,life:8,o:.3}],null);}
+</script>
