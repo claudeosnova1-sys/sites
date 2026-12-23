@@ -1,35 +1,32 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
-<title>Вхід у портфоліо</title>
-<meta name="claude:search" content="Чорно-білий вхід на сайт-портфоліо у трьох варіантах: 3D-поле плюсів, мінуси з цифрами і рядки коду на Python, що йдуть до горизонту. Знаки розступаються від курсора й розлітаються на вході. Унизу панель, де обирають варіант і цитату. Portfolio intro, WebGL landing, hero animation.">
+<title>Портфоліо</title>
+<meta name="claude:search" content="Чорно-білий сайт-портфоліо. На вході цитата і 3D-поле з рядків коду на Python, які розступаються від курсора й розлітаються, коли заходиш. Далі розділ робіт і сторінки проєктів: задача, як зроблено, результат. Поки там підписані місця під майбутні проєкти. Portfolio, case study, WebGL landing.">
 <meta name="description" content="Портфоліо: сайти з 3D та анімацією.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;800&family=JetBrains+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
-</head><body data-v="plus">
-<main id="stage">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div id="intro">
-    <p class="who">Михайло Носуленко та Єгор Сміян</p>
-    <div class="say">
-      <h1 id="quote">Поки інші обіцяють, ми робимо</h1>
-      <p>Сайти з 3D та анімацією</p>
-      <button id="enter">Увійти</button>
-    </div>
-  </div>
-  <section id="inside" hidden aria-labelledby="in-h">
-    <h2 id="in-h" tabindex="-1">Ви всередині</h2>
-    <p>Тут будуть роботи. Цей екран з’явиться на другому етапі.</p>
-    <button id="back">Назад до входу</button>
+</head><body data-view="intro">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a href="#" id="home">Михайло Носуленко та&nbsp;Єгор&nbsp;Сміян</a>
+  <nav aria-label="Меню"><a href="#roboty">Роботи</a></nav>
+</header>
+<main>
+  <section id="intro">
+    <h1>Поки інші обіцяють, ми робимо</h1>
+    <p>Сайти з 3D та анімацією</p>
+    <button class="btn" id="enter">Увійти</button>
   </section>
-  <div id="veil"></div>
+  <section id="works" hidden aria-labelledby="w-h">
+    <h2 id="w-h" class="sr" tabindex="-1">Роботи</h2>
+    <div id="list"></div>
+  </section>
+  <article id="project" hidden></article>
 </main>
-<div id="pick" role="group" aria-label="Вибір варіанта входу">
-  <div class="seg"><button data-v="plus">1. Плюси</button><button data-v="num">2. Мінуси й цифри</button><button data-v="code">3. Код</button></div>
-  <button id="next">Інша цитата <span id="qn">1 з 3</span></button>
-  <span id="fps"></span>
-</div>
+<dialog id="full" aria-label="Жива версія"><button class="btn" id="close">Закрити</button><div id="fullbox"></div></dialog>
+<script src="works.js"></script>
 <script src="scene.js"></script>
 <script src="app.js"></script>
 </body></html>
