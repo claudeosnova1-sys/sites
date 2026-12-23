@@ -1,17 +1,14 @@
-const T={
-uk:{title:'Бані на Дніпрі: перший екран',skip:'До змісту',nav:['Лазні','Послуги','Ціни','Контакти'],lang:'Мова',h1:'Лазні на дровах на березі Дніпра у Києві',lead:'Гаряча пара, крижана ополонка і ваш окремий будиночок на воді.',price:'від 1100 грн/год',per:'за всю лазню, а не з людини',book:'Забронювати',pick:'Обрати лазню',f:['4 приватні лазні','до 12 гостей','щодня 8:00–24:00'],where:'Осокорки, біля метро Славутич',hot:'Парна',cold:'Ополонка',drag:'Межа між парною та ополонкою',hint:'Потягніть',soon:'Це макет першого екрана. Розділи й бронювання з’являться на наступних етапах.',call:'Подзвонити',tg:'Telegram',short:'UA',logo:'Бані на Дніпрі',home:'на головну'},
-ru:{title:'Бани на Днепре: первый экран',skip:'К содержанию',nav:['Бани','Услуги','Цены','Контакты'],lang:'Язык',h1:'Бани на дровах на берегу Днепра в Киеве',lead:'Жаркий пар, ледяная прорубь и ваш отдельный домик на воде.',price:'от 1100 грн/час',per:'за всю баню, а не с человека',book:'Забронировать',pick:'Выбрать баню',f:['4 приватные бани','до 12 гостей','ежедневно 8:00–24:00'],where:'Осокорки, у метро Славутич',hot:'Парная',cold:'Прорубь',drag:'Граница между парной и прорубью',hint:'Потяните',soon:'Это макет первого экрана. Разделы и бронирование появятся на следующих этапах.',call:'Позвонить',tg:'Telegram',short:'RU',logo:'Бани на Днепре',home:'на главную'},
-en:{title:'Baths on the Dnipro: first screen',skip:'Skip to content',nav:['Bathhouses','Services','Prices','Contacts'],lang:'Language',h1:'Wood-fired bathhouses on the Dnipro in Kyiv',lead:'Hot steam, an ice hole and a cabin on the water all to yourselves.',price:'from 1100 UAH/hour',per:'for the whole bathhouse, not per person',book:'Book now',pick:'Choose a bathhouse',f:['4 private bathhouses','up to 12 guests','daily 8:00–24:00'],where:'Osokorky, near Slavutych metro',hot:'Steam room',cold:'Ice hole',drag:'Divider between steam room and ice hole',hint:'Drag',soon:'This is a mock-up of the first screen. Sections and booking come at the next stages.',call:'Call',tg:'Telegram',short:'EN',logo:'Baths on the Dnipro',home:'home'}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const names={uk:'Українська',ru:'Русский',en:'English'};
 const store={get(){try{return localStorage.getItem('bania-lang')}catch{return null}},set(v){try{localStorage.setItem('bania-lang',v)}catch{}}};
+const tx=s=>String(s).replace(/_/g,'\u00a0'),L=()=>T[document.documentElement.lang];
 function setLang(l){
   const t=T[l];document.documentElement.lang=l;document.title=t.title;
-  $$('[data-t]').forEach(e=>{e.textContent=e.dataset.t.split('.').reduce((o,k)=>o[k],t)});
+  $$('[data-t]').forEach(e=>{e.textContent=tx(e.dataset.t.split('.').reduce((o,k)=>o[k],t))});
   $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.a]));
   $('.lang>button').setAttribute('aria-label',t.lang+': '+names[l]);
   $$('.lang li button').forEach(b=>b.setAttribute('aria-current',String(b.lang===l)));
-  $('.toast').textContent='';store.set(l);
+  $('.toast').textContent='';store.set(l);lists();
 }
 const lb=$('.lang>button'),lu=$('.lang ul');
 const openLang=o=>{lu.hidden=!o;lb.setAttribute('aria-expanded',String(o))};
@@ -20,9 +17,6 @@ lb.onclick=()=>openLang(lu.hidden);
 lu.onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.lang);openLang(false);lb.focus()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))openLang(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lu.hidden){openLang(false);lb.focus()}});
-let tt;$$('[data-soon]').forEach(b=>b.onclick=()=>{$('.toast').textContent=T[document.documentElement.lang].soon;clearTimeout(tt);tt=setTimeout(()=>$('.toast').textContent='',5000)});
-setLang(T[store.get()]?store.get():'uk');
-
 // Пар и искры: мягкие спрайты на маленьком холсте, без фильтров, чтобы телефон не грелся.
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function puff(rgb){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
@@ -39,9 +33,9 @@ function atmosphere(cv,emitters,sparks){
     x.globalAlpha=1};
   const loop=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000||0);if(t-last>30){last=t;draw(dt)}go()};
   const go=()=>{if(on&&!document.hidden&&!calm.matches&&!raf)raf=requestAnimationFrame(loop)};
-  new ResizeObserver(()=>{size();draw(0)}).observe(cv);
+  new ResizeObserver(()=>{size();if(!calm.matches)draw(0)}).observe(cv);
   new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);
-  document.addEventListener('visibilitychange',go);calm.addEventListener('change',go);size();draw(0);go();
+  document.addEventListener('visibilitychange',go);calm.addEventListener('change',go);size();if(!calm.matches)draw(0);go();
 }
 // Живое пламя поверх нарисованного: размещается по координатам печи на картинке.
 function flames(cv){

@@ -1,0 +1,88 @@
+<style>
+.hero{position:relative;min-height:100svh;display:grid;overflow:hidden;isolation:isolate}
+/* сцена всегда 16:9 (или 9:14 на телефоне) и закрывает экран, поэтому огонь попадает точно в печь */
+.stage{position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;width:max(100vw,177.78svh);aspect-ratio:16/9}
+.stage canvas.fire{position:absolute;left:70.8%;top:57.3%;width:12.5%;height:16.6%;opacity:0}
+.stage canvas.fire.live{opacity:1;background:radial-gradient(90% 80% at 50% 100%,#6a2208,#1c0a04 75%)}
+.glow{position:absolute;left:52%;top:28%;width:48%;height:72%;background:radial-gradient(closest-side,rgb(255 128 45/.34),transparent);animation:gl 3.7s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.55}22%{opacity:.9}41%{opacity:.6}63%{opacity:1}82%{opacity:.7}}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(20 17 15/.94) 0,rgb(20 17 15/.8) 32%,rgb(20 17 15/.12) 58%,transparent),linear-gradient(0deg,rgb(20 17 15/.75),transparent 24%),linear-gradient(180deg,rgb(20 17 15/.75),transparent 16%)}
+.copy{align-self:center;padding:110px var(--gut) 120px;display:grid;gap:24px;justify-items:start;max-width:calc(46vw + var(--gut))}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.pr span{font-size:16px}
+.facts{position:absolute;inset:auto 0 0;margin:0;padding:0 var(--gut) 28px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 36px;font-size:16px}
+.facts li:last-child{margin-left:auto}
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+ .hero{min-height:max(100svh,640px)}
+ .stage{width:max(100vw,64.29svh,425px);aspect-ratio:9/14}
+ .stage canvas.fire{left:53.2%;top:59.4%;width:25.8%;height:10%}
+ .glow{left:10%;top:36%;width:90%;height:60%}
+ .shade{background:linear-gradient(180deg,rgb(20 17 15/.93) 0,rgb(20 17 15/.84) 34%,transparent 60%),linear-gradient(0deg,rgb(20 17 15) 76px,rgb(20 17 15/.8) 130px,transparent 27%)}
+ .copy{align-self:start;max-width:none;padding:84px var(--gut) 0;gap:14px}
+}
+@media(max-width:760px){.facts{padding-bottom:84px;font-size:15px;gap:2px 18px}.facts li:last-child{margin:0;flex-basis:100%}}
+@media(max-height:680px) and (min-width:761px){.copy{padding:88px var(--gut) 76px;gap:16px}h1{font-size:min(64px,10.5vh)}}
+@media(max-width:760px){h1{font-size:clamp(42px,12.7vw,62px)}}
+@media(min-width:761px) and (max-width:900px){.facts{justify-content:space-between;gap:6px 20px;font-size:15px}.facts li:last-child{margin:0}}
+</style>
+<!--HEAD-->
+<main id="main">
+<div class="hero" id="top">
+<div class="stage"><picture><source media="(max-width:760px),(orientation:portrait) and (max-width:1100px)" srcset="img/hot-tall.webp"><img class="pic" src="img/hot-wide.webp" alt="" fetchpriority="high"></picture><canvas class="fire" aria-hidden="true"></canvas><div class="glow"></div><canvas class="fx" aria-hidden="true"></canvas></div>
+<div class="shade"></div>
+<div class="copy"><h1 data-t="h1">Лазні на&nbsp;дровах на&nbsp;березі&nbsp;Дніпра у&nbsp;Києві</h1>
+<p class="lead" data-t="lead">Гаряча пара, крижана ополонка і ваш окремий будиночок на&nbsp;воді.</p>
+<div class="pr"><p class="price" data-t="price">від 1100 грн/год</p><span data-t="per">за всю лазню, а не з людини</span></div>
+<div class="cta"><button type="button" class="btn hot" data-soon data-t="book">Забронювати</button><a class="btn ghost" style="text-decoration:none" href="#lazni" data-t="pick">Обрати лазню</a></div></div>
+<ul class="facts"><li data-t="f.0">4 приватні лазні</li><li data-t="f.1">до 12 гостей</li><li data-t="f.2">щодня 8:00–24:00</li><li data-t="where">Осокорки, біля метро Славутич</li></ul>
+</div>
+<section id="lazni"><h2 class="rise" data-t="b.h">Оберіть свою лазню</h2><p class="lead rise" data-t="b.p"></p>
+<form class="pickr rise"><fieldset><legend data-t="b.g">Скільки вас</legend><div class="step"><button type="button" id="less" data-l="b.less">−</button><output id="guests" aria-live="polite">4</output><button type="button" id="more" data-l="b.more">+</button></div></fieldset>
+<fieldset><legend data-t="b.d">Коли</legend><div class="seg"><label><input type="radio" name="day" value="wd" checked><span data-t="b.wd">Будні</span></label><label><input type="radio" name="day" value="we"><span data-t="b.we">Вихідні</span></label></div></fieldset><p class="big" aria-live="polite"></p></form>
+<ul class="baths"></ul><p class="note" data-t="b.note"></p></section>
+<section class="river light"><div class="view"><img class="pic winter off" src="img/cold-split.webp" alt="" loading="lazy" style="object-position:82% 60%"><img class="pic summer" src="img/summer.webp" alt="" loading="lazy" style="object-position:42% 78%"></div>
+<div class="box"><h2 class="rise" data-t="w.h">З парної просто в Дніпро</h2><div class="rise"><p id="season" aria-live="polite"></p><div class="seg" role="group"><label><input type="radio" name="season" value="s" checked><span data-t="w.s">Літо</span></label><label><input type="radio" name="season" value="z"><span data-t="w.z">Зима</span></label></div></div></div></section>
+<section id="posluhy" class="serv"><div class="ph"><img class="pic" src="img/still.webp" alt="" loading="lazy"></div><div class="tx"><h2 class="rise" data-t="s.h">Паріння, віники і мангал</h2><p class="lead rise" data-t="s.p"></p><ul class="plist"></ul></div></section>
+<section class="occ"><h2 class="rise" data-t="e.h">Привід зібратися</h2><ul></ul></section>
+<section id="vidguky" class="light"><h2 class="rise" data-t="r.h">Що кажуть гості</h2><p class="gg" data-t="r.g"></p><div class="rev"></div><a class="all" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener" data-t="r.a">Усі відгуки на Google Maps</a></section>
+<section class="faq light"><h2 class="rise" data-t="q.h">Часті запитання</h2><div class="qs"></div></section>
+<section id="kontakty" class="cont"><div><h2 class="rise" data-t="c.h">Чекаємо на Осокорках</h2><address><span data-t="c.a"></span><span data-t="c.m"></span><span data-t="c.t"></span></address><a class="ph1" href="tel:+380972327080">+38 097 232 70 80</a><a class="ph1" href="tel:+380502327080">+38 050 232 70 80</a>
+<div class="cta2"><a class="btn hot" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.3992739,30.6000305" target="_blank" rel="noopener" data-t="c.go">Прокласти маршрут</a><a class="btn ghost" style="text-decoration:none" href="viber://chat?number=%2B380972327080" data-t="c.v">Написати у Viber</a></div></div>
+<div class="map"><img class="pic" id="mapbg" alt="" loading="lazy" style="object-position:30% 50%"><button type="button" class="btn ghost" id="map" data-t="c.map">Показати карту</button></div></section>
+</main>
+<footer class="foot"><span class="z" data-t="end">З легкою парою!</span><span data-t="mock">Макет головної сторінки</span></footer>
+<i id="i-prytulok" hidden data-src="img/prytulok.webp"></i><i id="i-silver" hidden data-src="img/silver.webp"></i><i id="i-mayachok" hidden data-src="img/mayachok.webp"></i><i id="i-bilyi" hidden data-src="img/bilyi.webp"></i>
+<!--BAR-->
+<script>/*TEXT*/
+document.documentElement.classList.add('js');
+const day=()=>document.querySelector('[name=day]:checked').value;let guests=4;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function pickBath(){const t=L().b;$('#guests').textContent=guests;$('#less').disabled=guests<=1;$('#more').disabled=guests>=12;$('.big').textContent=guests>=12?t.big:'';
+ $$('.bath').forEach((li,i)=>{const b=BATHS[i],ok=guests<=b.max,p=b[day()];li.classList.toggle('no',!ok);$('.cost',li).firstChild.data=p+' ';$('.cost small',li).textContent=t.hr;$('.each',li).textContent=ok?t.each(Math.round(p/guests)):t.no(b.max)})}
+function season(){const z=$('[name=season]:checked').value==='z',t=L().w;$('.winter').classList.toggle('off',!z);$('.summer').classList.toggle('off',z);$('#season').textContent=z?t.zt:t.st;$('.winter').alt=z?t.zs:'';$('.summer').alt=z?'':t.ss}
+function lists(){const t=L();$$('[data-l]').forEach(e=>e.setAttribute('aria-label',e.dataset.l.split('.').reduce((o,k)=>o[k],t)));
+ if(!$('.bath'))BATHS.forEach(b=>{const li=el('li','bath'),f=el('figure'),im=new Image();im.src=$('#i-'+b.id).dataset.src;im.loading='lazy';im.width=im.height=900;im.alt='';f.append(im,el('h3'),el('figcaption'));const d=el('div','in'),c=el('div','cost','');c.append('0 ',el('small'));const k=el('button','btn hot');k.type='button';k.dataset.soon='';d.append(c,el('div','each'),el('p'),k);li.append(f,d);$('.baths').append(li)});
+ $$('.bath').forEach((li,i)=>{$('h3',li).textContent=t.b.i[i][0];$('p',li).textContent=t.b.i[i][1]+' '+t.b.max(BATHS[i].max).replace(/^./,c=>c.toUpperCase())+'.';$('figcaption',li).textContent=t.b.pic;$('.btn',li).textContent=t.book;$('.btn',li).setAttribute('aria-label',t.book+': '+t.b.i[i][0].replace('\u00ad',''))});
+ $('.plist').replaceChildren(...t.s.i.map((n,i)=>{const li=el('li');li.append(el('span','',n),el('b','',(i===5?t.s.from:'')+PRICES[i]+t.s.cur));return li}));
+ $('.occ ul').replaceChildren(...t.e.i.map(([a,b])=>{const li=el('li');li.append(el('h3','',a),el('p','',b));return li}));
+ const q=r=>{const b=el('blockquote');b.append(el('p','',r[document.documentElement.lang]),el('footer','',r.n+', Google'+(t.r.tr||'')));return b},one=q(REVIEWS[0]),two=el('div','two');one.className='one';two.append(q(REVIEWS[1]),q(REVIEWS[2]));$('.rev').replaceChildren(one,two);
+ $('.qs').replaceChildren(...t.q.i.map(([a,b],i)=>{const d=el('details');d.open=!i;d.append(el('summary','',a),el('p','',b));return d}));
+ pickBath();season()}
+/*COMMON*/
+$('#less').onclick=()=>{guests--;pickBath()};$('#more').onclick=()=>{guests++;pickBath()};
+$$('[name=day]').forEach(e=>e.onchange=pickBath);$$('[name=season]').forEach(e=>e.onchange=season);
+setLang(T[store.get()]?store.get():'uk');
+let tt;document.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){$('.toast').textContent=L().soon;clearTimeout(tt);tt=setTimeout(()=>$('.toast').textContent='',6000)}});
+$('#mapbg').src=$('.winter').src;
+$('#map').onclick=e=>{const f=el('iframe');f.src='https://maps.google.com/maps?cid=12659498005558091542&z=14&output=embed&hl='+document.documentElement.lang;f.title=L().c.mt;f.referrerPolicy='no-referrer-when-downgrade';$('.map').append(f);e.currentTarget.remove()};
+const mb=$('.menu'),nv=$('.nav'),menu=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))};
+mb.onclick=()=>menu(!nv.classList.contains('open'));nv.onclick=e=>{if(e.target.closest('a'))menu(false)};document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.head'))menu(false)});
+const solid=()=>$('.head').classList.toggle('solid',scrollY>innerHeight*.12);addEventListener('scroll',solid,{passive:true});solid();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rise').forEach(e=>io.observe(e));
+{const s=puff('243,232,216'),m=matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1100px)').matches;
+flames($('.fire'));
+atmosphere($('.fx'),m?[{img:s,n:11,x:.62,y:.5,w:.3,r:.1,v:.035,drift:.1,life:9,o:.45},{img:s,n:6,x:.4,y:.9,w:1,r:.2,v:.02,drift:.12,life:14,o:.3}]
+ :[{img:s,n:13,x:.77,y:.36,w:.16,r:.06,v:.014,drift:-.2,life:9,o:.32},{img:s,n:8,x:.6,y:.95,w:.9,r:.17,v:.016,drift:.14,life:15,o:.34}],
+ ()=>m?{x:.66,y:.6,w:.2,h:.05}:{x:.77,y:.66,w:.1,h:.09});}
+</script>
