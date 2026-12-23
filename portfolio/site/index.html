@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Вхід у портфоліо</title>
-<meta name="claude:search" content="Чорно-білий вхід на сайт-портфоліо у трьох варіантах: 3D-портал, у який влітаєш, поле плюсів, що розступаються від курсора, і чорний моноліт, який розкривається. Унизу панель, де обирають варіант і цитату. Portfolio intro, WebGL landing, hero animation.">
+<meta name="claude:search" content="Чорно-білий вхід на сайт-портфоліо у трьох варіантах: 3D-поле плюсів, мінуси з цифрами і рядки коду на Python, що йдуть до горизонту. Знаки розступаються від курсора й розлітаються на вході. Унизу панель, де обирають варіант і цитату. Portfolio intro, WebGL landing, hero animation.">
 <meta name="description" content="Портфоліо: сайти з 3D та анімацією.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;800&family=JetBrains+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
-</head><body data-v="portal">
+</head><body data-v="plus">
 <main id="stage">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div id="intro">
@@ -26,9 +26,10 @@
   <div id="veil"></div>
 </main>
 <div id="pick" role="group" aria-label="Вибір варіанта входу">
-  <div class="seg"><button data-v="portal">А. Портал</button><button data-v="pluses">Б. Плюси</button><button data-v="monolith">В. Моноліт</button></div>
+  <div class="seg"><button data-v="plus">1. Плюси</button><button data-v="num">2. Мінуси й цифри</button><button data-v="code">3. Код</button></div>
   <button id="next">Інша цитата <span id="qn">1 з 3</span></button>
+  <span id="fps"></span>
 </div>
-<script src="scenes.js"></script>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body></html>

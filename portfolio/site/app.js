@@ -1,17 +1,17 @@
 {
   const QUOTES = ['Поки інші обіцяють, ми робимо', 'Спершу зроби. Потім говори', 'Великі справи не чекають дозволу'];
-  const NAMES = ['portal', 'pluses', 'monolith'], TIME = { portal: 2300, pluses: 1700, monolith: 1700 };
+  const NAMES = ['plus', 'num', 'code'], TIME = 1700;
   const $ = id => document.getElementById(id), body = document.body, stage = $('stage');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
-  let name = 'portal', quote = 0, start = 0, inside = false, dirty = true;
+  let name = 'plus', quote = 0, start = 0, inside = false, dirty = true;
 
   let render = null;
-  try { render = window.createScenes($('gl'), innerWidth < 760 || navigator.hardwareConcurrency < 5); } catch (e) { console.error(e); }
+  try { render = window.createScene($('gl')); } catch (e) { console.error(e); }
   if (!render) document.documentElement.classList.add('nogl');
 
   const setQuote = i => { quote = i % 3; $('quote').textContent = QUOTES[quote]; $('qn').textContent = `${quote + 1} з 3`; };
-  function choose(n, q) {
-    name = n; body.dataset.v = n; leave(); setQuote(q); dirty = true;
+  function choose(n) {
+    name = n; body.dataset.v = n; leave(); dirty = true;
     document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === n));
   }
   function leave() { start = 0; inside = false; body.classList.remove('going'); $('inside').hidden = true; $('intro').inert = false; $('veil').style.opacity = 0; dirty = true; }
@@ -22,13 +22,13 @@
     if (!render || still.matches) arrive(); else start = performance.now();
   }
 
-  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.v); choose(b.dataset.v, NAMES.indexOf(b.dataset.v)); });
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.v); choose(b.dataset.v); });
   $('next').onclick = () => { if (inside) leave(); setQuote(quote + 1); };
   $('enter').onclick = enter;
   $('back').onclick = () => { leave(); $('enter').focus({ preventScroll: true }); };
-  const fromHash = () => { const n = location.hash.slice(1); if (NAMES.includes(n)) choose(n, NAMES.indexOf(n)); };
+  const fromHash = () => { const n = location.hash.slice(1); if (NAMES.includes(n)) choose(n); };
   addEventListener('hashchange', fromHash);
-  choose('portal', 0); fromHash();
+  choose('plus'); setQuote(1); fromHash();
 
   /* Курсор або палець: m для ефекту поруч із ним, l для плавного повороту сцени */
   const to = [0, 0], l = [0, 0], m = [9, 9]; let over = false;
@@ -45,17 +45,17 @@
   $('gl').addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) enter(); down = null; });
   addEventListener('resize', () => dirty = true);
 
-  let last = 0, clock = 0, old = 0;
+  let last = 0, clock = 0, shown = 0;
   const frame = now => {
     requestAnimationFrame(frame);
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
     if (inside || (still.matches && !dirty)) return;
     dirty = false; if (!still.matches) clock += dt;
     const k = 1 - Math.exp(-dt * 5), k2 = 1 - Math.exp(-dt * 12);
     for (const i of [0, 1]) { l[i] += (to[i] - l[i]) * k; if (over) m[i] += (to[i] - m[i]) * k2; }
-    const p = start ? Math.min(1, (now - start) / TIME[name]) : 0, e = p * p * (1.6 - .6 * p);
-    render(name, { t: clock + 4, e, speed: Math.min(1, Math.max(0, (e - old) / Math.max(dt, .001))) * (start ? 1 : 0), m: still.matches ? [9, 9] : m, lx: still.matches ? -.12 : l[0], ly: still.matches ? 0 : l[1] });
-    old = e;
+    const p = start ? Math.min(1, (now - start) / TIME) : 0, e = p * p * (1.6 - .6 * p);
+    render({ kind: name, t: clock + 4, dt: still.matches ? 0 : raw, e, dim: 1, m: still.matches ? [9, 9] : m, lx: l[0], ly: l[1] });
+    const i = render.info(); if (i.fps && now - shown > 1000) { shown = now; $('fps').textContent = `${i.fps} кадрів/с`; }
     if (start) { const f = Math.max(0, (p - .74) / .26); $('veil').style.opacity = f * f; if (p >= 1) arrive(); }
   };
   if (render) requestAnimationFrame(frame);
