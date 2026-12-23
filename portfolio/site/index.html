@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Портфоліо</title>
-<meta name="claude:search" content="Чорно-білий сайт-портфоліо. На вході цитата і 3D-поле з рядків коду на Python, які розступаються від курсора й розлітаються, коли заходиш. Далі розділ робіт і сторінки проєктів: задача, як зроблено, результат. Поки там підписані місця під майбутні проєкти. Portfolio, case study, WebGL landing.">
+<meta name="claude:search" content="Чорно-білий сайт-портфоліо. На вході цитата і 3D-поле з рядків коду на Python, які розступаються від курсора й розлітаються, коли заходиш. Далі розділ робіт і сторінки проєктів: задача, як зроблено, результат. Поки там підписані місця під майбутні проєкти. Окремо є команда з ролями та контакти. Portfolio, case study, WebGL landing.">
 <meta name="description" content="Портфоліо: сайти з 3D та анімацією.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
@@ -11,7 +11,7 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 <header>
   <a href="#" id="home">Михайло Носуленко та&nbsp;Єгор&nbsp;Сміян</a>
-  <nav aria-label="Меню"><a href="#roboty">Роботи</a></nav>
+  <nav aria-label="Меню"><a href="#roboty">Роботи</a><a href="#komanda">Команда</a><a href="#kontakty">Контакти</a></nav>
 </header>
 <main>
   <section id="intro">
@@ -22,10 +22,24 @@
   <section id="works" hidden aria-labelledby="w-h">
     <h2 id="w-h" class="sr" tabindex="-1">Роботи</h2>
     <div id="list"></div>
+    <div class="ask"><h2>Є ідея для сайту?</h2><a class="btn" href="#kontakty">Написати нам</a></div>
   </section>
   <article id="project" hidden></article>
+  <section id="team" class="page" hidden aria-labelledby="t-h">
+    <h1 id="t-h" tabindex="-1">Команда</h1>
+    <h2>Пишуть код</h2>
+    <ul class="rows big" id="coders"></ul>
+    <h2>Відповідають за решту</h2>
+    <ul class="rows" id="others"></ul>
+  </section>
+  <section id="contacts" class="page" hidden aria-labelledby="c-h">
+    <h1 id="c-h" tabindex="-1">Є ідея для сайту?</h1>
+    <p class="lead">Напишіть, який сайт потрібен і для чого.</p>
+    <ul class="rows big" id="ways"></ul>
+  </section>
 </main>
 <dialog id="full" aria-label="Жива версія"><button class="btn" id="close">Закрити</button><div id="fullbox"></div></dialog>
+<script src="about.js"></script>
 <script src="works.js"></script>
 <script src="scene.js"></script>
 <script src="app.js"></script>

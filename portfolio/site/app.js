@@ -1,5 +1,5 @@
 {
-  const $ = id => document.getElementById(id), body = document.body, WORKS = window.WORKS;
+  const $ = id => document.getElementById(id), body = document.body, { WORKS, TEAM, CONTACTS } = window;
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
@@ -35,9 +35,16 @@
       <section class="band"><h2>Як зроблено</h2><div class="steps">${w.steps.map(([h, t, src, alt]) => `<div>${pic(src, alt, 390, 800, 'Екран телефона')}<h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
       <section class="try"><div class="txt"><h2>Результат</h2><p>${esc(w.result)}</p>${w.demo ? '<button class="btn" id="open">Відкрити на весь екран</button>' : ''}${w.note ? `<small>${esc(w.note)}</small>` : ''}</div>
       <div class="phone">${w.demo ? `<iframe loading="lazy" src="${w.demo}" title="${esc(w.title)}: жива версія"></iframe>` : '<div class="ph"><i></i><span>Жива версія сайту</span></div>'}</div></section>
-      <div class="end"><a class="btn" href="#roboty">Усі роботи</a>${next !== w ? `<a class="btn" href="#${next.id}">Далі: ${esc(next.title)}</a>` : ''}</div>`;
+      <div class="end"><a class="btn" href="#roboty">Усі роботи</a><a class="btn" href="#kontakty">Написати нам</a>${next !== w ? `<a class="btn" href="#${next.id}">Далі: ${esc(next.title)}</a>` : ''}</div>`;
     if (w.demo) $('open').onclick = () => { $('fullbox').innerHTML = `<iframe src="${w.demo}" title="${esc(w.title)}"></iframe>`; $('full').showModal(); history.pushState({ full: 1 }, ''); };
   }
+  /* Команда й контакти */
+  $('coders').innerHTML = TEAM.code.map(n => `<li><b>${esc(n)}</b></li>`).join('');
+  $('others').innerHTML = TEAM.rest.map(([n, r]) => `<li><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join('');
+  $('ways').innerHTML = CONTACTS.map(([n, text, url]) => url
+    ? `<li><a href="${esc(url)}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><b>${esc(n)}</b><span>${esc(text)}</span></a></li>`
+    : `<li class="soon"><b>${esc(n)}</b><span>тут буде адреса</span></li>`).join('');
+
   $('close').onclick = () => $('full').close();
   /* «Назад» на телефоні закриває живу версію, а не сторінку проєкту */
   $('full').addEventListener('close', () => { $('fullbox').innerHTML = ''; if (history.state?.full) history.back(); });
@@ -45,18 +52,21 @@
 
   /* Екрани: вхід, роботи, сторінка роботи. Адреса після # дає посилання на кожен */
   let view = 'intro', start = 0, settle = 1;
-  const route = () => { const h = location.hash.slice(1), w = works.find(x => x.id === h); return w ? ['project', w] : h === 'roboty' ? ['works'] : ['intro']; };
+  const PAGES = { roboty: 'works', komanda: 'team', kontakty: 'contacts' };
+  const HEAD = { intro: 'enter', works: 'w-h', project: 'p-h', team: 't-h', contacts: 'c-h' }, NAME = { works: 'Роботи', team: 'Команда', contacts: 'Контакти' };
+  const route = () => { const h = location.hash.slice(1), w = works.find(x => x.id === h); return w ? ['project', w] : PAGES[h] ? [PAGES[h]] : ['intro']; };
   function show(first) {
     const [v, w] = route(), from = view;
     const swap = () => {
       if ($('full').open) $('full').close();
       view = v; body.dataset.view = v; start = 0; body.classList.remove('going');
-      for (const n of ['intro', 'works', 'project']) $(n).hidden = n !== v;
+      for (const n of Object.keys(HEAD)) $(n).hidden = n !== v;
       if (w) project(w); else $('project').innerHTML = '';
-      document.title = w ? w.title : v === 'works' ? 'Роботи' : 'Портфоліо';
+      document.title = w ? w.title : NAME[v] || 'Портфоліо';
       $('works').classList.toggle('come', v === 'works' && from === 'intro');
+      document.querySelectorAll('nav a').forEach(a => PAGES[a.hash.slice(1)] === (v === 'project' ? 'works' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       scrollTo(0, 0);
-      if (!first) (v === 'project' ? $('p-h') : v === 'works' ? $('w-h') : $('enter')).focus({ preventScroll: true });
+      if (!first) $(HEAD[v]).focus({ preventScroll: true });
       dirty = true;
     };
     swap();
@@ -99,9 +109,9 @@
       /* код збирається знову, але тихіше, щоб не заважати роботам */
       settle = still.matches ? 0 : settle * Math.exp(-dt * 2.6); e = settle; dim = .3 * (1 - settle);
     }
-    /* під роботами тло тихе, тож вистачає половини кадрів */
-    if (view === 'works' && settle < .02 && (odd = !odd) && !still.matches) return;
-    render?.({ t: clock, dt: still.matches || view === 'works' ? 0 : raw, e, dim, calm: view === 'works', m: still.matches ? [9, 9] : m, lx: l[0], ly: l[1] });
+    /* поза входом тло тихе, тож вистачає половини кадрів */
+    if (view !== 'intro' && settle < .02 && (odd = !odd) && !still.matches) return;
+    render?.({ t: clock, dt: still.matches || view !== 'intro' ? 0 : raw, e, dim, calm: view !== 'intro', m: still.matches ? [9, 9] : m, lx: l[0], ly: l[1] });
   };
   addEventListener('hashchange', () => show());
   show(true);
