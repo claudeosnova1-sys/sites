@@ -18,13 +18,14 @@ h1{font:500 clamp(36px,4.6vw,72px)/1.06 Lora,Georgia,serif;letter-spacing:-.015e
 .nav button:hover{border-color:var(--brass-l)}
 .tel{text-decoration:none;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .lang{position:relative}
-.lang>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgb(243 238 230/.32);border-radius:4px;background:rgb(20 17 15/.45);font-size:15px;font-weight:500}
-.lang>button:hover{border-color:var(--steam)}
-.lang svg{width:10px;transition:transform .2s}.lang [aria-expanded=true] svg{transform:rotate(180deg)}
-.lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--steam);color:var(--coal);border-radius:4px;min-width:172px;box-shadow:0 18px 40px rgb(0 0 0/.45)}
+.lang>button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 0 0 8px;border:0;background:none;font-size:16px;font-weight:500}
+.lang>button svg{width:21px;height:21px;transition:color .2s}
+.lang>button:hover svg,.lang>[aria-expanded=true] svg{color:var(--brass-l)}
+.lang ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:8px 0;list-style:none;background:var(--coal);border-radius:4px;min-width:188px;box-shadow:0 18px 44px rgb(0 0 0/.6)}
 .lang ul[hidden]{display:none}
-.lang li button{display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;background:none;border:0;padding:0 12px;border-radius:3px;font-size:16px;text-align:left}
-.lang li button:hover{background:#e5dccd}.lang li [aria-current=true]{font-weight:600}.lang li [aria-current=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--heat)}
+.lang li button{width:100%;min-height:48px;background:none;border:0;padding:0 20px;font:500 19px/1 Lora,Georgia,serif;text-align:left;transition:color .2s}
+.lang li button:hover{color:var(--brass-l)}.lang li button:focus-visible{outline-offset:-3px}
+.lang li [aria-current=true]{color:var(--heat)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:4px;border:1px solid transparent;font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s,border-color .2s,transform .2s}
 .btn:active{transform:translateY(1px)}
 .btn.hot{background:var(--heat);color:#1a0d05}.btn.hot:hover{background:#f08c47}

@@ -19,13 +19,14 @@ h1{font:500 clamp(36px,4.6vw,72px)/1.06 Lora,Georgia,serif;letter-spacing:-.015e
 .nav button:hover{border-color:var(--brass-l)}
 .tel{text-decoration:none;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .lang{position:relative}
-.lang>button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgb(243 238 230/.32);border-radius:4px;background:rgb(20 17 15/.45);font-size:15px;font-weight:500}
-.lang>button:hover{border-color:var(--steam)}
-.lang svg{width:10px;transition:transform .2s}.lang [aria-expanded=true] svg{transform:rotate(180deg)}
-.lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--steam);color:var(--coal);border-radius:4px;min-width:172px;box-shadow:0 18px 40px rgb(0 0 0/.45)}
+.lang>button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 0 0 8px;border:0;background:none;font-size:16px;font-weight:500}
+.lang>button svg{width:21px;height:21px;transition:color .2s}
+.lang>button:hover svg,.lang>[aria-expanded=true] svg{color:var(--brass-l)}
+.lang ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:8px 0;list-style:none;background:var(--coal);border-radius:4px;min-width:188px;box-shadow:0 18px 44px rgb(0 0 0/.6)}
 .lang ul[hidden]{display:none}
-.lang li button{display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;background:none;border:0;padding:0 12px;border-radius:3px;font-size:16px;text-align:left}
-.lang li button:hover{background:#e5dccd}.lang li [aria-current=true]{font-weight:600}.lang li [aria-current=true]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--heat)}
+.lang li button{width:100%;min-height:48px;background:none;border:0;padding:0 20px;font:500 19px/1 Lora,Georgia,serif;text-align:left;transition:color .2s}
+.lang li button:hover{color:var(--brass-l)}.lang li button:focus-visible{outline-offset:-3px}
+.lang li [aria-current=true]{color:var(--heat)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:4px;border:1px solid transparent;font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s,border-color .2s,transform .2s}
 .btn:active{transform:translateY(1px)}
 .btn.hot{background:var(--heat);color:#1a0d05}.btn.hot:hover{background:#f08c47}
@@ -75,7 +76,7 @@ h1{font:500 clamp(36px,4.6vw,72px)/1.06 Lora,Georgia,serif;letter-spacing:-.015e
 <a class="logo" href="#main" data-t="logo">Бані на Дніпрі</a>
 <nav class="nav" aria-label="Меню"><button type="button" data-soon data-t="nav.0">Лазні</button><button type="button" data-soon data-t="nav.1">Послуги</button><button type="button" data-soon data-t="nav.2">Ціни</button><button type="button" data-soon data-t="nav.3">Контакти</button></nav>
 <a class="tel" href="tel:+380972327080">+38 097 232 70 80</a>
-<div class="lang"><button type="button" aria-expanded="false" aria-haspopup="true"><span data-t="short">Укр</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul hidden></ul></div>
+<div class="lang"><button type="button" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.800 12h18.400M12 2.800c5 5.200 5 13.200 0 18.400M12 2.800c-5 5.200-5 13.200 0 18.400"/></svg><span data-t="short">UA</span></button><ul hidden></ul></div>
 </header>
 
 <main id="main" class="hero">
@@ -93,9 +94,9 @@ h1{font:500 clamp(36px,4.6vw,72px)/1.06 Lora,Georgia,serif;letter-spacing:-.015e
 <div class="toast" role="status"></div>
 
 <script>const T={
-uk:{title:'Бані на Дніпрі: перший екран',skip:'До змісту',nav:['Лазні','Послуги','Ціни','Контакти'],lang:'Мова',h1:'Лазні на дровах на березі Дніпра у Києві',lead:'Гаряча пара, крижана ополонка і ваш окремий будиночок на воді.',price:'від 1100 грн/год',per:'за всю лазню, а не з людини',book:'Забронювати',pick:'Обрати лазню',f:['4 приватні лазні','до 12 гостей','щодня 8:00–24:00'],where:'Осокорки, біля метро Славутич',hot:'Парна',cold:'Ополонка',drag:'Межа між парною та ополонкою',hint:'Потягніть',soon:'Це макет першого екрана. Розділи й бронювання з’являться на наступних етапах.',call:'Подзвонити',tg:'Telegram',short:'Укр',logo:'Бані на Дніпрі',home:'на головну'},
-ru:{title:'Бани на Днепре: первый экран',skip:'К содержанию',nav:['Бани','Услуги','Цены','Контакты'],lang:'Язык',h1:'Бани на дровах на берегу Днепра в Киеве',lead:'Жаркий пар, ледяная прорубь и ваш отдельный домик на воде.',price:'от 1100 грн/час',per:'за всю баню, а не с человека',book:'Забронировать',pick:'Выбрать баню',f:['4 приватные бани','до 12 гостей','ежедневно 8:00–24:00'],where:'Осокорки, у метро Славутич',hot:'Парная',cold:'Прорубь',drag:'Граница между парной и прорубью',hint:'Потяните',soon:'Это макет первого экрана. Разделы и бронирование появятся на следующих этапах.',call:'Позвонить',tg:'Telegram',short:'Рус',logo:'Бани на Днепре',home:'на главную'},
-en:{title:'Baths on the Dnipro: first screen',skip:'Skip to content',nav:['Bathhouses','Services','Prices','Contacts'],lang:'Language',h1:'Wood-fired bathhouses on the Dnipro in Kyiv',lead:'Hot steam, an ice hole and a cabin on the water all to yourselves.',price:'from 1100 UAH/hour',per:'for the whole bathhouse, not per person',book:'Book now',pick:'Choose a bathhouse',f:['4 private bathhouses','up to 12 guests','daily 8:00–24:00'],where:'Osokorky, near Slavutych metro',hot:'Steam room',cold:'Ice hole',drag:'Divider between steam room and ice hole',hint:'Drag',soon:'This is a mock-up of the first screen. Sections and booking come at the next stages.',call:'Call',tg:'Telegram',short:'Eng',logo:'Baths on the Dnipro',home:'home'}};
+uk:{title:'Бані на Дніпрі: перший екран',skip:'До змісту',nav:['Лазні','Послуги','Ціни','Контакти'],lang:'Мова',h1:'Лазні на дровах на березі Дніпра у Києві',lead:'Гаряча пара, крижана ополонка і ваш окремий будиночок на воді.',price:'від 1100 грн/год',per:'за всю лазню, а не з людини',book:'Забронювати',pick:'Обрати лазню',f:['4 приватні лазні','до 12 гостей','щодня 8:00–24:00'],where:'Осокорки, біля метро Славутич',hot:'Парна',cold:'Ополонка',drag:'Межа між парною та ополонкою',hint:'Потягніть',soon:'Це макет першого екрана. Розділи й бронювання з’являться на наступних етапах.',call:'Подзвонити',tg:'Telegram',short:'UA',logo:'Бані на Дніпрі',home:'на головну'},
+ru:{title:'Бани на Днепре: первый экран',skip:'К содержанию',nav:['Бани','Услуги','Цены','Контакты'],lang:'Язык',h1:'Бани на дровах на берегу Днепра в Киеве',lead:'Жаркий пар, ледяная прорубь и ваш отдельный домик на воде.',price:'от 1100 грн/час',per:'за всю баню, а не с человека',book:'Забронировать',pick:'Выбрать баню',f:['4 приватные бани','до 12 гостей','ежедневно 8:00–24:00'],where:'Осокорки, у метро Славутич',hot:'Парная',cold:'Прорубь',drag:'Граница между парной и прорубью',hint:'Потяните',soon:'Это макет первого экрана. Разделы и бронирование появятся на следующих этапах.',call:'Позвонить',tg:'Telegram',short:'RU',logo:'Бани на Днепре',home:'на главную'},
+en:{title:'Baths on the Dnipro: first screen',skip:'Skip to content',nav:['Bathhouses','Services','Prices','Contacts'],lang:'Language',h1:'Wood-fired bathhouses on the Dnipro in Kyiv',lead:'Hot steam, an ice hole and a cabin on the water all to yourselves.',price:'from 1100 UAH/hour',per:'for the whole bathhouse, not per person',book:'Book now',pick:'Choose a bathhouse',f:['4 private bathhouses','up to 12 guests','daily 8:00–24:00'],where:'Osokorky, near Slavutych metro',hot:'Steam room',cold:'Ice hole',drag:'Divider between steam room and ice hole',hint:'Drag',soon:'This is a mock-up of the first screen. Sections and booking come at the next stages.',call:'Call',tg:'Telegram',short:'EN',logo:'Baths on the Dnipro',home:'home'}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const names={uk:'Українська',ru:'Русский',en:'English'};
 const store={get(){try{return localStorage.getItem('bania-lang')}catch{return null}},set(v){try{localStorage.setItem('bania-lang',v)}catch{}}};
