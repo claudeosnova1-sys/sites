@@ -22,7 +22,7 @@ def wood(h,w,seed,ky=14):
         cx,cy=r.rand(2); s=r.uniform(.012,.022); dx=(X-cx+.5)%1-.5; dy=(Y-cy+.5)%1-.5; d=np.sqrt((dx*.55)**2+(dy*w/h*.5*.9)**2)
         f+=np.exp(-(d/(s*3.2))**2)*3*np.sign(dy+1e-9); kn=np.maximum(kn,np.exp(-(d/s)**2*1.6))
     ring=np.abs(((f%1)*2-1)); ring=ring**2.2; fib=noise(h,w,h/3,6,3,seed+9); big=noise(h,w,2,2,3,seed+5)
-    a=.80-ring*.17+(fib-.5)*.20+(big-.5)*.22-kn*.42
+    a=.76-ring*.055+(fib-.5)*.10+(big-.5)*.12-kn*.05  # рисунок дерева спокойный, без ярких сучков
     return a
 def warm(a,k=1.):
     """тёмные места теплее"""
@@ -30,7 +30,7 @@ def warm(a,k=1.):
 def planks(h,w,nb,seed,gap=5,dark=.28,bevel=6,joint=0):
     a=np.zeros((h,w)); ph=h//nb; big=wood(h,w,seed); 
     for i in range(nb):
-        s=rs.randint(0,w); t=np.roll(np.roll(big,s,1),rs.randint(0,h),0)[:ph]*(1+rs.uniform(-.10,.10))
+        s=rs.randint(0,w); t=np.roll(np.roll(big,s,1),rs.randint(0,h),0)[:ph]*(1+rs.uniform(-.07,.07))
         yy=np.arange(ph); e=np.minimum(yy,ph-1-yy); m=np.clip((e-gap/2)/bevel,0,1); hi=np.exp(-((yy-gap/2-bevel)/2.5)**2)*.10
         t=t*(dark+(1-dark)*m[:,None]**.6)+hi[:,None]
         if joint:
@@ -46,10 +46,10 @@ def brick(h,w,rows,cols,seed,mort,col):
     a=np.zeros((h,w,3)); rh=h//rows; bw=w//cols; n=noise(h,w,12,12,6,seed); fine=noise(h,w,h/4,w/4,2,seed+1); big=noise(h,w,4,4,3,seed+2); D=np.zeros((h,w))
     for r in range(rows):
         for c in range(-1,cols+1):
-            x0=c*bw+(bw//2 if r%2 else 0); y0=r*rh; v=rs.uniform(-.13,.13); tone=np.array(col)*(1+v)*np.array([1,1+rs.uniform(-.04,.04),1+rs.uniform(-.06,.04)])
+            x0=c*bw+(bw//2 if r%2 else 0); y0=r*rh; v=rs.uniform(-.07,.07); tone=np.array(col)*(1+v)*np.array([1,1+rs.uniform(-.04,.04),1+rs.uniform(-.06,.04)])
             ys=np.arange(y0,y0+rh); xs=np.arange(x0,x0+bw); dy=np.minimum(ys-y0,y0+rh-1-ys); dx=np.minimum(xs-x0,x0+bw-1-xs); d=np.minimum(dy[:,None],dx[None]).astype(float); xs=xs%w
             d+=(n[np.ix_(ys,xs)]-.5)*9; k=np.clip((d-mort)/4,0,1); D[np.ix_(ys,xs)]=k
-            t=tone*(1+(n[np.ix_(ys,xs)]-.5)*.55+(fine[np.ix_(ys,xs)]-.5)*.22)[...,None]; a[np.ix_(ys,xs)]=t*k[...,None]+(1-k[...,None])*np.array([.50,.47,.44])*(.8+.4*fine[np.ix_(ys,xs)])[...,None]
+            t=tone*(1+(n[np.ix_(ys,xs)]-.5)*.25+(fine[np.ix_(ys,xs)]-.5)*.22)[...,None]; a[np.ix_(ys,xs)]=t*k[...,None]+(1-k[...,None])*np.array([.50,.47,.44])*(.8+.4*fine[np.ix_(ys,xs)])[...,None]
     sh=gf(D,1); sh=np.clip((np.roll(sh,2,0)-np.roll(sh,-2,0))*.5,-.25,.25); return np.clip(a*(1-sh[...,None])*(.86+.28*big[...,None]),0,1)
 save('brick',brick(480,640,6,4,41,4,[.80,.74,.68]))
 sl=noise(512,1024,5,8,6,51); cr=np.abs(noise(512,1024,4,6,5,52)-.5); a=.62+(sl-.5)*.5-np.exp(-(cr/.012)**2)*.12
