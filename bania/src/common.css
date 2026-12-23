@@ -103,7 +103,10 @@ dialog{border:0;padding:0;color:var(--steam);background:var(--coal);max-width:no
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:16px 0;border-top:1px solid rgb(243 238 230/.17)}.crow div:first-child{display:grid;gap:2px;font-size:16px}.crow div:first-child span{opacity:.78;font-size:15px}.crow strong{font:400 25px/1 Zrub,sans-serif;color:var(--brass-l);white-space:nowrap}
 .del{justify-self:end;min-height:44px;border:0;background:none;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}.del:hover{color:var(--brass-l)}
 .cf{padding:16px 26px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px;border-top:1px solid rgb(243 238 230/.3)}.cf p{margin:0;font-size:15px}.sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.sum b{font:400 38px/1 Zrub,sans-serif;color:var(--brass-l)}
+.cf .over{color:var(--brass-l)}
+@media(max-height:640px){.cartd[open]{display:block;overflow-y:auto}.cb{overflow:visible}}
 /* баня в 3D */
+.flat .cv{background:center/cover}.flat .vb>:not(.tk),.flat .cv canvas{display:none!important}.flat .vl{inset:auto 0 110px;text-shadow:0 0 14px #000}
 .view3{width:100vw;height:100dvh;margin:0;background:#0d0b0a}.view3 .cv{position:absolute;inset:0;cursor:grab;outline-offset:-4px}.view3 .cv:active{cursor:grabbing}.cv canvas{display:block;width:100%;height:100%}
 .view3 .cv canvas{transition:opacity .45s}.view3.wait .cv canvas{opacity:.15}
 .vt{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 14px 44px 26px;background:linear-gradient(rgb(13 11 10/.8),transparent);pointer-events:none}.vt h2{font-size:clamp(30px,4vw,56px);padding-top:4px}.vt .x{pointer-events:auto}
@@ -143,5 +146,5 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
  .occ li{grid-template-columns:1fr}.map{margin:0 calc(var(--gut)*-1);min-height:320px}
 }
 @media(max-width:600px){.baths{grid-template-columns:1fr}.bath h3{font-size:44px}.pickr{gap:20px 24px}.seg label{padding:0 18px}.foot{padding-bottom:110px}.cta2 .btn{width:100%}.plist li{font-size:16px;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.plist b{grid-row:1;grid-column:2}.qty{grid-column:1/-1;justify-items:start}.steps{grid-template-columns:1fr}.scr{aspect-ratio:1/1.15;margin:0 -8px}
- .vb{gap:10px;padding:54px 14px max(12px,env(safe-area-inset-bottom))}.vb .rooms{width:100%}.vb .rooms label{flex:1;padding:0 6px;font-size:15px;min-height:46px;text-align:center;line-height:1.1}.vb .btn{min-height:46px;padding:0 14px;font-size:15px}.vb .step button{width:44px;height:44px}.tk{margin-left:0;flex:1}.vt{padding-left:18px}.ppl{gap:8px;font-size:15px}.vn{font-size:14px}}
+ .vb{gap:10px;padding:54px 14px max(12px,env(safe-area-inset-bottom))}.vb .rooms{width:100%}.vb .rooms label{flex:1;padding:0 6px;font-size:15px;min-height:46px;text-align:center;line-height:1.1}.vb .btn{min-height:46px;padding:0 14px;font-size:15px}.vb .step button{width:44px;height:44px}.vb .tk{margin-left:0;flex:1 0 auto}.vt{padding-left:18px}.ppl{gap:8px;font-size:15px}.vn{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rise{opacity:1;translate:none}}
