@@ -47,7 +47,7 @@
   let view = 'intro', start = 0, settle = 1;
   const route = () => { const h = location.hash.slice(1), w = works.find(x => x.id === h); return w ? ['project', w] : h === 'roboty' ? ['works'] : ['intro']; };
   function show(first) {
-    const [v, w] = route(), from = view, cover = document.querySelector(`.work[href="#${w?.id}"] .wide`);
+    const [v, w] = route(), from = view;
     const swap = () => {
       if ($('full').open) $('full').close();
       view = v; body.dataset.view = v; start = 0; body.classList.remove('going');
@@ -59,11 +59,7 @@
       if (!first) (v === 'project' ? $('p-h') : v === 'works' ? $('w-h') : $('enter')).focus({ preventScroll: true });
       dirty = true;
     };
-    /* Знімок роботи плавно виростає в обкладинку сторінки */
-    if (!first && from === 'works' && cover && document.startViewTransition && !still.matches) {
-      cover.style.viewTransitionName = 'cover';
-      document.startViewTransition(() => { cover.style.viewTransitionName = ''; swap(); document.querySelector('.cover>*').style.viewTransitionName = 'cover'; });
-    } else swap();
+    swap();
   }
   function enter() {
     if (start || view !== 'intro') return;
@@ -86,7 +82,7 @@
   addEventListener('pointerup', e => e.pointerType !== 'mouse' && out());
   addEventListener('resize', () => dirty = true);
 
-  let last = 0, clock = 4;
+  let last = 0, clock = 4, odd = false;
   const frame = now => {
     requestAnimationFrame(frame);
     const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
@@ -102,9 +98,10 @@
     } else {
       /* код збирається знову, але тихіше, щоб не заважати роботам */
       settle = still.matches ? 0 : settle * Math.exp(-dt * 2.6); e = settle; dim = .3 * (1 - settle);
-      $('list').style.setProperty('--tx', l[0].toFixed(3)); $('list').style.setProperty('--ty', l[1].toFixed(3));
     }
-    render?.({ t: clock, dt: still.matches ? 0 : raw, e, dim, m: still.matches ? [9, 9] : m, lx: l[0], ly: l[1] });
+    /* під роботами тло тихе, тож вистачає половини кадрів */
+    if (view === 'works' && settle < .02 && (odd = !odd) && !still.matches) return;
+    render?.({ t: clock, dt: still.matches || view === 'works' ? 0 : raw, e, dim, calm: view === 'works', m: still.matches ? [9, 9] : m, lx: l[0], ly: l[1] });
   };
   addEventListener('hashchange', () => show());
   show(true);

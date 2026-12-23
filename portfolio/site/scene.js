@@ -113,10 +113,10 @@ window.createScene = function (canvas, redraw) {
     if (ms > 20 && level < LEVELS.length - 1) { level += ms > 34 ? 2 : 1; level = Math.min(level, LEVELS.length - 1); wait = 15; ups = 99; }
     else if (ms < 17.5 && level > 0 && LEVELS[level - 1][0] <= (devicePixelRatio || 1) && ups < 1) { level--; ups++; wait = 15; }
   }
-  /* s: t час, dt тривалість кадру, e розліт 0…1, dim яскравість, m курсор, lx і ly нахил камери */
+  /* s: t час, dt тривалість кадру, e розліт 0…1, dim яскравість, m курсор, lx і ly нахил камери, calm полегшений режим для тла */
   function render(s) {
     if (s.dt) pace(s.dt);
-    const [q, set] = LEVELS[level], dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(q, dpr, 1440 / Math.min(canvas.clientWidth, canvas.clientHeight));  /* не більше 1440p */
+    const [q, set] = LEVELS[s.calm ? Math.max(level, 4) : level], dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(q, dpr, 1440 / Math.min(canvas.clientWidth, canvas.clientHeight));  /* не більше 1440p */
     const w = Math.max(1, Math.round(canvas.clientWidth * k)), h = Math.max(1, Math.round(canvas.clientHeight * k));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const f = SETS[set];

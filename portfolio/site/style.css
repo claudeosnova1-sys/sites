@@ -27,10 +27,10 @@ header a{display:flex;align-items:center;min-height:44px;text-decoration:none}he
 .work h3{font-size:clamp(40px,5.6vw,92px)}
 .work .txt{display:grid;gap:22px;justify-items:start}.work p{max-width:26em}
 .duo{position:relative;padding:0 9% 7% 0;perspective:1400px}
-.duo>div{position:relative;transform-style:preserve-3d;transform:rotateY(calc(-13deg + var(--tx,0)*9deg)) rotateX(calc(5deg + var(--ty,0)*-7deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.work:hover .duo>div{transform:rotateY(calc(-5deg + var(--tx,0)*9deg)) rotateX(calc(2deg + var(--ty,0)*-7deg))}
-.duo .wide{width:100%;border-radius:12px;box-shadow:0 40px 90px #000}
-.duo .tall{position:absolute;right:-9%;bottom:-12%;width:25%;border-radius:18px;outline:6px solid #000;box-shadow:0 0 0 7px #444,0 30px 60px #000;transform:translateZ(70px)}
+.duo>div{position:relative;transform-style:preserve-3d;transform:rotateY(-13deg) rotateX(5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.work:hover .duo>div{transform:rotateY(-5deg) rotateX(2deg)}
+.duo .wide{width:100%;border-radius:12px}
+.duo .tall{position:absolute;right:-9%;bottom:-12%;width:25%;border-radius:18px;outline:6px solid #000;box-shadow:0 0 0 7px #444;transform:translateZ(70px)}
 /* місце під майбутню картинку */
 .ph{display:grid;place-content:center;justify-items:center;gap:16px;background:#101010;border:2px solid #6a6a6a;color:#c4c4c4;font-size:clamp(13px,1.3vw,18px);font-weight:500;text-align:center}
 .ph i{width:44px;height:44px;background:linear-gradient(#fff,#fff) 50%/100% 8px no-repeat,linear-gradient(#fff,#fff) 50%/8px 100% no-repeat}
@@ -38,9 +38,9 @@ header a{display:flex;align-items:center;min-height:44px;text-decoration:none}he
 .phone .ph{height:100%;border-radius:34px}
 @media(min-width:821px){.work:nth-child(even) .txt{order:2}.work:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .come .txt>*,.come .duo{animation:come .8s cubic-bezier(.2,.8,.2,1) backwards}.come .duo{animation-name:deep;animation-delay:.1s}
-@keyframes come{from{opacity:0;transform:translateY(30px)}}@keyframes deep{from{opacity:0;transform:scale(.55)}}
+@keyframes open{from{opacity:0}}@keyframes come{from{opacity:0;transform:translateY(30px)}}@keyframes deep{from{opacity:0;transform:scale(.55)}}
 
-#project{background:#000;padding-top:clamp(96px,14vh,150px)}
+#project{background:#000;animation:open .3s ease-out;padding-top:clamp(96px,14vh,150px)}
 #project>*{padding-inline:var(--gut)}
 .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,4vw,72px);align-items:end}
 .top h1{font-size:clamp(42px,7.4vw,116px)}
@@ -77,4 +77,4 @@ dialog[open]{display:flex;flex-direction:column}#close{align-self:flex-end;min-h
 }
 @media(max-height:500px){.try{grid-template-columns:minmax(0,1fr)}.phone{display:none}#intro{gap:12px;padding-top:60px}#intro h1{font-size:min(8vw,17vh);max-width:none}.work{padding-block:70px 30px}}
 @media(max-height:500px) and (min-width:600px) and (max-width:900px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.work h3{font-size:36px}.work .txt{gap:12px}}
-@media(prefers-reduced-motion:reduce){*,::view-transition-group(*){transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
