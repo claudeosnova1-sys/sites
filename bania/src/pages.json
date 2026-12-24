@@ -115,7 +115,7 @@
 ],
 [
 "p",
-"Не впевнені? <a href=\"#bron\">Зателефонуйте або напишіть у Viber</a>, скільки буде гостей і на яку дату, — підкажемо вільну лазню, яка підійде."
+"Не впевнені? <a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a>, скільки буде гостей і на яку дату, — підкажемо вільну лазню, яка підійде."
 ]
 ],
 "h": "Банний комплекс на Дніпрі: 4 лазні на дровах"
@@ -449,9 +449,9 @@
 [
 "ol.prose",
 [
-"Зателефонуйте або напишіть у Viber на +38 097 232 70 80.",
-"Ми підтвердимо вільний час і назвемо суму передоплати.",
-"Після передоплати лазня закріплена за вами."
+"Оберіть лазню, дату і час, додайте послуги: сайт одразу покаже суму і передоплату.",
+"Внесіть передоплату карткою, Apple Pay або Google Pay.",
+"Лазня закріплена за вами. Решту сплачуєте на місці."
 ]
 ],
 [
@@ -484,7 +484,7 @@
 ],
 [
 "p",
-"Після <a href=\"#bron\">дзвінка чи повідомлення у Viber</a> ми підтверджуємо вільний час і домовляємося про передоплату — так лазня закріплюється за вами. Решту оплачуєте на місці."
+"Час закріплюється за вами одразу після передоплати <a href=\"#bron\">на сайті</a>. Решту оплачуєте на місці. Ніч, добу й компанії понад норму оформлюйте заявкою: адміністратор назве ціну."
 ]
 ],
 "h": "Ціни на лазні на дровах у Києві"
@@ -683,7 +683,7 @@
 ],
 [
 "p",
-"Розкажіть <a href=\"#bron\">телефоном або у Viber</a>, що святкуєте і скільки буде гостей, — підберемо лазню і підкажемо, що замовити: банщика, мангал чи ночівлю."
+"Розкажіть <a href=\"viber://chat?number=%2B380972327080\">телефоном або у Viber</a>, що святкуєте і скільки буде гостей, — підберемо лазню і підкажемо, що замовити: банщика, мангал чи ночівлю."
 ],
 [
 "h2",
@@ -799,7 +799,7 @@
 ],
 [
 "p",
-"Вперше в лазні на дровах? Прочитайте, <a href=\"#/blog/yak-pravylno-parytysya\">як правильно паритися</a>, і <a href=\"#bron\">забронюйте вечір</a> телефоном або у Viber."
+"Вперше в лазні на дровах? Прочитайте, <a href=\"#/blog/yak-pravylno-parytysya\">як правильно паритися</a>, і <a href=\"#bron\">забронюйте вечір</a>."
 ],
 [
 "h2",
@@ -906,7 +906,7 @@
 ],
 [
 "p",
-"У будні вільного часу більше, ніж у вихідні. <a href=\"#bron\">Зателефонуйте або напишіть у Viber</a>, і ми підберемо дату."
+"У будні вільного часу більше, ніж у вихідні. <a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a>, і ми підберемо дату."
 ],
 [
 "h2",
@@ -988,7 +988,7 @@
 ],
 [
 "p",
-"Святкові дні розбирають швидко, тож <a href=\"#bron\">бронюйте телефоном або у Viber</a> заздалегідь."
+"Святкові дні розбирають швидко, тож <a href=\"#bron\">бронюйте</a> заздалегідь."
 ]
 ],
 "h": "Водохреще в лазні"
@@ -1262,7 +1262,7 @@
 ],
 [
 "p",
-"<a href=\"#bron\">Зателефонуйте або напишіть у Viber</a> на +38 097 232 70 80: назвіть дату, час і кількість гостей. Зимові вихідні розбирають швидко, тож бронюйте заздалегідь. Ми на Осокорках, поруч із метро Славутич."
+"<a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a> на +38 097 232 70 80: назвіть дату, час і кількість гостей. Зимові вихідні розбирають швидко, тож бронюйте заздалегідь. Ми на Осокорках, поруч із метро Славутич."
 ]
 ],
 "h": "Баня з ополонкою в Києві: Дніпро замість басейну і купелі",
@@ -1891,7 +1891,7 @@
 ],
 [
 "p",
-"Вихідні та святкові дні розбирають швидко. <a href=\"#bron\">Зателефонуйте або напишіть у Viber</a> за 1–2 тижні: назвіть дату, час, кількість гостей і побажання. Ми підтвердимо вільний час і домовимося про передоплату."
+"Вихідні та святкові дні розбирають швидко. <a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a> за 1–2 тижні: назвіть дату, час, кількість гостей і побажання. Ми підтвердимо вільний час і домовимося про передоплату."
 ],
 [
 "h2",
@@ -1968,7 +1968,7 @@
 ],
 [
 "p",
-"Усі лазні стоять поруч на затоці Дніпра на Осокорках. Кожна — окремий будиночок, тож на місці ви будете тільки своєю компанією. Ціни всіх лазень зібрані на сторінці <a href=\"#/tsiny\">ціни</a>, а вільний час можна уточнити <a href=\"#bron\">телефоном або у Viber</a>."
+"Усі лазні стоять поруч на затоці Дніпра на Осокорках. Кожна — окремий будиночок, тож на місці ви будете тільки своєю компанією. Ціни всіх лазень зібрані на сторінці <a href=\"#/tsiny\">ціни</a>, а вільний час можна уточнити <a href=\"viber://chat?number=%2B380972327080\">телефоном або у Viber</a>."
 ],
 [
 "h2",
@@ -2031,7 +2031,7 @@
 ],
 [
 "p",
-"Зателефонуйте або напишіть у Viber на +38 097 232 70 80. Ми підтвердимо вільний час і домовимося про передоплату — після неї бронь закріплюється за вами."
+"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a> та внесіть передоплату: бронь підтвердиться сама. Можна і телефоном чи у Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -2281,7 +2281,7 @@
 [
 "ul",
 [
-"Лазню бронюють телефоном або у Viber і підтверджують передоплатою. Умови перенесення й повернення передоплати адміністратор повідомляє під час бронювання.",
+"Лазню бронюють на сайті, телефоном або у Viber і підтверджують передоплатою. Умови перенесення й повернення передоплати адміністратор повідомляє під час бронювання.",
 "Будь ласка, приїжджайте вчасно: час оренди рахується з початку броні.",
 "Перед виїздом звільніть лазню вчасно — за нами можуть чекати інші гості."
 ]
@@ -2303,6 +2303,76 @@
 ]
 ],
 "h": "Правила відвідування"
+},
+"pryvatnist": {
+"t": "Політика приватності | Бані на Дніпрі",
+"d": "Які дані ми беремо для броні та що з ними робимо.",
+"h": "Політика приватності",
+"b": [
+[
+"p",
+"Коротко: ми беремо лише те, без чого не можна забронювати лазню, і нікому це не продаємо."
+],
+[
+"h2",
+"Що ми збираємо"
+],
+[
+"ul",
+[
+"Ім’я і номер телефону.",
+"Дані броні: лазня, дата, час, кількість гостей, послуги, суми.",
+"Якщо ви бронюєте через Telegram, номер вашого чату з ботом, щоб надіслати підтвердження й нагадування."
+]
+],
+[
+"h2",
+"Навіщо"
+],
+[
+"ul",
+[
+"Закріпити за вами час і зв’язатися щодо броні.",
+"Прийняти передоплату або повернути її.",
+"Нагадати про візит, якщо ви увімкнули Telegram."
+]
+],
+[
+"h2",
+"Хто ще бачить дані"
+],
+[
+"ul",
+[
+"Адміністратор лазень.",
+"plata by mono (monobank) приймає оплату. Дані картки ви вводите на сторінці банку, ми їх не бачимо і не зберігаємо.",
+"Telegram, якщо ви користуєтеся ботом.",
+"Google Analytics показує нам знеособлену статистику відвідувань."
+]
+],
+[
+"h2",
+"Скільки зберігаємо"
+],
+[
+"ul",
+[
+"Ім’я і телефон стираємо через 365 днів після візиту. Суми броней залишаються для обліку без ваших даних.",
+"Мова сайту, кошик і номер останньої броні зберігаються у вашому браузері. Їх можна стерти разом з даними сайту."
+]
+],
+[
+"h2",
+"Ваші права"
+],
+[
+"ul",
+[
+"Ви можете дізнатися, які ваші дані в нас є, виправити їх або попросити стерти. Подзвоніть: <a href=\"tel:+380972327080\">+38 097 232 70 80</a>.",
+"«Бані на Дніпрі», Осокорський провулок, 18, Київ."
+]
+]
+]
 }
 },
 "ru": {
@@ -2421,7 +2491,7 @@
 ],
 [
 "p",
-"Не уверены? <a href=\"#bron\">Позвоните или напишите в Viber</a>, сколько будет гостей и на какую дату, — подскажем свободную баню, которая подойдёт."
+"Не уверены? <a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a>, сколько будет гостей и на какую дату, — подскажем свободную баню, которая подойдёт."
 ]
 ],
 "h": "Банный комплекс на Днепре: 4 бани на дровах"
@@ -2755,9 +2825,9 @@
 [
 "ol.prose",
 [
-"Позвоните или напишите в Viber на +38 097 232 70 80.",
-"Мы подтвердим свободное время и назовём сумму предоплаты.",
-"После предоплаты баня закреплена за вами."
+"Выберите баню, дату и время, добавьте услуги: сайт сразу покажет сумму и предоплату.",
+"Внесите предоплату картой, Apple Pay или Google Pay.",
+"Баня закреплена за вами. Остальное оплачиваете на месте."
 ]
 ],
 [
@@ -2790,7 +2860,7 @@
 ],
 [
 "p",
-"После <a href=\"#bron\">звонка или сообщения в Viber</a> мы подтверждаем свободное время и договариваемся о предоплате — так баня закрепляется за вами. Остальное оплачиваете на месте."
+"Время закрепляется за вами сразу после предоплаты <a href=\"#bron\">на сайте</a>. Остальное оплачиваете на месте. Ночь, сутки и компании больше нормы оформляйте заявкой: администратор назовёт цену."
 ]
 ],
 "h": "Цены на бани на дровах в Киеве"
@@ -2989,7 +3059,7 @@
 ],
 [
 "p",
-"Расскажите <a href=\"#bron\">по телефону или в Viber</a>, что празднуете и сколько будет гостей, — подберём баню и подскажем, что заказать: банщика, мангал или ночёвку."
+"Расскажите <a href=\"viber://chat?number=%2B380972327080\">по телефону или в Viber</a>, что празднуете и сколько будет гостей, — подберём баню и подскажем, что заказать: банщика, мангал или ночёвку."
 ],
 [
 "h2",
@@ -3105,7 +3175,7 @@
 ],
 [
 "p",
-"Впервые в бане на дровах? Прочитайте, <a href=\"#/blog/yak-pravylno-parytysya\">как правильно париться</a>, и <a href=\"#bron\">забронируйте вечер</a> по телефону или в Viber."
+"Впервые в бане на дровах? Прочитайте, <a href=\"#/blog/yak-pravylno-parytysya\">как правильно париться</a>, и <a href=\"#bron\">забронируйте вечер</a>."
 ],
 [
 "h2",
@@ -3212,7 +3282,7 @@
 ],
 [
 "p",
-"В будни свободного времени больше, чем в выходные. <a href=\"#bron\">Позвоните или напишите в Viber</a>, и мы подберём дату."
+"В будни свободного времени больше, чем в выходные. <a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a>, и мы подберём дату."
 ],
 [
 "h2",
@@ -3294,7 +3364,7 @@
 ],
 [
 "p",
-"Праздничные дни разбирают быстро, так что <a href=\"#bron\">бронируйте по телефону или в Viber</a> заранее."
+"Праздничные дни разбирают быстро, так что <a href=\"#bron\">бронируйте</a> заранее."
 ]
 ],
 "h": "Крещение в бане"
@@ -3568,7 +3638,7 @@
 ],
 [
 "p",
-"<a href=\"#bron\">Позвоните или напишите в Viber</a> на +38 097 232 70 80: назовите дату, время и количество гостей. Зимние выходные разбирают быстро, так что бронируйте заранее. Мы на Осокорках, рядом с метро Славутич."
+"<a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a> на +38 097 232 70 80: назовите дату, время и количество гостей. Зимние выходные разбирают быстро, так что бронируйте заранее. Мы на Осокорках, рядом с метро Славутич."
 ]
 ],
 "h": "Баня с прорубью в Киеве: Днепр вместо бассейна и купели",
@@ -4197,7 +4267,7 @@
 ],
 [
 "p",
-"Выходные и праздничные дни разбирают быстро. <a href=\"#bron\">Позвоните или напишите в Viber</a> за 1–2 недели: назовите дату, время, количество гостей и пожелания. Мы подтвердим свободное время и договоримся о предоплате."
+"Выходные и праздничные дни разбирают быстро. <a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a> за 1–2 недели: назовите дату, время, количество гостей и пожелания. Мы подтвердим свободное время и договоримся о предоплате."
 ],
 [
 "h2",
@@ -4274,7 +4344,7 @@
 ],
 [
 "p",
-"Все бани стоят рядом на заливе Днепра на Осокорках. Каждая — отдельный домик, так что на месте вы будете только своей компанией. Цены всех бань собраны на странице <a href=\"#/tsiny\">цены</a>, а свободное время можно уточнить <a href=\"#bron\">по телефону или в Viber</a>."
+"Все бани стоят рядом на заливе Днепра на Осокорках. Каждая — отдельный домик, так что на месте вы будете только своей компанией. Цены всех бань собраны на странице <a href=\"#/tsiny\">цены</a>, а свободное время можно уточнить <a href=\"viber://chat?number=%2B380972327080\">по телефону или в Viber</a>."
 ],
 [
 "h2",
@@ -4337,7 +4407,7 @@
 ],
 [
 "p",
-"Позвоните или напишите в Viber на +38 097 232 70 80. Мы подтвердим свободное время и договоримся о предоплате — после неё бронь закрепляется за вами."
+"Выберите баню, дату и время <a href=\"#bron\">на сайте</a> и внесите предоплату: бронь подтвердится сама. Можно и по телефону или в Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -4587,7 +4657,7 @@
 [
 "ul",
 [
-"Баню бронируют по телефону или в Viber и подтверждают предоплатой. Условия переноса и возврата предоплаты администратор сообщает при бронировании.",
+"Баню бронируют на сайте, по телефону или в Viber и подтверждают предоплатой. Условия переноса и возврата предоплаты администратор сообщает при бронировании.",
 "Пожалуйста, приезжайте вовремя: время аренды считается с начала брони.",
 "Перед отъездом освободите баню вовремя — после вас могут ждать другие гости."
 ]
@@ -4609,6 +4679,76 @@
 ]
 ],
 "h": "Правила посещения"
+},
+"pryvatnist": {
+"t": "Политика приватности | Бани на Днепре",
+"d": "Какие данные мы берём для брони и что с ними делаем.",
+"h": "Политика приватности",
+"b": [
+[
+"p",
+"Коротко: мы берём только то, без чего нельзя забронировать баню, и никому это не продаём."
+],
+[
+"h2",
+"Что мы собираем"
+],
+[
+"ul",
+[
+"Имя и номер телефона.",
+"Данные брони: баня, дата, время, количество гостей, услуги, суммы.",
+"Если вы бронируете через Telegram, номер вашего чата с ботом, чтобы прислать подтверждение и напоминание."
+]
+],
+[
+"h2",
+"Зачем"
+],
+[
+"ul",
+[
+"Закрепить за вами время и связаться по поводу брони.",
+"Принять предоплату или вернуть её.",
+"Напомнить о визите, если вы включили Telegram."
+]
+],
+[
+"h2",
+"Кто ещё видит данные"
+],
+[
+"ul",
+[
+"Администратор бань.",
+"plata by mono (monobank) принимает оплату. Данные карты вы вводите на странице банка, мы их не видим и не храним.",
+"Telegram, если вы пользуетесь ботом.",
+"Google Analytics показывает нам обезличенную статистику посещений."
+]
+],
+[
+"h2",
+"Сколько храним"
+],
+[
+"ul",
+[
+"Имя и телефон стираем через 365 дней после визита. Суммы броней остаются для учёта без ваших данных.",
+"Язык сайта, корзина и номер последней брони хранятся в вашем браузере. Их можно стереть вместе с данными сайта."
+]
+],
+[
+"h2",
+"Ваши права"
+],
+[
+"ul",
+[
+"Вы можете узнать, какие ваши данные у нас есть, исправить их или попросить стереть. Позвоните: <a href=\"tel:+380972327080\">+38 097 232 70 80</a>.",
+"«Бани на Днепре», Осокорский переулок, 18, Киев."
+]
+]
+]
 }
 },
 "en": {
@@ -4727,7 +4867,7 @@
 ],
 [
 "p",
-"Not sure? <a href=\"#bron\">Call or message us on Viber</a> with the date and number of guests, and we will suggest a free banya that fits."
+"Not sure? <a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> with the date and number of guests, and we will suggest a free banya that fits."
 ]
 ],
 "h": "Our four wood-fired banyas on the Dnipro"
@@ -5061,9 +5201,9 @@
 [
 "ol.prose",
 [
-"Call or message us on Viber at +38 097 232 70 80.",
-"We confirm the time slot and tell you the deposit amount.",
-"Once the deposit is paid, the banya is yours."
+"Choose a banya, a date and a time and add services: the site shows the total and the deposit right away.",
+"Pay the deposit by card, Apple Pay or Google Pay.",
+"The banya is yours. You pay the rest on site."
 ]
 ],
 [
@@ -5096,7 +5236,7 @@
 ],
 [
 "p",
-"After you <a href=\"#bron\">call or message us on Viber</a>, we confirm the slot and agree on a prepayment. That holds the banya for you. You pay the rest when you arrive."
+"Your time is secured as soon as you pay the deposit <a href=\"#bron\">on the site</a>. You pay the rest when you arrive. Nights, full days and larger groups go as a request: the administrator names the price."
 ]
 ],
 "h": "Banya prices in Kyiv"
@@ -5295,7 +5435,7 @@
 ],
 [
 "p",
-"Tell us <a href=\"#bron\">by phone or on Viber</a> what you are celebrating and how many people are coming. We will pick a banya and suggest extras: a bath attendant, a grill or an overnight stay."
+"Tell us <a href=\"viber://chat?number=%2B380972327080\">by phone or on Viber</a> what you are celebrating and how many people are coming. We will pick a banya and suggest extras: a bath attendant, a grill or an overnight stay."
 ],
 [
 "h2",
@@ -5411,7 +5551,7 @@
 ],
 [
 "p",
-"First time in a wood-fired banya? Read <a href=\"#/blog/yak-pravylno-parytysya\">how to steam properly</a>, then <a href=\"#bron\">book your evening</a> by phone or on Viber."
+"First time in a wood-fired banya? Read <a href=\"#/blog/yak-pravylno-parytysya\">how to steam properly</a>, then <a href=\"#bron\">book your evening</a>."
 ],
 [
 "h2",
@@ -5518,7 +5658,7 @@
 ],
 [
 "p",
-"Weekdays have more free slots than weekends. <a href=\"#bron\">Call or message us on Viber</a> and we will find a date."
+"Weekdays have more free slots than weekends. <a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> and we will find a date."
 ],
 [
 "h2",
@@ -5600,7 +5740,7 @@
 ],
 [
 "p",
-"Holiday dates go fast, so <a href=\"#bron\">book by phone or on Viber</a> early."
+"Holiday dates go fast, so <a href=\"#bron\">book</a> early."
 ]
 ],
 "h": "Epiphany at the banya"
@@ -5870,7 +6010,7 @@
 ],
 [
 "p",
-"<a href=\"#bron\">Call or message us on Viber</a> at +38 097 232 70 80 with the date, time and number of guests. Winter weekends fill up fast, so book ahead. We are in Osokorky, near Slavutych metro."
+"<a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> at +38 097 232 70 80 with the date, time and number of guests. Winter weekends fill up fast, so book ahead. We are in Osokorky, near Slavutych metro."
 ]
 ],
 "h": "Banya with an ice hole in Kyiv: the Dnipro instead of a plunge pool",
@@ -6499,7 +6639,7 @@
 ],
 [
 "p",
-"Weekends and holidays go quickly. <a href=\"#bron\">Call or message us on Viber</a> 1–2 weeks ahead with the date, time, number of guests and any wishes. We will confirm the slot and agree on a prepayment."
+"Weekends and holidays go quickly. <a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> 1–2 weeks ahead with the date, time, number of guests and any wishes. We will confirm the slot and agree on a prepayment."
 ],
 [
 "h2",
@@ -6576,7 +6716,7 @@
 ],
 [
 "p",
-"All four banyas stand side by side on a Dnipro backwater in Osokorky. Each is a separate cabin, so it is just your group there. Prices for all four are on the <a href=\"#/tsiny\">prices</a> page. You can check free slots <a href=\"#bron\">by phone or on Viber</a>."
+"All four banyas stand side by side on a Dnipro backwater in Osokorky. Each is a separate cabin, so it is just your group there. Prices for all four are on the <a href=\"#/tsiny\">prices</a> page. You can check free slots <a href=\"viber://chat?number=%2B380972327080\">by phone or on Viber</a>."
 ],
 [
 "h2",
@@ -6639,7 +6779,7 @@
 ],
 [
 "p",
-"Call or message us on Viber at +38 097 232 70 80. We will confirm a free slot and arrange a deposit; once it is paid, the booking is yours."
+"Choose a banya, a date and a time <a href=\"#bron\">on the site</a> and pay the deposit: the booking confirms itself. You can also call or use Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -6889,7 +7029,7 @@
 [
 "ul",
 [
-"Book by phone or Viber; a deposit confirms the booking. The administrator will explain the rescheduling and refund terms when you book.",
+"Book on the site, by phone or on Viber; a deposit confirms the booking. The administrator will explain the rescheduling and refund terms when you book.",
 "Please arrive on time: your rental starts at the booked time.",
 "Please leave on time when your booking ends, as other guests may be waiting."
 ]
@@ -6911,6 +7051,76 @@
 ]
 ],
 "h": "House rules"
+},
+"pryvatnist": {
+"t": "Privacy policy | Bani na Dnipri",
+"d": "What data we take for a booking and what we do with it.",
+"h": "Privacy policy",
+"b": [
+[
+"p",
+"In short: we only take what we need to book a banya, and we never sell it."
+],
+[
+"h2",
+"What we collect"
+],
+[
+"ul",
+[
+"Your name and phone number.",
+"Booking details: banya, date, time, number of guests, services and amounts.",
+"If you book through Telegram, your chat number with the bot, so we can send a confirmation and a reminder."
+]
+],
+[
+"h2",
+"Why"
+],
+[
+"ul",
+[
+"To hold your time and contact you about the booking.",
+"To take the deposit or return it.",
+"To remind you of your visit if you turned Telegram on."
+]
+],
+[
+"h2",
+"Who else sees the data"
+],
+[
+"ul",
+[
+"The banya administrator.",
+"plata by mono (monobank) takes the payment. You enter your card details on the bank’s page; we never see or store them.",
+"Telegram, if you use the bot.",
+"Google Analytics shows us anonymous visit statistics."
+]
+],
+[
+"h2",
+"How long we keep it"
+],
+[
+"ul",
+[
+"We erase your name and phone 365 days after the visit. Booking amounts stay in our records without your details.",
+"The site language, your basket and your last booking number are stored in your browser. You can erase them with the site data."
+]
+],
+[
+"h2",
+"Your rights"
+],
+[
+"ul",
+[
+"You can ask what data we hold, correct it or have it erased. Call <a href=\"tel:+380972327080\">+38 097 232 70 80</a>.",
+"Bani na Dnipri, 18 Osokorskyi Lane, Kyiv."
+]
+]
+]
 }
 }
 }

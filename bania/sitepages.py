@@ -99,7 +99,7 @@ def page(lang, slug, P):
     if slug == 'kontakty':
         e = f'<div class="acts"><a class="btn hot" href="{GMAP}">{u["go"]}</a><a class="btn ghost" href="tel:+380972327080">{u["call"]}</a><a class="btn ghost" href="viber://chat?number=%2B380972327080">{u["viber"]}</a></div>'
         return top(lang, slug, P, h, lead, '', e) + sections(bs) + booking(u)
-    if slug == 'pravyla': return top(lang, slug, P, h, lead) + sections(bs)
+    if slug in ('pravyla', 'pryvatnist'): return top(lang, slug, P, h, lead) + sections(bs)
     if slug.startswith('podii/'):
         ex = ''
         if 'check' in bs[0][0]: ex, bs = block(bs[0]), bs[1:]

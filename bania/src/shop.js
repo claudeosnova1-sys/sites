@@ -1,5 +1,5 @@
 // Кошик: лазня, години, послуги. Живе у браузері, на сервер нічого не йде.
-const BAG='bania-cart',bag=(()=>{const d={bath:null,hours:2,q:{},g:0,day:''};try{const o=JSON.parse(localStorage.getItem(BAG));if(!o)return d;if(BATHS[o.bath])d.bath=+o.bath;if(o.g>0)d.g=Math.min(12,o.g|0);if(o.day==='we')d.day='we';d.hours=Math.min(24,Math.max(1,+o.hours|0||2));for(const i in o.q||{})if(PRICES[i]&&o.q[i]>0)d.q[i]=Math.min(99,o.q[i]|0)}catch{}return d})();
+const BAG='bania-cart',bag=(()=>{const d={bath:null,hours:2,q:{},g:0,day:''};try{const o=JSON.parse(localStorage.getItem(BAG));if(!o)return d;if(BATHS[o.bath])d.bath=+o.bath;if(o.g>0)d.g=Math.min(24,o.g|0);if(o.day==='we')d.day='we';d.hours=Math.min(24,Math.max(1,+o.hours|0||2));for(const i in o.q||{})if(PRICES[i]&&o.q[i]>0)d.q[i]=Math.min(99,o.q[i]|0)}catch{}return d})();
 const keep=()=>{bag.g=guests;bag.day=day();try{localStorage.setItem(BAG,JSON.stringify(bag))}catch{}cartUI()};
 if(bag.g)guests=bag.g;if(bag.day==='we')$('[name=day][value=we]').checked=true;
 const stepper=(v,min,max,set,name,unit='')=>{const t=L().k,d=el('div','step sm'),m=el('button','','−'),o=el('output','',v+unit),p=el('button','','+');m.type=p.type='button';m.setAttribute('aria-label',t.less+': '+name);p.setAttribute('aria-label',t.more+': '+name);m.disabled=v<=min;p.disabled=v>=max;m.onclick=()=>{set(v-1);refocus(d,0)};p.onclick=()=>{set(v+1);refocus(d,1)};d.dataset.n=name;d.append(m,o,p);return d};
@@ -7,22 +7,23 @@ const stepper=(v,min,max,set,name,unit='')=>{const t=L().k,d=el('div','step sm')
 const refocus=(d,i)=>{const n=[...document.querySelectorAll('.step.sm')].find(e=>e.dataset.n===d.dataset.n&&e.offsetParent);const b=n&&$$('button',n)[i];if(b)(b.disabled?$$('button',n)[1-i]:b).focus();else if($('.cartd').open)$('.cartd [data-close]').focus()};
 const setQ=(i,v)=>{v>0?bag.q[i]=v:delete bag.q[i];keep()};
 function cartUI(){const t=L(),k=t.k,n=Object.values(bag.q).reduce((a,b)=>a+b,0)+(bag.bath!=null?1:0),cur=t.s.cur,p=bag.bath!=null?BATHS[bag.bath][day()]:0;
- $('.bag i').textContent=n;$('.bag i').hidden=!n;$('.bag').setAttribute('aria-label',k.open+(n?': '+n:''));$('.cartd [data-close]').setAttribute('aria-label',t.v.close);
+ $('.bag i').textContent=n;$('.bag i').hidden=!n;$('.bag').setAttribute('aria-label',k.open+(n?': '+n:''));$('.cartd [data-close]').setAttribute('aria-label',t.v.close);if(bag.bath==null&&(step==='when'||step==='who'))step='cart';
  let sum=p*bag.hours,from=false;for(const i in bag.q){sum+=PRICES[i]*bag.q[i];if(i==5)from=true}
  $$('.plist .sv').forEach((li,i)=>{const q=$('.qty',li);if(bag.q[i])q.replaceChildren(stepper(bag.q[i],0,99,v=>setQ(i,v),t.s.i[i]));else{const c=i>5?guests:1,b=el('button','add',c>1?k.all(c):k.add);b.type='button';b.setAttribute('aria-label',b.textContent+': '+t.s.i[i]);b.onclick=()=>{setQ(i,c);const e=$$('.plist .sv')[i].querySelector('.step button:last-child');e&&e.focus()};q.replaceChildren(b)}});
  $('.tocart').textContent=k.h+(sum?': '+(from?k.from:'')+sum+cur:'');$('.tocart').hidden=!n;
+ if(step!=='cart'){bookUI();return}
  $('#ch').textContent=k.h;const cb=$('.cb');cb.replaceChildren();const row=(name,sub,ctl,cost,del)=>{const r=el('div','crow'),a=el('div');a.append(el('b','',name.replace('\u00ad','')));if(sub)a.append(el('span','',sub));const x=el('button','del',k.del);x.type='button';x.setAttribute('aria-label',k.del+': '+name.replace('\u00ad',''));x.onclick=()=>{del();$('.cartd [data-close]').focus()};r.append(a,el('strong','',cost),ctl,x);cb.append(r)};
  if(!n)cb.append(el('p','emp',k.empty));
  if(bag.bath!=null)row(t.b.i[bag.bath][0],`${p} ${t.b.hr}, ${day()==='wd'?k.wd:k.we}, ${k.for(guests)}`,stepper(bag.hours,1,24,v=>{bag.hours=v;keep()},k.hours,'\u00a0'+k.hu),p*bag.hours+cur,()=>{bag.bath=null;keep()});
  for(const i in bag.q)row(t.s.i[i],PRICES[i]+cur,stepper(bag.q[i],0,99,v=>setQ(i,v),t.s.i[i]+' '),(i==5?k.from:'')+PRICES[i]*bag.q[i]+cur,()=>setQ(i,0));
  const f=$('.cf');f.replaceChildren();if(n){const l=el('div','sum');l.append(el('span','',k.total),el('b','',(from?k.from:'')+sum+cur));f.append(l);if(guests>1)f.append(el('p','',k.each(Math.ceil(sum/guests))));if(bag.bath!=null&&guests>BATHS[bag.bath].max)f.append(el('p','over',t.v.full(BATHS[bag.bath].max)))}
  const mk=(c,x,fn)=>{const b=el('button',c,x);b.type='button';b.onclick=fn;return b},go=h=>()=>{$('.cartd').close();nav(h)};
- if(bag.bath==null)f.append(mk('btn hot',k.pick,go('#lazni')));else f.append(mk('btn hot',k.go,()=>say(t.soon)));f.append(mk('btn ghost',k.more2,go('#posluhy')));if(n)f.append(el('p','',k.note))}
+ if(bag.bath==null)f.append(mk('btn hot',k.pick,go('#lazni')));else f.append(mk('btn hot',B().go,openBook));f.append(mk('btn ghost',k.more2,go('#posluhy')));if(bag.bath!=null)f.append(mk('btn ghost',B().share,share))}
 function setG(v){guests=v;pickBath();keep()}
 const say=x=>{const d=document.querySelector('dialog[open]')||document.body,s=$('.toast');d.append(s);s.textContent=x;clearTimeout(tt);tt=setTimeout(()=>s.textContent='',6000)};
 const openD=d=>{d.showModal();document.documentElement.classList.add('lock')};
 $$('dialog').forEach(d=>{d.addEventListener('close',()=>{document.documentElement.classList.remove('lock');$('.toast').textContent='';document.body.append($('.toast'))});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
-document.addEventListener('click',e=>{const c=e.target.closest('[data-cart]'),k=e.target.closest('[data-take]'),s=e.target.closest('[data-see]');if(k){bag.bath=+k.dataset.take;keep()}if(c||k)openD($('.cartd'));if(s)see(+s.dataset.see)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cart]'),k=e.target.closest('[data-take]'),s=e.target.closest('[data-see]');if(k){bag.bath=+k.dataset.take;keep()}if(k)step='cart';if(c||k)openCart();if(s)see(+s.dataset.see)});
 // 3D: бібліотека й моделі лежать у сторінці текстом і розпаковуються лише тоді, коли потрібні
 let lib;const three=()=>lib??=new Promise((ok,no)=>{const s=document.createElement('script');s.textContent=$('#lib3d').textContent;document.head.append(s);window.Bania3D?ok(window.Bania3D):no(new Error('3d'))});
 const packs={},pack=n=>packs[n]??=(e=>e?JSON.parse(e.textContent):null)(document.getElementById('p-'+n));
@@ -33,7 +34,7 @@ async function room3(){const d=$('.view3'),l=$('.vl'),me=++busy2;busy=1;l.textCo
 let busy2=0;const photo=i=>{const p=$$('.pic3')[i],m=$('img',p);return m?`url(${m.currentSrc||m.src})`:getComputedStyle(p).backgroundImage};
 function see(i){vi=i;vg=Math.min(guests,BATHS[i].max);vt=false;room='outside';$('[name=room]').checked=true;openD($('.view3'));viewUI();room3()}
 $$('[name=room]').forEach(e=>e.onchange=()=>{room=e.value;viewUI();room3()});let sp=0;$('.sp').onclick=()=>V3&&V3.spot(++sp);$('.bu').onclick=()=>V3&&V3.burst();
-const vG=v=>{vg=v;vt=true;viewUI()};$('.pm').onclick=()=>vG(vg-1);$('.pp').onclick=()=>vG(vg+1);$('.tk').onclick=()=>{if(vt)setG(vg);bag.bath=vi;keep();$('.view3').close();openD($('.cartd'))};
+const vG=v=>{vg=v;vt=true;viewUI()};$('.pm').onclick=()=>vG(vg-1);$('.pp').onclick=()=>vG(vg+1);$('.tk').onclick=()=>{if(vt)setG(vg);bag.bath=vi;keep();$('.view3').close();step='cart';openCart()};
 $('.view3').addEventListener('close',()=>{V3&&V3.stop()});
 $('.view3 .cv').tabIndex=0;$('.view3 .cv').setAttribute('role','img');$('.view3').addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k&&V3&&!e.target.matches('input')){e.preventDefault();V3.turn(...k)}});
 // дорога від метро
@@ -51,5 +52,5 @@ function fUI(){const t=L().v;$('#fh').textContent=L().b.i[fi][0].replace('\u00ad
 function foto(i,at=0){fi=i;fn=at;const u=pack('foto')[BATHS[i].id].map(b=>'data:image/webp;base64,'+b),n=L().b.i[i][0].replace('\u00ad','');reel.replaceChildren(...u.map((s,k)=>{const m=new Image();m.src=s;m.alt=n+', '+L().v.one.toLowerCase()+' '+(k+1);m.decoding='async';return m}));$('.th').replaceChildren(...u.map((s,k)=>{const b=el('button'),m=new Image();b.type='button';m.src=s;m.alt='';b.append(m);b.onclick=()=>fgo(k);return b}));openD($('.fotos'));reel.style.scrollBehavior='auto';reel.scrollLeft=at*reel.clientWidth;fUI()}
 reel.addEventListener('scroll',()=>{clearTimeout(reel.t);reel.t=setTimeout(()=>{fn=Math.round(reel.scrollLeft/reel.clientWidth);fUI()},90)},{passive:true});
 $('.pv').onclick=()=>fgo(fn-1);$('.nx').onclick=()=>fgo(fn+1);$('.fotos').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();fgo(fn+d)}});
-$('.f3').onclick=()=>{$('.fotos').close();see(fi)};$('.fk').onclick=()=>{$('.fotos').close();bag.bath=fi;keep();openD($('.cartd'))};$('.ft').onclick=()=>{$('.view3').close();foto(vi)};
+$('.f3').onclick=()=>{$('.fotos').close();see(fi)};$('.fk').onclick=()=>{$('.fotos').close();bag.bath=fi;step='cart';keep();openCart()};$('.ft').onclick=()=>{$('.view3').close();foto(vi)};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-foto]');if(f)foto(+f.dataset.foto,+f.dataset.at||0)});
