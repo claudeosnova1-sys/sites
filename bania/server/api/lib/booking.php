@@ -1,10 +1,10 @@
 <?php
 // Брони: занятость, создание, оплата, перенос, отмена
 // Состояния: hold ждёт оплаты, paid оплачена, request заявка без цены, offer цена названа и ждёт оплаты,
-// phone записал администратор, block время закрыто, cancelled отменена, expired не оплачена вовремя, failed оплата не прошла
+// check квитанция пришла, администратор проверяет перевод, phone записал администратор, block время закрыто, cancelled отменена, expired не оплачена вовремя, failed оплата не прошла
 declare(strict_types=1);
 const GRACE = 120; // запас, чтобы банк успел сообщить об оплате в последнюю минуту
-const TAKEN = "(state IN ('paid','phone','block') OR (state IN ('hold','offer') AND hold+" . GRACE . '>?))';
+const TAKEN = "(state IN ('paid','phone','block','check') OR (state IN ('hold','offer') AND hold+" . GRACE . '>?))';
 
 function clash(int $bath, int $t0, int $t1, int $skip = 0): bool {
     $g = cfg('gap_min') * 60;
@@ -35,6 +35,7 @@ function extras($x): array {
     foreach ($x as $i => $n) if (isset(PRICES[$i]) && is_int($n) && $n > 0) $o[(int)$i] = min(99, $n);
     ksort($o); return $o;
 }
+function hold_min(): int { return (int)cfg(cfg('pay') === 'iban' ? 'iban_hold_min' : 'hold_min'); }
 /** Бронь с сайта. $tg: чат гостя, если он пришёл из Telegram */
 function book(array $in, ?int $tg = null): array {
     $idem = preg_match('/^[\w-]{16,64}$/', (string)($in['key'] ?? '')) ? $in['key'] : throw new Refuse('form');
@@ -48,6 +49,7 @@ function book(array $in, ?int $tg = null): array {
     $lang = in_array($in['lang'] ?? '', ['uk', 'ru', 'en'], true) ? $in['lang'] : 'uk';
     // без администратора в боте бронь никто не увидит: честнее попросить позвонить
     if (cfg('pay') !== 'test' && !row('SELECT chat FROM admin LIMIT 1')) throw new Refuse('closed');
+    if (cfg('pay') === 'iban' && (!iban_ok() || !cfg('tg_name'))) { plog('iban: проверьте iban, iban_name и tg_name в настройках'); throw new Refuse('closed'); }
     $ask = $guests > BATHS[$bath]['max'] || night($t0, $t1); $req = $ask || cfg('pay') === 'off'; // $ask: цену называет администратор
     $total = price($bath, $t0, $hours, $ex); $pre = prepay($total);
     // гость видел другую сумму (сменился тариф): просим посмотреть ещё раз
@@ -57,9 +59,10 @@ function book(array $in, ?int $tg = null): array {
         if (clash($bath, $t0, $t1)) throw new Refuse('busy');
         if (row("SELECT COUNT(*) n FROM booking WHERE phone=? AND ((state='hold' AND hold>?) OR (state='request' AND t0>?))", [$phone, time(), time()])['n'] >= 3) throw new Refuse('many');
         return add(['idem' => $idem, 'bath' => $bath, 't0' => $t0, 't1' => $t1, 'guests' => $guests, 'extras' => json_encode((object)$ex), 'total' => $ask ? 0 : $total, 'prepay' => $req ? 0 : $pre,
-            'name' => $name, 'phone' => $phone, 'lang' => $lang, 'tg' => $tg, 'state' => $req ? 'request' : 'hold', 'hold' => $req ? 0 : time() + cfg('hold_min') * 60]);
+            'name' => $name, 'phone' => $phone, 'lang' => $lang, 'tg' => $tg, 'state' => $req ? 'request' : 'hold', 'hold' => $req ? 0 : time() + hold_min() * 60]);
     });
     if ($b['state'] === 'request') { tell_admins($b, 'request'); tell_guest($b, 'request'); return $b; }
+    if (cfg('pay') === 'iban') { tell_guest($b, 'ask'); return $b; }
     if ($b['invoice']) return $b;
     try { [$i, $u] = invoice($b, cfg('hold_min') * 60); set((int)$b['id'], ['invoice' => $i, 'payurl' => $u]); }
     catch (Throwable $e) { set((int)$b['id'], ['state' => 'failed', 'idem' => null]); throw $e instanceof Refuse ? $e : new Refuse('pay'); }
@@ -89,6 +92,24 @@ function pay_event(string $invoice, string $status, string $mod, int $amount = 0
     if ($what === 'late') { $r = refund($b); set($id, ['refund' => $r]); $b = get($id); }
     if ($what === 'paid') tell_admins($b, 'paid'); if ($what === 'late' || $what === 'reversed') tell_admins($b, $what);
     tell_guest($b, $what === 'reversed' ? 'cancelled' : $what);
+}
+/** Гость прислал квитанцию: время держится, пока администратор проверяет счёт. Опоздавшую тоже принимаем, если время свободно */
+function receipt(int $chat, string $file): ?string {
+    $r = locked(function () use ($chat, $file) {
+        $b = row("SELECT * FROM booking WHERE tg=? AND prepay>0 AND paid=0 AND invoice IS NULL AND t1>? AND (state IN ('hold','offer','check') OR (state='expired' AND created>?)) ORDER BY CASE state WHEN 'check' THEN 1 WHEN 'expired' THEN 2 ELSE 0 END, linked DESC, id DESC LIMIT 1", [$chat, time(), time() - 3 * 86400]);
+        if (!$b) return null; $id = (int)$b['id'];
+        if (clash((int)$b['bath'], (int)$b['t0'], (int)$b['t1'], $id)) { set($id, ['state' => 'cancelled', 'hold' => 0, 'receipt' => $file, 'refund' => 'hand']); return ['late', $id]; }
+        set($id, ['state' => 'check', 'hold' => time() + 1800, 'receipt' => $file]); return ['check', $id];
+    });
+    if (!$r) return null; [$what, $id] = $r; $b = get($id); tell_admins($b, $what === 'late' ? 'lateiban' : 'check'); tell_guest($b, $what); return $what;
+}
+/** Администратор увидел перевод на счёте. Можно и без квитанции: гость мог позвонить */
+function money(int $id, bool $came): array {
+    $b = locked(function () use ($id, $came) {
+        $b = get($id); if (!$b || $b['invoice'] || !in_array($b['state'], $came ? ['check', 'hold', 'offer'] : ['check'], true)) throw new Refuse('state');
+        set($id, $came ? ['state' => 'paid', 'hold' => 0, 'paid' => (int)$b['prepay']] : ['state' => 'hold', 'hold' => time() + hold_min() * 60]); return get($id);
+    });
+    tell_guest($b, $came ? 'paid' : 'nomoney'); return $b;
 }
 function sync_pay(array $b): void { // если сообщение банка потерялось, спрашиваем сами
     if (!$b['invoice'] || $b['checked'] > time() - 5) return; set((int)$b['id'], ['checked' => time()]);
@@ -123,6 +144,7 @@ function offer(int $id, int $total): array {
         set($id, ['state' => 'offer', 'total' => $total, 'prepay' => prepay($total), 'hold' => min((int)$b['t0'], time() + $sec)]); return get($id);
     });
     if ($b['state'] === 'phone') { tell_guest($b, 'paid'); return $b; }
+    if (cfg('pay') === 'iban') { set($id, ['payurl' => cfg('site') . ($b['lang'] === 'uk' ? '/' : "/{$b['lang']}/") . '?booking=' . $b['code']]); $b = get($id); tell_guest($b, 'offer'); return $b; }
     try { [$i, $u] = invoice($b, max(300, (int)$b['hold'] - time())); set($id, ['invoice' => $i, 'payurl' => $u]); }
     catch (Throwable $e) { set($id, ['state' => 'request', 'hold' => 0, 'total' => 0, 'prepay' => 0]); throw new Refuse('pay'); }
     $b = get($id); tell_guest($b, 'offer'); return $b;
@@ -134,13 +156,15 @@ function tick(bool $force = false): void {
         if ($b['invoice']) { set((int)$b['id'], ['checked' => 0]); $b['checked'] = 0; sync_pay($b); }
         $done = locked(function () use ($b) { $n = get((int)$b['id']); if (!in_array($n['state'], ['hold', 'offer'], true) || $n['hold'] + GRACE > time()) return false; set((int)$n['id'], ['state' => 'expired', 'hold' => 0]); return true; });
         if ($done && $b['invoice']) mono_drop($b['invoice']);
-        if ($done && $b['state'] === 'offer') { tell_admins($b, 'expired'); tell_guest($b, 'expired'); }
+        if ($done && $b['state'] === 'offer') tell_admins($b, 'expired'); if ($done && ($b['state'] === 'offer' || !$b['invoice'])) tell_guest($b, 'expired');
     }
+    // квитанция ждёт полчаса: напоминаем администратору один раз
+    foreach (q("SELECT * FROM booking WHERE state='check' AND hold>0 AND hold<=?", [time()])->fetchAll() as $b) if (q("UPDATE booking SET hold=0 WHERE id=? AND state='check' AND hold>0", [$b['id']])->rowCount()) tell_admins($b, 'nudge');
     $hs = cfg('remind_hours'); rsort($hs);
     foreach (q("SELECT * FROM booking WHERE state IN ('paid','phone') AND tg IS NOT NULL AND t0>? AND t0<?", [time(), time() + ($hs[0] ?? 0) * 3600])->fetchAll() as $b) {
         $due = null; foreach ($hs as $h) { $w = $b['t0'] - $h * 3600; if (time() >= $w && $b['created'] < $w && (!$b['remind'] || $h < $b['remind'])) $due = $h; }
         if ($due && q('UPDATE booking SET remind=? WHERE id=? AND remind=?', [$due, $b['id'], $b['remind']])->rowCount()) tell_guest($b, 'remind');
     }
-    q("UPDATE booking SET name=NULL,phone=NULL,tg=NULL,idem=NULL WHERE name IS NOT NULL AND t1<?", [time() - cfg('keep_days') * 86400]);
+    q("UPDATE booking SET name=NULL,phone=NULL,tg=NULL,idem=NULL,receipt=NULL WHERE name IS NOT NULL AND t1<?", [time() - cfg('keep_days') * 86400]);
     flush_out();
 }

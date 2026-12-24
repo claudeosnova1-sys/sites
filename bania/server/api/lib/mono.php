@@ -20,6 +20,7 @@ function mono_status(string $id): ?array {
 function mono_drop(string $id): void { if (cfg('pay') === 'mono' && !str_starts_with($id, 'test-')) mono('POST', 'invoice/remove', ['invoiceId' => $id]); }
 /** Возврат всей предоплаты; ответ: done, wait или fail */
 function refund(array $b): string {
+    if (!$b['invoice']) return 'hand'; // перевод на IBAN возвращает сам администратор
     if (str_starts_with((string)$b['invoice'], 'test-')) return 'done';
     [$s, $r] = mono('POST', 'invoice/cancel', ['invoiceId' => $b['invoice'], 'extRef' => 'refund-' . $b['code']]);
     $st = $r['status'] ?? ''; if ($s !== 200 || $st === 'failure') { plog("mono cancel {$b['id']} $s $st"); return 'fail'; }

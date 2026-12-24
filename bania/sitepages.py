@@ -100,6 +100,7 @@ def page(lang, slug, P):
         e = f'<div class="acts"><a class="btn hot" href="{GMAP}">{u["go"]}</a><a class="btn ghost" href="tel:+380972327080">{u["call"]}</a><a class="btn ghost" href="viber://chat?number=%2B380972327080">{u["viber"]}</a></div>'
         m = f'<div class="map cmap"><button type="button" class="btn ghost" data-map>{u["map"]}</button></div>'
         return top(lang, slug, P, h, lead, '', e) + m + sections(bs) + booking(u)
+    if slug == 'oplata': return top(lang, slug, P, h, lead) + '<section class="light gsec"><div data-guide></div></section>' + sections(bs) + booking(u)
     if slug in ('pravyla', 'pryvatnist'): return top(lang, slug, P, h, lead) + sections(bs)
     if slug.startswith('podii/'):
         ex = ''

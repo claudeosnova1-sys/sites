@@ -1,12 +1,12 @@
 // Внутренние страницы живут в этом же файле, адрес после #/ совпадает с адресом на сайте клиента
 let shown=PROD&&!HOME?'page':'';const fillPrices=u=>u.replaceChildren(...PRICES.map((c,i)=>{const li=el('li');li.append(el('span','',L().s.i[i]),el('b','',(i===5?L().s.from:'')+c+L().s.cur));return li}));const home=$('#main'),pageEl=$('#page');
 function nav(h){if(PROD&&!HOME){location.href=ANCHOR(h);return}if(location.hash===h)route();else location.hash=h}
-function route(soft){if(PROD){const c=PROD.slug.split('/')[0];$$('.nav a').forEach(a=>c&&a.pathname===PAGE(c)&&!a.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));return}if(!document.getElementById('p-pages'))return;const h=decodeURIComponent(location.hash).replace(/\/$/,''),P=pack('pages')[document.documentElement.lang],p=h.startsWith('#/')&&P[h.slice(2)];
+function route(soft){if(PROD){mountGuide();const c=PROD.slug.split('/')[0];$$('.nav a').forEach(a=>c&&a.pathname===PAGE(c)&&!a.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));return}if(!document.getElementById('p-pages'))return;const h=decodeURIComponent(location.hash).replace(/\/$/,''),P=pack('pages')[document.documentElement.lang],p=h.startsWith('#/')&&P[h.slice(2)];
  if(!p){const back=shown;shown='';pageEl.hidden=true;home.hidden=false;$('.head').classList.toggle('solid',scrollY>innerHeight*.12);if(back)pageEl.replaceChildren();if((back||!soft)&&h!=='#bron'){const t=h.length>1&&!h.includes('/')&&document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'instant'});else if(back)scrollTo({top:0,behavior:'instant'})}mark('');return}
  const fresh=shown!==h;shown=h;pageEl.innerHTML=p.h;home.hidden=true;pageEl.hidden=false;document.title=p.t;$('.head').classList.add('solid');
  $$('[data-p]',pageEl).forEach(m=>{const [b,n]=m.dataset.p.split('-');m.src=shot(b,n-1)});
  $$('[data-prices]',pageEl).forEach(fillPrices);
- mark(h);if(fresh){scrollTo({top:0,behavior:'instant'});if(!soft)pageEl.focus({preventScroll:true})}}
+ mountGuide();mark(h);if(fresh){scrollTo({top:0,behavior:'instant'});if(!soft)pageEl.focus({preventScroll:true})}}
 const mark=h=>$$('.nav a').forEach(a=>{const k=a.getAttribute('href');h&&k.startsWith('#/')&&h.startsWith(k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 addEventListener('hashchange',e=>{if(PROD)return;if(location.hash==='#bron'){history.replaceState(null,'',shown||' ');return}route()});
 addEventListener('DOMContentLoaded',()=>route(true));

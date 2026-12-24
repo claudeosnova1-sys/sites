@@ -11,7 +11,7 @@ function cfg(?string $k = null) {
     if (!$c) {
         $f = getenv('BANIA_CONFIG') ?: ($_SERVER['BANIA_CONFIG'] ?? $_SERVER['REDIRECT_BANIA_CONFIG'] ?? '') ?: dirname($_SERVER['DOCUMENT_ROOT'] ?: dirname(__DIR__, 2)) . '/bania-config.php';
         if (!is_file($f)) { http_response_code(503); exit('{"error":"config"}'); }
-        $c = (require $f) + ['mono_api' => 'https://api.monobank.ua', 'tg_api' => 'https://api.telegram.org'];
+        $c = (require $f) + ['mono_api' => 'https://api.monobank.ua', 'tg_api' => 'https://api.telegram.org', 'iban' => '', 'iban_name' => '', 'iban_code' => '', 'iban_text' => 'Передоплата за лазню, бронь {n}', 'iban_hold_min' => 30];
         if (strlen($c['secret']) < 32) { http_response_code(503); exit('{"error":"secret"}'); }
     }
     return $k === null ? $c : $c[$k];
@@ -36,18 +36,19 @@ function db(): PDO {
     $d = new PDO($my ? $c['db'] : 'sqlite:' . $c['data'] . '/bania.sqlite', $c['db_user'] ?: null, $c['db_pass'] ?: null,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     if (!$my) $d->exec('PRAGMA busy_timeout=8000');
-    $mark = $c['data'] . '/schema-1-' . ($my ? 'mysql' : 'sqlite');
+    $mark = $c['data'] . '/schema-2-' . ($my ? 'mysql' : 'sqlite');
     if (!is_file($mark)) {
         $id = $my ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
         $d->exec("CREATE TABLE IF NOT EXISTS booking(id $id, code VARCHAR(32) NOT NULL UNIQUE, idem VARCHAR(64) UNIQUE, bath INT NOT NULL, t0 BIGINT NOT NULL, t1 BIGINT NOT NULL,
             guests INT NOT NULL DEFAULT 0, extras TEXT, total INT NOT NULL DEFAULT 0, prepay INT NOT NULL DEFAULT 0, paid INT NOT NULL DEFAULT 0, refund VARCHAR(12) NOT NULL DEFAULT '',
             name VARCHAR(80), phone VARCHAR(24), lang VARCHAR(2) NOT NULL DEFAULT 'uk', tg BIGINT, state VARCHAR(12) NOT NULL, hold BIGINT NOT NULL DEFAULT 0,
-            invoice VARCHAR(64), payurl VARCHAR(255), paymod VARCHAR(40), checked BIGINT NOT NULL DEFAULT 0, remind INT NOT NULL DEFAULT 0, created BIGINT NOT NULL)");
+            invoice VARCHAR(64), payurl VARCHAR(255), paymod VARCHAR(40), checked BIGINT NOT NULL DEFAULT 0, remind INT NOT NULL DEFAULT 0, receipt VARCHAR(255), linked BIGINT NOT NULL DEFAULT 0, created BIGINT NOT NULL)");
         $d->exec('CREATE TABLE IF NOT EXISTS admin(chat BIGINT PRIMARY KEY, name VARCHAR(80), wait VARCHAR(80))');
         $d->exec("CREATE TABLE IF NOT EXISTS outbox(id $id, chat BIGINT NOT NULL, body TEXT NOT NULL, tries INT NOT NULL DEFAULT 0, due BIGINT NOT NULL)");
         $d->exec('CREATE TABLE IF NOT EXISTS hit(k VARCHAR(64) NOT NULL, ts BIGINT NOT NULL)');
         $d->exec('CREATE TABLE IF NOT EXISTS kv(k VARCHAR(32) PRIMARY KEY, v TEXT)');
         try { $d->exec('CREATE INDEX b_time ON booking(bath, t0)'); $d->exec('CREATE INDEX b_inv ON booking(invoice)'); $d->exec('CREATE INDEX h_k ON hit(k, ts)'); } catch (PDOException $e) {}
+        foreach (['receipt VARCHAR(255)', 'linked BIGINT NOT NULL DEFAULT 0'] as $x) try { $d->exec("ALTER TABLE booking ADD COLUMN $x"); } catch (PDOException $e) {} // база от прошлой версии
         touch($mark);
     }
     return $d;
@@ -99,6 +100,15 @@ function price(int $bath, int $t0, int $hours, array $extras): int {
     return $s;
 }
 function prepay(int $total): int { return (int)min($total, max(1, ceil($total * cfg('prepay_percent') / 100 / 10) * 10)); }
+
+/** Счёт ФОП: контрольная сумма IBAN ловит опечатку в настройках */
+function iban(): string { return strtoupper(preg_replace('/\s+/', '', (string)cfg('iban'))); }
+function iban_ok(): bool {
+    $i = iban(); if (!preg_match('/^UA\d{27}$/', $i) || trim(cfg('iban_name')) === '') return false;
+    $r = 0; foreach (str_split(substr($i, 4) . '3010' . substr($i, 2, 2)) as $c) $r = ($r * 10 + (int)$c) % 97; return $r === 1; // U=30, A=10
+}
+/** Реквизиты для перевода по этой брони */
+function bill(array $b): array { return ['iban' => iban(), 'name' => cfg('iban_name'), 'code' => (string)cfg('iban_code'), 'text' => str_replace('{n}', (string)$b['id'], cfg('iban_text')), 'sum' => (int)$b['prepay']]; }
 
 function http(string $method, string $url, ?array $json, array $head = [], int $timeout = 12): array {
     $c = curl_init($url);

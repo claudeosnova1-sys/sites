@@ -7,14 +7,14 @@ function out(array $x, int $s = 200): void { http_response_code($s); echo json_e
 function view(array $b): array {
     $o = ['code' => $b['code'], 'state' => $b['state'], 'bath' => (int)$b['bath'], 't0' => (int)$b['t0'], 'hours' => intdiv($b['t1'] - $b['t0'], 3600), 'day' => date('Y-m-d', (int)$b['t0']), 'hour' => (int)date('G', (int)$b['t0']),
         'guests' => (int)$b['guests'], 'from' => isset(json_decode((string)$b['extras'], true)[5]), 'total' => (int)$b['total'], 'prepay' => (int)($b['paid'] ?: $b['prepay']), 'hold' => (int)$b['hold'], 'left' => max(0, $b['hold'] - time()), 'refund' => $b['refund']];
-    if (in_array($b['state'], ['hold', 'offer'], true)) $o['pay'] = $b['payurl']; if (cfg('tg_name')) $o['tg'] = 'https://t.me/' . cfg('tg_name') . '?start=' . $b['code']; return $o;
+    if (in_array($b['state'], ['hold', 'offer'], true)) $o['pay'] = $b['payurl']; if (!$b['invoice'] && $b['prepay'] && in_array($b['state'], ['hold', 'offer', 'check'], true) && cfg('pay') === 'iban') $o['iban'] = bill($b); if (cfg('tg_name')) $o['tg'] = 'https://t.me/' . cfg('tg_name') . '?start=' . $b['code']; return $o;
 }
 $a = is_string($_GET['a'] ?? null) ? $_GET['a'] : ''; $post = $_SERVER['REQUEST_METHOD'] === 'POST'; $raw = $post ? (string)file_get_contents('php://input', false, null, 0, 65536) : ''; $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $cron = is_string($_GET['key'] ?? null) && strlen(cfg('cron_key')) >= 16 && hash_equals(cfg('cron_key'), $_GET['key']);
 try {
     if ($a === 'busy') { // занятое время на 1–35 дней
         $bath = int_in($_GET['bath'] ?? null, 0, count(BATHS) - 1, 'bath'); $from = at((string)($_GET['from'] ?? ''), 0); $n = int_in($_GET['days'] ?? 1, 1, 35, 'days');
-        out(['busy' => busy($bath, $from, $from + $n * 86400 + 90000), 'now' => time(), 'rules' => ['percent' => cfg('prepay_percent'), 'hold' => cfg('hold_min'), 'lead' => cfg('lead_hours'), 'ahead' => cfg('days_ahead'), 'night' => cfg('night'), 'holidays' => cfg('holidays'), 'pay' => cfg('pay')]]);
+        out(['busy' => busy($bath, $from, $from + $n * 86400 + 90000), 'now' => time(), 'rules' => ['percent' => cfg('prepay_percent'), 'hold' => hold_min(), 'lead' => cfg('lead_hours'), 'ahead' => cfg('days_ahead'), 'night' => cfg('night'), 'holidays' => cfg('holidays'), 'pay' => cfg('pay')]]);
     } elseif ($a === 'info') { out(['tg' => cfg('tg_name') ? 'https://t.me/' . cfg('tg_name') : '', 'pay' => cfg('pay')]);
     } elseif ($a === 'book' && $post) {
         if (!allow("book$ip", 15, 3600)) throw new Refuse('many'); $in = json_decode($raw, true); if (!is_array($in)) throw new Refuse('form');
@@ -37,6 +37,7 @@ try {
             [$s, $x] = tg('setWebhook', ['url' => cfg('site') . '/api/?a=tg', 'secret_token' => tg_secret(), 'allowed_updates' => ['message', 'callback_query']]); $r['bot'] = $s === 200 ? 'ok' : ($x['description'] ?? $s);
             tg('setChatMenuButton', ['menu_button' => ['type' => 'web_app', 'text' => 'Забронювати', 'web_app' => ['url' => cfg('site') . '/?tg=1']]]);
         } else $r['bot'] = 'нет ключа';
+        if (cfg('pay') === 'iban') $r['iban'] = !iban_ok() ? 'проверьте счёт: в IBAN опечатка или нет получателя' : (cfg('tg_name') ? 'ok' : 'впишите tg_name: квитанции приходят в бота');
         if (cfg('pay') === 'mono') { [$s] = mono('GET', 'details'); $r['mono'] = $s === 200 ? 'ok' : "ошибка $s"; } $r['admins'] = (int)row('SELECT COUNT(*) n FROM admin')['n']; out($r);
     } elseif ($a === 'testpay' && cfg('pay') === 'test') {
         $b = by('invoice', (string)($_GET['i'] ?? '')); if (!$b) throw new Refuse('none'); $open = in_array($b['state'], ['hold', 'offer'], true);
