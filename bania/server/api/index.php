@@ -1,5 +1,5 @@
 <?php
-// Вход: /api/?a=busy | book | status | drop | mono | tg | cron | setup | testpay
+// Вход: /api/?a=busy | info | book | status | drop | mono | tg | cron | setup | testpay
 declare(strict_types=1);
 foreach (['core', 'mono', 'tg', 'booking'] as $f) require __DIR__ . "/lib/$f.php";
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff');
@@ -15,6 +15,7 @@ try {
     if ($a === 'busy') { // занятое время на 1–35 дней
         $bath = int_in($_GET['bath'] ?? null, 0, count(BATHS) - 1, 'bath'); $from = at((string)($_GET['from'] ?? ''), 0); $n = int_in($_GET['days'] ?? 1, 1, 35, 'days');
         out(['busy' => busy($bath, $from, $from + $n * 86400 + 90000), 'now' => time(), 'rules' => ['percent' => cfg('prepay_percent'), 'hold' => cfg('hold_min'), 'lead' => cfg('lead_hours'), 'ahead' => cfg('days_ahead'), 'night' => cfg('night'), 'holidays' => cfg('holidays'), 'pay' => cfg('pay')]]);
+    } elseif ($a === 'info') { out(['tg' => cfg('tg_name') ? 'https://t.me/' . cfg('tg_name') : '', 'pay' => cfg('pay')]);
     } elseif ($a === 'book' && $post) {
         if (!allow("book$ip", 15, 3600)) throw new Refuse('many'); $in = json_decode($raw, true); if (!is_array($in)) throw new Refuse('form');
         out(view(book($in, tg_user((string)($in['tg'] ?? '')))));

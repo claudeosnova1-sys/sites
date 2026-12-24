@@ -1,9 +1,11 @@
+// На сервере каждая страница отдельная (window.BANIA), в макете всё в одном файле
+const PROD=window.BANIA||null,HOME=!!document.getElementById('lazni'),URLOF=(l,s='')=>(l==='uk'?'/':`/${l}/`)+(s?s+'/':''),PAGE=s=>PROD?URLOF(document.documentElement.lang,s):'#/'+s,ANCHOR=h=>PROD&&!HOME?URLOF(document.documentElement.lang)+h:h;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const names={uk:'Українська',ru:'Русский',en:'English'};
 const store={get(){try{return localStorage.getItem('bania-lang')}catch{return null}},set(v){try{localStorage.setItem('bania-lang',v)}catch{}}};
 const tx=s=>String(s).replace(/_/g,'\u00a0'),L=()=>T[document.documentElement.lang];
 function setLang(l){
-  const t=T[l];document.documentElement.lang=l;document.title=t.title;
+  const t=T[l];document.documentElement.lang=l;if(!PROD)document.title=t.title;
   $$('[data-t]').forEach(e=>{e.textContent=tx(e.dataset.t.split('.').reduce((o,k)=>o[k],t))});
   $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.a]));
   $('.lang>button').setAttribute('aria-label',t.lang+': '+names[l]);
@@ -12,7 +14,7 @@ function setLang(l){
 }
 const lb=$('.lang>button'),lu=$('.lang ul');
 const openLang=o=>{lu.hidden=!o;lb.setAttribute('aria-expanded',String(o))};
-lu.innerHTML=Object.keys(names).map(l=>`<li><button type="button" lang="${l}">${names[l]}</button></li>`).join('');
+if(!PROD)lu.innerHTML=Object.keys(names).map(l=>`<li><button type="button" lang="${l}">${names[l]}</button></li>`).join('');
 lb.onclick=()=>openLang(lu.hidden);
 lu.onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.lang);openLang(false);lb.focus()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))openLang(false)});

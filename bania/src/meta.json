@@ -1,0 +1,3905 @@
+{
+"uk": {
+"": {
+"t": "Бані на Дніпрі: баня на дровах у Києві, Осокорки",
+"d": "Баня на дровах у Києві просто на Дніпрі: 4 приватні лазні на Осокорках, ополонка взимку, від 1100 грн/год, до 12 гостей.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Бані на Дніпрі",
+"url": "https://www.baninadnipri.kiev.ua/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "Осокорський провулок, 18",
+"addressLocality": "Київ",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Київ"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Притулок контрабандиста",
+"url": "https://www.baninadnipri.kiev.ua/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Сільвер",
+"url": "https://www.baninadnipri.kiev.ua/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Маячок",
+"url": "https://www.baninadnipri.kiev.ua/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Білий Будинок",
+"url": "https://www.baninadnipri.kiev.ua/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Де ви знаходитесь і як доїхати?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Лазні на Дніпрі знаходяться за адресою Осокорський провулок, 18, Київ — лівий берег, район Осокорки, поруч із метро Славутич. Лазні стоять просто на затоці Дніпра. Точний маршрут — на сторінці «Контакти»."
+}
+},
+{
+"@type": "Question",
+"name": "Як заїхати на територію?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Територія за воротами. Під’їхавши, зателефонуйте на +38 097 232 70 80 або +38 050 232 70 80 — вам відчинять ворота."
+}
+},
+{
+"@type": "Question",
+"name": "Скільки коштує оренда лазні?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Від 1100 грн/год у будні (Білий Будинок) до 1750 грн/год у вихідні (Притулок контрабандиста). Ціни діють з 08:00 до 24:00. Ніч і доба — лише в Притулку контрабандиста, за домовленістю."
+}
+},
+{
+"@type": "Question",
+"name": "Як забронювати і чи потрібна передоплата?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Зателефонуйте або напишіть у Viber на +38 097 232 70 80. Ми підтвердимо вільний час і домовимося про передоплату — після неї бронь закріплюється за вами."
+}
+},
+{
+"@type": "Question",
+"name": "Скільки людей вміщує лазня?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Комфортно відпочивати такою компанією: Білий Будинок — до 4 осіб, Маячок — до 6, Сільвер — до 8, Притулок контрабандиста — до 12. Якщо вас більше, це теж можливо за доплату — зателефонуйте, і ми підкажемо найкращий варіант."
+}
+}
+]
+}
+]
+},
+"lazni": {
+"t": "Лазні на дровах, лівий берег Києва: 4 бані, ціни, фото",
+"d": "Лазні на дровах на лівому березі Києва, на затоці Дніпра в Осокорках: на 4, 6, 8 і 12 гостей, від 1100 грн/год. Порівняйте ціни та фото.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Лазні"
+}
+]
+}
+]
+},
+"lazni/prytulok-kontrabandysta": {
+"t": "Притулок контрабандиста: лазня на дровах до 12 осіб",
+"d": "Притулок контрабандиста: двоповерховий будинок на воді з лазнею на дровах до 12 осіб і кімнатами для ночівлі. Від 1600 грн/год.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Притулок контрабандиста — Бані на Дніпрі",
+"description": "Двоповерховий будинок на воді з лазнею на 12 осіб і кімнатами для ночівлі",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.BMLD53pF_ZaSDPJ.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1600,
+"highPrice": 1750,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Лазні",
+"item": "https://www.baninadnipri.kiev.ua/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Притулок контрабандиста"
+}
+]
+}
+]
+},
+"lazni/silver": {
+"t": "Сільвер: лазня на дровах до 8 осіб, від 1300 грн/год",
+"d": "Сільвер: лазня на дровах до 8 осіб з парною з вільхи, гімалайською сіллю і піратським інтер’єром. Осокорки. Від 1300 грн/год.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Сільвер — Бані на Дніпрі",
+"description": "Затишна лазня в піратському стилі з парною з вільхи",
+"image": "https://www.baninadnipri.kiev.ua/_astro/4.DWUx4kYy_14SU9l.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1300,
+"highPrice": 1450,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Лазні",
+"item": "https://www.baninadnipri.kiev.ua/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Сільвер"
+}
+]
+}
+]
+},
+"lazni/mayachok": {
+"t": "Маячок: лазня на дровах до 6 осіб, від 1200 грн/год",
+"d": "Маячок: оновлена лазня на дровах до 6 осіб, де жар і пару регулюєте самі, а з тераси сходи ведуть у Дніпро. Від 1200 грн/год.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Маячок — Бані на Дніпрі",
+"description": "Оновлена лазня на 6 осіб: температуру в парній регулюєте самі",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.R5EsY6wA_Z2hu01I.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1200,
+"highPrice": 1350,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Лазні",
+"item": "https://www.baninadnipri.kiev.ua/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Маячок"
+}
+]
+}
+]
+},
+"lazni/bilyi-budynok": {
+"t": "Білий Будинок: лазня на дровах до 4 осіб, від 1100 грн/год",
+"d": "Білий Будинок: сімейна лазня на дровах до 4 осіб із гімалайською сіллю в парній і видом на Дніпро. Осокорки. Будні від 1100 грн/год.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Білий Будинок — Бані на Дніпрі",
+"description": "Сімейна лазня до 4 осіб із гімалайською сіллю в парній",
+"image": "https://www.baninadnipri.kiev.ua/_astro/9.Dd-3tQs9_Z17nOAp.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1100,
+"highPrice": 1250,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Лазні",
+"item": "https://www.baninadnipri.kiev.ua/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Білий Будинок"
+}
+]
+}
+]
+},
+"tsiny": {
+"t": "Оренда лазні в Києві: ціни 2026, від 1100 грн/год",
+"d": "Оренда лазні на дровах на Дніпрі: будні від 1100 грн/год, вихідні до 1750 грн/год за всю лазню. Ніч — у Притулку.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Ціни"
+}
+]
+}
+]
+},
+"poslugy": {
+"t": "Послуги лазні: банщик, віники, ополонка, мангал",
+"d": "Послуги лазні на Дніпрі: парення з банщиком від 700 грн, дубові й березові віники, ополонка взимку, мангал і рушники на березі.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Послуги"
+}
+]
+}
+]
+},
+"podii": {
+"t": "Свята в лазні: день народження, для двох, корпоратив",
+"d": "Свята в лазні на Дніпрі: день народження, вечір для двох, парубочий і дівич-вечір, корпоратив. Окремий будиночок на воді до 12 гостей.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події"
+}
+]
+}
+]
+},
+"podii/den-narodzhennya": {
+"t": "День народження в лазні на Дніпрі, Київ — до 12 гостей",
+"d": "День народження в лазні на дровах просто на воді: зал для застілля, мангал, банщик і ночівля для компанії до 12 гостей. Осокорки.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події",
+"item": "https://www.baninadnipri.kiev.ua/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "День народження в лазні"
+}
+]
+}
+]
+},
+"podii/dlya-dvokh": {
+"t": "Лазня для двох у Києві на Дніпрі — романтичний вечір",
+"d": "Лазня для двох на Дніпрі: приватна парна на дровах з гімалайською сіллю, вид на воду, тиша й ополонка взимку. Від 1100 грн/год.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події",
+"item": "https://www.baninadnipri.kiev.ua/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Лазня для двох"
+}
+]
+}
+]
+},
+"podii/parubochyi": {
+"t": "Парубочий і дівич-вечір у лазні, Київ — Бані на Дніпрі",
+"d": "Парубочий і дівич-вечір у лазні на воді: до 12 гостей, музика, мангал, ополонка і ночівля у Притулку контрабандиста.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події",
+"item": "https://www.baninadnipri.kiev.ua/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Парубочий і дівич-вечір"
+}
+]
+}
+]
+},
+"podii/korporatyv": {
+"t": "Корпоратив у лазні на Дніпрі, Київ — до 12 осіб",
+"d": "Корпоратив у лазні на дровах на Дніпрі: до 12 осіб, зал для застілля, мангал, банщик і ночівля у Притулку контрабандиста.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події",
+"item": "https://www.baninadnipri.kiev.ua/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Корпоратив у лазні"
+}
+]
+}
+]
+},
+"podii/vodokhreshche": {
+"t": "Водохреще в лазні: купання в ополонці на Дніпрі, Київ",
+"d": "Купання на Водохреща в лазні на Дніпрі: парна на дровах і ополонка поруч, 6 або 19 січня. Як пірнати безпечно, що взяти і як забронювати.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Події",
+"item": "https://www.baninadnipri.kiev.ua/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Водохреще в лазні"
+}
+]
+}
+]
+},
+"blog": {
+"t": "Блог про лазню: як паритися, віники, традиції",
+"d": "Блог про лазню від банщиків: як правильно паритися, який віник обрати, що взяти з собою, лазня взимку з ополонкою і користь парення.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог"
+}
+]
+}
+]
+},
+"blog/shcho-take-laznia": {
+"t": "Що таке лазня: як влаштована і чим відрізняється від сауни",
+"d": "Що таке лазня простими словами: парна, піч-кам’янка, пара і віник. Лазня по-чорному і по-білому, відмінність від сауни.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Що таке лазня: як вона влаштована і чим відрізняється від сауни",
+"description": "Що таке лазня простими словами: парна, піч-кам’янка, пара і віник. Як влаштована лазня, що таке лазня по-чорному і по-білому, і чим вона відрізняється від сауни.",
+"datePublished": "2026-12-22T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/shcho-take-laznia/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Що таке лазня: як вона влаштована і чим відрізняється від сауни"
+}
+]
+}
+]
+},
+"blog/banya-z-opolonkoyu-kyiv": {
+"t": "Баня з ополонкою в Києві: Дніпро замість басейну",
+"d": "Баня з ополонкою в Києві: лазні на дровах на Осокорках з виходом у Дніпро. Взимку ополонка, влітку річка. Ціни й поради.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Баня з ополонкою в Києві: Дніпро замість басейну і купелі",
+"description": "Лазня на дровах з виходом у Дніпро на Осокорках: взимку ополонка, влітку річка. Чим вода з річки краща за басейн, яку лазню обрати і скільки це коштує.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/banya-z-opolonkoyu-kyiv/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Баня з ополонкою в Києві: Дніпро замість басейну і купелі"
+}
+]
+}
+]
+},
+"blog/yak-pravylno-parytysya": {
+"t": "Як правильно паритися в лазні на дровах: інструкція",
+"d": "Як правильно паритися в лазні на дровах: скільки заходів робити, скільки сидіти в парній, коли брати віник і як охолоджуватися.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Як правильно паритися в лазні на дровах: покрокова інструкція",
+"description": "Скільки заходів робити, скільки сидіти в парній, коли брати віник і як охолоджуватися. Проста схема для першого візиту в лазню на дровах.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/yak-pravylno-parytysya/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Як правильно паритися в лазні на дровах: покрокова інструкція"
+}
+]
+}
+]
+},
+"blog/shcho-vzyaty-v-laznyu": {
+"t": "Що взяти з собою в лазню: чек-лист для компанії",
+"d": "Що взяти з собою в лазню на дровах: обов’язкові речі, що можна взяти на місці і що підготувати для мангалу. Зручний чек-лист.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Що взяти з собою в лазню: чек-лист для компанії",
+"description": "Список речей для лазні на дровах: що взяти обов'язково, що можна взяти на місці, і що підготувати, якщо плануєте мангал.",
+"datePublished": "2026-12-20T00:00:00.000Z",
+"dateModified": "2026-12-20T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/shcho-vzyaty-v-laznyu/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Що взяти з собою в лазню: чек-лист для компанії"
+}
+]
+}
+]
+},
+"blog/laznia-chy-sauna": {
+"t": "Чим відрізняється лазня від сауни і що обрати",
+"d": "Чим відрізняється лазня від сауни: температура, вологість, пара, віник і охолодження. Порівняльна таблиця і поради новачку.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Чим відрізняється лазня від сауни і що обрати",
+"description": "Чим відрізняється лазня від сауни: температура, вологість, пара, піч на дровах, віник і охолодження. Порівняльна таблиця, хамам та поради, що обрати новачку.",
+"datePublished": "2026-12-19T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/laznia-chy-sauna/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Чим відрізняється лазня від сауни і що обрати"
+}
+]
+}
+]
+},
+"blog/yak-zaparyty-vinyk": {
+"t": "Як запарити віник: березовий, дубовий чи липовий",
+"d": "Як запарити віник для лазні, щоб листя не обсипалося: який обрати (березовий, дубовий чи липовий), скільки замочувати.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Як запарити віник: березовий, дубовий чи липовий",
+"description": "Який віник обрати для лазні, як правильно його запарити, щоб листя не обсипалося, і як паритися віником вдвох. Покрокова інструкція.",
+"datePublished": "2026-12-17T00:00:00.000Z",
+"dateModified": "2026-12-17T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/yak-zaparyty-vinyk/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Як запарити віник: березовий, дубовий чи липовий"
+}
+]
+}
+]
+},
+"blog/laznia-vzymku-opolonka": {
+"t": "Лазня взимку і ополонка: як пірнати безпечно",
+"d": "Лазня взимку на березі Дніпра: як занурюватися в ополонку після парної, скільки бути у воді, кому краще утриматися і що взяти з собою.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Лазня взимку і ополонка: як пірнати безпечно",
+"description": "Як правильно занурюватися в ополонку після парної, скільки бути у воді, кому краще утриматися і чому зимова лазня на березі Дніпра — окреме задоволення.",
+"datePublished": "2026-12-15T00:00:00.000Z",
+"dateModified": "2026-12-15T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/laznia-vzymku-opolonka/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Лазня взимку і ополонка: як пірнати безпечно"
+}
+]
+}
+]
+},
+"blog/koryst-lazni": {
+"t": "Користь лазні: що дає регулярне парення | Бані на Дніпрі",
+"d": "Користь лазні на дровах: розслаблення, сон, м’язи і контраст із холодною водою. Як часто ходити і кому бути обережним.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Користь лазні: що дає регулярне парення",
+"description": "Чим корисна лазня на дровах: розслаблення, сон, м’язи, контраст із холодною водою. Як часто ходити, що пити, який віник обрати і кому бути обережним.",
+"datePublished": "2026-12-13T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/koryst-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Користь лазні: що дає регулярне парення"
+}
+]
+}
+]
+},
+"blog/den-narodzhennya-v-lazni": {
+"t": "День народження в лазні: як організувати свято",
+"d": "День народження в лазні на дровах: як обрати лазню під кількість гостей, скільки годин бронювати, мангал і ночівля. Чек-лист.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "День народження в лазні: як організувати свято для компанії",
+"description": "Як відсвяткувати день народження в лазні на дровах: вибір лазні під кількість гостей, тривалість, мангал, банщик і ночівля. Чек-лист організатора.",
+"datePublished": "2026-12-11T00:00:00.000Z",
+"dateModified": "2026-12-11T00:00:00.000Z",
+"inLanguage": "uk",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/blog/den-narodzhennya-v-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бані на Дніпрі"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "День народження в лазні: як організувати свято для компанії"
+}
+]
+}
+]
+},
+"foto": {
+"t": "Фото лазень на Дніпрі — парні, тераси, вид на воду",
+"d": "Фото лазень на дровах на Дніпрі: парні, зони відпочинку, тераси й вихід до води в усіх чотирьох лазнях. Реальні знімки з Осокорків.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Фото"
+}
+]
+}
+]
+},
+"faq": {
+"t": "Лазні на Дніпрі: часті запитання про ціни та бронь",
+"d": "Лазні на Дніпрі: часті запитання. Скільки коштує лазня, як забронювати, чи можна з ночівлею, що взяти з собою і як влаштована ополонка.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "FAQ"
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Де ви знаходитесь і як доїхати?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Лазні на Дніпрі знаходяться за адресою Осокорський провулок, 18, Київ — лівий берег, район Осокорки, поруч із метро Славутич. Лазні стоять просто на затоці Дніпра. Точний маршрут — на сторінці «Контакти»."
+}
+},
+{
+"@type": "Question",
+"name": "Як заїхати на територію?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Територія за воротами. Під’їхавши, зателефонуйте на +38 097 232 70 80 або +38 050 232 70 80 — вам відчинять ворота."
+}
+},
+{
+"@type": "Question",
+"name": "Скільки коштує оренда лазні?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Від 1100 грн/год у будні (Білий Будинок) до 1750 грн/год у вихідні (Притулок контрабандиста). Ціни діють з 08:00 до 24:00. Ніч і доба — лише в Притулку контрабандиста, за домовленістю."
+}
+},
+{
+"@type": "Question",
+"name": "Як забронювати і чи потрібна передоплата?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Зателефонуйте або напишіть у Viber на +38 097 232 70 80. Ми підтвердимо вільний час і домовимося про передоплату — після неї бронь закріплюється за вами."
+}
+},
+{
+"@type": "Question",
+"name": "Скільки людей вміщує лазня?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Комфортно відпочивати такою компанією: Білий Будинок — до 4 осіб, Маячок — до 6, Сільвер — до 8, Притулок контрабандиста — до 12. Якщо вас більше, це теж можливо за доплату — зателефонуйте, і ми підкажемо найкращий варіант."
+}
+},
+{
+"@type": "Question",
+"name": "Чи можна залишитися на ніч?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Так. Притулок контрабандиста має кімнати для відпочинку, там можна залишитися на добу й довше. Нічна та подобова оренда — за домовленістю."
+}
+},
+{
+"@type": "Question",
+"name": "Чи є ополонка або вихід у річку?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Так, лазні стоять на затоці Дніпра: взимку — ополонка, влітку — прохолодна річка."
+}
+},
+{
+"@type": "Question",
+"name": "Чи є банщик і віники?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Так. Стандартна пропарка — 700 грн, пропарювання з охолодженням і догрівом — 1000 грн. Віники (дуб, береза) — 300 грн."
+}
+},
+{
+"@type": "Question",
+"name": "Можна смажити шашлик?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Так, оренда мангала — 300 грн, вугілля 3 кг — 400 грн, послуги мангальщика — від 500 грн."
+}
+},
+{
+"@type": "Question",
+"name": "Що взяти з собою?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Достатньо гарного настрою. Рушники, простирадла, тапочки й шапочки можна взяти в оренду на місці по 100 грн. У кожній лазні є чайник і фен."
+}
+},
+{
+"@type": "Question",
+"name": "Чим лазня на дровах відрізняється від сауни?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "У сауні — сухе гаряче повітря, зазвичай від електрокам’янки. У лазні на дровах пара м’якша і вологіша: камені прогріває вогонь, на них піддають воду, а паритися можна з віником. У нас усі чотири лазні — на дровах."
+}
+},
+{
+"@type": "Question",
+"name": "Чи є басейн?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Басейну немає — замість нього Дніпро. Лазні стоять просто на затоці: влітку після парної можна зануритися в річку, взимку — в ополонку."
+}
+},
+{
+"@type": "Question",
+"name": "Ціна вказана за людину чи за лазню?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "За всю лазню на годину, незалежно від кількості гостей у межах місткості. Наприклад, Білий Будинок на 3 години в будній день — 3300 грн на всю компанію. Якщо гостей більше, ніж розрахована лазня, — можна за доплатою, уточнюйте по телефону."
+}
+},
+{
+"@type": "Question",
+"name": "Чи можна приїхати з правого берега?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Так, ми на Осокорках, поруч із метро Славутич. З правого берега зручно їхати через Південний міст, з Позняків і Харківського масиву — кілька хвилин."
+}
+}
+]
+}
+]
+},
+"kontakty": {
+"t": "Баня на Осокорках і Позняках, м. Славутич — контакти",
+"d": "Баня на Осокорках і Позняках, біля метро Славутич: Осокорський провулок, 18. Шукаєте сауну? У нас лазні на дровах. Маршрут і контакти.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Бані на Дніпрі",
+"url": "https://www.baninadnipri.kiev.ua/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "Осокорський провулок, 18",
+"addressLocality": "Київ",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Київ"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Притулок контрабандиста",
+"url": "https://www.baninadnipri.kiev.ua/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Сільвер",
+"url": "https://www.baninadnipri.kiev.ua/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Маячок",
+"url": "https://www.baninadnipri.kiev.ua/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Білий Будинок",
+"url": "https://www.baninadnipri.kiev.ua/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Контакти"
+}
+]
+}
+]
+},
+"pravyla": {
+"t": "Правила відвідування лазень на Дніпрі | Бані на Дніпрі",
+"d": "Правила відвідування лазень на дровах на березі Дніпра: безпека на воді та в ополонці, здоров’я, діти, тварини, алкоголь і мангал.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Головна",
+"item": "https://www.baninadnipri.kiev.ua/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Правила відвідування"
+}
+]
+}
+]
+}
+},
+"ru": {
+"": {
+"t": "Баня на дровах в Киеве на берегу Днепра — Осокорки",
+"d": "Баня на дровах в Киеве прямо на Днепре: 4 частные бани на Осокорках, прорубь зимой, от 1100 грн/час, компании до 12 гостей.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Бани на Днепре",
+"url": "https://www.baninadnipri.kiev.ua/ru/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "Осокорский переулок, 18",
+"addressLocality": "Киев",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Киев"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Приют контрабандиста",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Сильвер",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Маячок",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Белый Домик",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Где вы находитесь и как добраться?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Бани на Днепре находятся по адресу Осокорский переулок, 18, Киев — левый берег, район Осокорки, рядом с метро Славутич. Бани стоят прямо на заливе Днепра. Точный маршрут — на странице «Контакты»."
+}
+},
+{
+"@type": "Question",
+"name": "Как заехать на территорию?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Территория за воротами. Подъехав, позвоните на +38 097 232 70 80 или +38 050 232 70 80 — вам откроют ворота."
+}
+},
+{
+"@type": "Question",
+"name": "Сколько стоит аренда бани?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "От 1100 грн/час в будни (Белый Домик) до 1750 грн/час в выходные (Приют контрабандиста). Цены действуют с 08:00 до 24:00. Ночь и сутки — только в Приюте контрабандиста, по договорённости."
+}
+},
+{
+"@type": "Question",
+"name": "Как забронировать и нужна ли предоплата?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Позвоните или напишите в Viber на +38 097 232 70 80. Мы подтвердим свободное время и договоримся о предоплате — после неё бронь закрепляется за вами."
+}
+},
+{
+"@type": "Question",
+"name": "Сколько человек вмещает баня?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Комфортно отдыхать такой компанией: Белый Домик — до 4 человек, Маячок — до 6, Сильвер — до 8, Приют контрабандиста — до 12. Если вас больше, это тоже возможно за доплату — позвоните, и мы подскажем лучший вариант."
+}
+}
+]
+}
+]
+},
+"lazni": {
+"t": "Бани на дровах, левый берег Киева: 4 бани, цены, фото",
+"d": "Бани на дровах на левом берегу Киева, на заливе Днепра в Осокорках: на 4, 6, 8 и 12 гостей, от 1100 грн/час. Сравните цены и фото.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Бани"
+}
+]
+}
+]
+},
+"lazni/prytulok-kontrabandysta": {
+"t": "Приют контрабандиста: баня на дровах до 12 человек",
+"d": "Приют контрабандиста: двухэтажный дом на воде с баней на дровах до 12 человек и комнатами для ночёвки. От 1600 грн/час.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Приют контрабандиста — Бани на Днепре",
+"description": "Двухэтажный дом на воде с баней на 12 человек и комнатами для ночёвки",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.BMLD53pF_ZaSDPJ.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1600,
+"highPrice": 1750,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Бани",
+"item": "https://www.baninadnipri.kiev.ua/ru/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Приют контрабандиста"
+}
+]
+}
+]
+},
+"lazni/silver": {
+"t": "Сильвер: баня на дровах до 8 человек, от 1300 грн/час",
+"d": "Сильвер: баня на дровах до 8 человек с парной из ольхи, гималайской солью и пиратским интерьером. Осокорки. От 1300 грн/час.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Сильвер — Бани на Днепре",
+"description": "Уютная баня в пиратском стиле с парной из ольхи",
+"image": "https://www.baninadnipri.kiev.ua/_astro/4.DWUx4kYy_14SU9l.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1300,
+"highPrice": 1450,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Бани",
+"item": "https://www.baninadnipri.kiev.ua/ru/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Сильвер"
+}
+]
+}
+]
+},
+"lazni/mayachok": {
+"t": "Маячок: баня на дровах до 6 человек, от 1200 грн/час",
+"d": "Маячок: обновлённая баня на дровах до 6 человек, где жар и пар регулируете сами, а с террасы лестница ведёт в Днепр. От 1200 грн/час.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Маячок — Бани на Днепре",
+"description": "Обновлённая баня на 6 человек: температуру в парной регулируете сами",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.R5EsY6wA_Z2hu01I.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1200,
+"highPrice": 1350,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Бани",
+"item": "https://www.baninadnipri.kiev.ua/ru/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Маячок"
+}
+]
+}
+]
+},
+"lazni/bilyi-budynok": {
+"t": "Белый Домик: баня на дровах до 4 человек, от 1100 грн/час",
+"d": "Белый Домик: семейная баня на дровах до 4 человек с гималайской солью в парной и видом на Днепр. Осокорки. Будни от 1100 грн/час.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Белый Домик — Бани на Днепре",
+"description": "Семейная баня до 4 человек с гималайской солью в парной",
+"image": "https://www.baninadnipri.kiev.ua/_astro/9.Dd-3tQs9_Z17nOAp.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1100,
+"highPrice": 1250,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Бани",
+"item": "https://www.baninadnipri.kiev.ua/ru/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Белый Домик"
+}
+]
+}
+]
+},
+"tsiny": {
+"t": "Аренда бани в Киеве: цены 2026, от 1100 грн/час",
+"d": "Аренда бани на дровах на Днепре: будни от 1100 грн/час, выходные до 1750 грн/час за всю баню. Ночь — в Приюте.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Цены"
+}
+]
+}
+]
+},
+"poslugy": {
+"t": "Услуги бани: банщик, веники, прорубь, мангал",
+"d": "Услуги бани на Днепре: парение с банщиком от 700 грн, дубовые и берёзовые веники, прорубь зимой, мангал и полотенца.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Услуги"
+}
+]
+}
+]
+},
+"podii": {
+"t": "Праздники в бане: день рождения, для двоих, корпоратив",
+"d": "Праздники в бане на Днепре: день рождения, вечер для двоих, мальчишник и девичник, корпоратив. Домик на воде до 12 гостей.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События"
+}
+]
+}
+]
+},
+"podii/den-narodzhennya": {
+"t": "День рождения в бане на Днепре, Киев — до 12 гостей",
+"d": "День рождения в бане на дровах прямо на воде: зал для застолья, мангал, банщик и ночёвка для компании до 12 гостей. Осокорки.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События",
+"item": "https://www.baninadnipri.kiev.ua/ru/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "День рождения в бане"
+}
+]
+}
+]
+},
+"podii/dlya-dvokh": {
+"t": "Баня для двоих в Киеве на Днепре — романтический вечер",
+"d": "Баня для двоих на Днепре: частная парная на дровах с гималайской солью, вид на воду, тишина и прорубь зимой. От 1100 грн/час.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События",
+"item": "https://www.baninadnipri.kiev.ua/ru/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Баня для двоих"
+}
+]
+}
+]
+},
+"podii/parubochyi": {
+"t": "Мальчишник и девичник в бане, Киев — Бани на Днепре",
+"d": "Мальчишник и девичник в бане на воде: до 12 гостей, музыка, мангал, прорубь и ночёвка в Приюте контрабандиста. Осокорки, Киев.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События",
+"item": "https://www.baninadnipri.kiev.ua/ru/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Мальчишник и девичник"
+}
+]
+}
+]
+},
+"podii/korporatyv": {
+"t": "Корпоратив в бане на Днепре, Киев — до 12 человек",
+"d": "Корпоратив в бане на дровах на Днепре: до 12 человек, зал для застолья, мангал, банщик и ночёвка в Приюте контрабандиста.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События",
+"item": "https://www.baninadnipri.kiev.ua/ru/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Корпоратив в бане"
+}
+]
+}
+]
+},
+"podii/vodokhreshche": {
+"t": "Крещение в бане: купание в проруби на Днепре, Киев",
+"d": "Купание на Крещение в бане на Днепре: парная на дровах и прорубь рядом, 6 или 19 января. Как нырять безопасно и что взять.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "События",
+"item": "https://www.baninadnipri.kiev.ua/ru/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Крещение в бане"
+}
+]
+}
+]
+},
+"blog": {
+"t": "Блог о бане: как париться, веники, традиции",
+"d": "Блог о бане от банщиков: как правильно париться, какой веник выбрать, что взять с собой, баня зимой с прорубью и польза парения.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог"
+}
+]
+}
+]
+},
+"blog/shcho-take-laznia": {
+"t": "Что такое баня: как устроена и чем отличается от сауны",
+"d": "Что такое баня простыми словами: парная, печь-каменка, пар и веник. Баня по-чёрному и по-белому, её отличие от сауны.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Что такое баня: как она устроена и чем отличается от сауны",
+"description": "Что такое баня простыми словами: парная, печь-каменка, пар и веник. Как устроена баня, что такое баня по-чёрному и по-белому, и чем она отличается от сауны.",
+"datePublished": "2026-12-22T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/shcho-take-laznia/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Что такое баня: как она устроена и чем отличается от сауны"
+}
+]
+}
+]
+},
+"blog/banya-z-opolonkoyu-kyiv": {
+"t": "Баня с прорубью в Киеве: Днепр вместо бассейна",
+"d": "Баня с прорубью в Киеве: бани на дровах на Осокорках с выходом в Днепр. Зимой прорубь, летом река. Цены и советы гостям.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Баня с прорубью в Киеве: Днепр вместо бассейна и купели",
+"description": "Баня на дровах с выходом в Днепр на Осокорках: зимой прорубь, летом река. Чем речная вода лучше бассейна, какую баню выбрать и сколько это стоит.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/banya-z-opolonkoyu-kyiv/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Баня с прорубью в Киеве: Днепр вместо бассейна и купели"
+}
+]
+}
+]
+},
+"blog/yak-pravylno-parytysya": {
+"t": "Как правильно париться в бане на дровах: инструкция",
+"d": "Как правильно париться в бане на дровах: сколько заходов делать, сколько сидеть в парной, когда брать веник и как охлаждаться.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Как правильно париться в бане на дровах: пошаговая инструкция",
+"description": "Сколько заходов делать, сколько сидеть в парной, когда брать веник и как охлаждаться. Простая схема для первого визита в баню на дровах.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/yak-pravylno-parytysya/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Как правильно париться в бане на дровах: пошаговая инструкция"
+}
+]
+}
+]
+},
+"blog/shcho-vzyaty-v-laznyu": {
+"t": "Что взять с собой в баню: чек-лист для компании",
+"d": "Что взять с собой в баню на дровах: обязательные вещи, что можно взять на месте и что подготовить для мангала. Удобный чек-лист.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Что взять с собой в баню: чек-лист для компании",
+"description": "Список вещей для бани на дровах: что взять обязательно, что можно взять на месте и что подготовить, если планируете мангал.",
+"datePublished": "2026-12-20T00:00:00.000Z",
+"dateModified": "2026-12-20T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/shcho-vzyaty-v-laznyu/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Что взять с собой в баню: чек-лист для компании"
+}
+]
+}
+]
+},
+"blog/laznia-chy-sauna": {
+"t": "Чем отличается баня от сауны и что выбрать",
+"d": "Чем отличается баня от сауны: температура, влажность, пар, веник и охлаждение. Сравнительная таблица и советы новичку.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Чем отличается баня от сауны и что выбрать",
+"description": "Чем отличается баня от сауны: температура, влажность, пар, печь на дровах, веник и охлаждение. Сравнительная таблица, хамам и советы, что выбрать новичку.",
+"datePublished": "2026-12-19T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/laznia-chy-sauna/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Чем отличается баня от сауны и что выбрать"
+}
+]
+}
+]
+},
+"blog/yak-zaparyty-vinyk": {
+"t": "Как запарить веник: берёзовый, дубовый или липовый",
+"d": "Как запарить веник для бани, чтобы листья не осыпались: какой выбрать (берёзовый, дубовый или липовый), сколько замачивать.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Как запарить веник: берёзовый, дубовый или липовый",
+"description": "Какой веник выбрать для бани, как правильно его запарить, чтобы листья не осыпались, и как париться веником вдвоём. Пошаговая инструкция.",
+"datePublished": "2026-12-17T00:00:00.000Z",
+"dateModified": "2026-12-17T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/yak-zaparyty-vinyk/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Как запарить веник: берёзовый, дубовый или липовый"
+}
+]
+}
+]
+},
+"blog/laznia-vzymku-opolonka": {
+"t": "Баня зимой и прорубь: как нырять безопасно",
+"d": "Баня зимой на берегу Днепра: как окунаться в прорубь после парной, сколько находиться в воде, кому лучше воздержаться.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Баня зимой и прорубь: как нырять безопасно",
+"description": "Как правильно окунаться в прорубь после парной, сколько находиться в воде, кому лучше воздержаться и почему зимняя баня на берегу Днепра — отдельное удовольствие.",
+"datePublished": "2026-12-15T00:00:00.000Z",
+"dateModified": "2026-12-15T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/laznia-vzymku-opolonka/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Баня зимой и прорубь: как нырять безопасно"
+}
+]
+}
+]
+},
+"blog/koryst-lazni": {
+"t": "Польза бани: что даёт регулярное парение | Бани на Днепре",
+"d": "Польза бани на дровах: расслабление, сон, мышцы и контраст с холодной водой. Как часто ходить и кому быть осторожным.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Польза бани: что даёт регулярное парение",
+"description": "Чем полезна баня на дровах: расслабление, сон, мышцы, контраст с холодной водой. Как часто ходить, что пить, какой веник выбрать и кому быть осторожным.",
+"datePublished": "2026-12-13T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/koryst-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Польза бани: что даёт регулярное парение"
+}
+]
+}
+]
+},
+"blog/den-narodzhennya-v-lazni": {
+"t": "День рождения в бане: как организовать праздник",
+"d": "День рождения в бане на дровах: как выбрать баню под количество гостей, сколько часов бронировать, мангал и ночёвка. Чек-лист.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "День рождения в бане: как организовать праздник для компании",
+"description": "Как отпраздновать день рождения в бане на дровах: выбор бани под количество гостей, продолжительность, мангал, банщик и ночёвка. Чек-лист организатора.",
+"datePublished": "2026-12-11T00:00:00.000Z",
+"dateModified": "2026-12-11T00:00:00.000Z",
+"inLanguage": "ru",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/ru/blog/den-narodzhennya-v-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Бани на Днепре"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Блог",
+"item": "https://www.baninadnipri.kiev.ua/ru/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "День рождения в бане: как организовать праздник для компании"
+}
+]
+}
+]
+},
+"foto": {
+"t": "Фото бань на Днепре — парные, террасы, вид на воду",
+"d": "Фото бань на дровах на Днепре: парные, зоны отдыха, террасы и выход к воде во всех четырёх банях. Реальные снимки с Осокорков.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Фото"
+}
+]
+}
+]
+},
+"faq": {
+"t": "Бани на Днепре: частые вопросы о ценах и брони",
+"d": "Бани на Днепре: частые вопросы. Сколько стоит баня, как забронировать, можно ли с ночёвкой, что взять с собой и как устроена прорубь.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "FAQ"
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Где вы находитесь и как добраться?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Бани на Днепре находятся по адресу Осокорский переулок, 18, Киев — левый берег, район Осокорки, рядом с метро Славутич. Бани стоят прямо на заливе Днепра. Точный маршрут — на странице «Контакты»."
+}
+},
+{
+"@type": "Question",
+"name": "Как заехать на территорию?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Территория за воротами. Подъехав, позвоните на +38 097 232 70 80 или +38 050 232 70 80 — вам откроют ворота."
+}
+},
+{
+"@type": "Question",
+"name": "Сколько стоит аренда бани?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "От 1100 грн/час в будни (Белый Домик) до 1750 грн/час в выходные (Приют контрабандиста). Цены действуют с 08:00 до 24:00. Ночь и сутки — только в Приюте контрабандиста, по договорённости."
+}
+},
+{
+"@type": "Question",
+"name": "Как забронировать и нужна ли предоплата?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Позвоните или напишите в Viber на +38 097 232 70 80. Мы подтвердим свободное время и договоримся о предоплате — после неё бронь закрепляется за вами."
+}
+},
+{
+"@type": "Question",
+"name": "Сколько человек вмещает баня?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Комфортно отдыхать такой компанией: Белый Домик — до 4 человек, Маячок — до 6, Сильвер — до 8, Приют контрабандиста — до 12. Если вас больше, это тоже возможно за доплату — позвоните, и мы подскажем лучший вариант."
+}
+},
+{
+"@type": "Question",
+"name": "Можно остаться на ночь?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Да. В Приюте контрабандиста есть комнаты для отдыха, там можно остаться на сутки и дольше. Ночная и посуточная аренда — по договорённости."
+}
+},
+{
+"@type": "Question",
+"name": "Есть ли прорубь или выход в реку?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Да, бани стоят на заливе Днепра: зимой — прорубь, летом — прохладная река."
+}
+},
+{
+"@type": "Question",
+"name": "Есть ли банщик и веники?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Да. Стандартная пропарка — 700 грн, пропаривание с охлаждением и догревом — 1000 грн. Веники (дуб, берёза) — 300 грн."
+}
+},
+{
+"@type": "Question",
+"name": "Можно жарить шашлык?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Да, аренда мангала — 300 грн, уголь 3 кг — 400 грн, услуги мангальщика — от 500 грн."
+}
+},
+{
+"@type": "Question",
+"name": "Что взять с собой?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Достаточно хорошего настроения. Полотенца, простыни, тапочки и шапочки можно взять в аренду на месте по 100 грн. В каждой бане есть чайник и фен."
+}
+},
+{
+"@type": "Question",
+"name": "Чем баня на дровах отличается от сауны?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "В сауне — сухой горячий воздух, обычно от электрокаменки. В бане на дровах пар мягче и влажнее: камни прогревает огонь, на них поддают воду, а париться можно с веником. У нас все четыре бани — на дровах."
+}
+},
+{
+"@type": "Question",
+"name": "Есть ли бассейн?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Бассейна нет — вместо него Днепр. Бани стоят прямо на заливе: летом после парной можно окунуться в реку, зимой — в прорубь."
+}
+},
+{
+"@type": "Question",
+"name": "Цена указана за человека или за баню?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "За всю баню в час, независимо от количества гостей в пределах вместимости. Например, Белый Домик на 3 часа в будний день — 3300 грн на всю компанию. Если гостей больше, чем рассчитана баня, — можно за доплату, уточняйте по телефону."
+}
+},
+{
+"@type": "Question",
+"name": "Можно ли приехать с правого берега?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Да, мы на Осокорках, рядом с метро Славутич. С правого берега удобно ехать через Южный мост, с Позняков и Харьковского массива — несколько минут."
+}
+}
+]
+}
+]
+},
+"kontakty": {
+"t": "Баня на Осокорках и Позняках, м. Славутич — контакты",
+"d": "Баня на Осокорках и Позняках, у метро Славутич: Осокорский переулок, 18. Ищете сауну? У нас бани на дровах. Маршрут и контакты.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Бани на Днепре",
+"url": "https://www.baninadnipri.kiev.ua/ru/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "Осокорский переулок, 18",
+"addressLocality": "Киев",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Киев"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Приют контрабандиста",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Сильвер",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Маячок",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Белый Домик",
+"url": "https://www.baninadnipri.kiev.ua/ru/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Контакты"
+}
+]
+}
+]
+},
+"pravyla": {
+"t": "Правила посещения бань на Днепре | Бани на Днепре",
+"d": "Правила посещения бань на дровах на берегу Днепра: безопасность на воде и в проруби, здоровье, дети, животные, алкоголь и мангал.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Главная",
+"item": "https://www.baninadnipri.kiev.ua/ru/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Правила посещения"
+}
+]
+}
+]
+}
+},
+"en": {
+"": {
+"t": "Wood-fired banya in Kyiv on the Dnipro riverbank",
+"d": "Wood-fired banya in Kyiv right on the Dnipro: 4 private bathhouses in Osokorky, an ice hole in winter, from 1100 UAH/hour for up to 12 guests.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Bani na Dnipri",
+"url": "https://www.baninadnipri.kiev.ua/en/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "18 Osokorskyi Lane",
+"addressLocality": "Kyiv",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Kyiv"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Smuggler’s Hideout",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Silver",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Little Lighthouse",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "White House",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Where are you and how do I get there?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "18 Osokorskyi Lane, Kyiv, on the Left Bank in the Osokorky area, near Slavutych metro station. The banyas stand right on an inlet of the Dnipro. Directions are on the Contacts page."
+}
+},
+{
+"@type": "Question",
+"name": "How do I get onto the grounds?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The grounds are behind a gate. When you arrive, call +38 097 232 70 80 or +38 050 232 70 80 and we will open it for you."
+}
+},
+{
+"@type": "Question",
+"name": "How much does a banya cost?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "From 1,100 UAH an hour on weekdays (White House) to 1,750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
+}
+},
+{
+"@type": "Question",
+"name": "How do I book? Is there a deposit?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Call or message us on Viber at +38 097 232 70 80. We will confirm a free slot and arrange a deposit; once it is paid, the booking is yours."
+}
+},
+{
+"@type": "Question",
+"name": "How many people does each banya hold?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "These are the most comfortable group sizes: White House up to 4, Little Lighthouse up to 6, Silver up to 8 and Smuggler’s Hideout up to 12. A bigger group is possible too, for an extra fee. Give us a call and we will suggest the best option."
+}
+}
+]
+}
+]
+},
+"lazni": {
+"t": "Wood-fired banyas in Kyiv: 4 bathhouses on the Dnipro",
+"d": "Wood-fired banyas on a Dnipro inlet in Osokorky, on the Left Bank of Kyiv: for 4, 6, 8 and 12 guests, from 1100 UAH/hour. Prices and photos.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Banyas"
+}
+]
+}
+]
+},
+"lazni/prytulok-kontrabandysta": {
+"t": "Smuggler’s Hideout: wood-fired banya for up to 12",
+"d": "Smuggler’s Hideout: a two-storey house on the water with a wood-fired banya for up to 12 and bedrooms to stay the night. From 1600 UAH/hour.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Smuggler’s Hideout — Bani na Dnipri",
+"description": "A two-storey house on the water with a banya for 12 and rooms to stay the night",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.BMLD53pF_ZaSDPJ.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1600,
+"highPrice": 1750,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Banyas",
+"item": "https://www.baninadnipri.kiev.ua/en/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Smuggler’s Hideout"
+}
+]
+}
+]
+},
+"lazni/silver": {
+"t": "Silver: wood-fired banya for up to 8 guests in Kyiv",
+"d": "Silver: a wood-fired banya for up to 8 with an alder-wood steam room, Himalayan salt and a pirate interior. From 1300 UAH/hour.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Silver — Bani na Dnipri",
+"description": "A cosy pirate-themed banya with an alder-wood steam room",
+"image": "https://www.baninadnipri.kiev.ua/_astro/4.DWUx4kYy_14SU9l.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1300,
+"highPrice": 1450,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Banyas",
+"item": "https://www.baninadnipri.kiev.ua/en/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Silver"
+}
+]
+}
+]
+},
+"lazni/mayachok": {
+"t": "Little Lighthouse: wood-fired banya for up to 6, Kyiv",
+"d": "Little Lighthouse: a renovated wood-fired banya for up to 6 where you control the heat, with steps into the Dnipro. From 1200 UAH/hour.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Little Lighthouse — Bani na Dnipri",
+"description": "A renovated banya for 6 where you control the heat yourself",
+"image": "https://www.baninadnipri.kiev.ua/_astro/8.R5EsY6wA_Z2hu01I.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1200,
+"highPrice": 1350,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Banyas",
+"item": "https://www.baninadnipri.kiev.ua/en/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Little Lighthouse"
+}
+]
+}
+]
+},
+"lazni/bilyi-budynok": {
+"t": "White House: wood-fired banya for up to 4 in Kyiv",
+"d": "White House: a family wood-fired banya for up to 4 with Himalayan salt in the steam room and a Dnipro view. Weekdays from 1100 UAH/hour.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "White House — Bani na Dnipri",
+"description": "A family banya for up to 4 with Himalayan salt in the steam room",
+"image": "https://www.baninadnipri.kiev.ua/_astro/9.Dd-3tQs9_Z17nOAp.jpg",
+"offers": {
+"@type": "AggregateOffer",
+"priceCurrency": "UAH",
+"lowPrice": 1100,
+"highPrice": 1250,
+"offerCount": 2
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Banyas",
+"item": "https://www.baninadnipri.kiev.ua/en/lazni/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "White House"
+}
+]
+}
+]
+},
+"tsiny": {
+"t": "Banya prices in Kyiv 2026: from 1100 UAH an hour",
+"d": "Banya prices for our wood-fired bathhouses on the Dnipro: weekdays from 1100 UAH/hour, weekends up to 1750 UAH/hour for the whole banya.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Prices"
+}
+]
+}
+]
+},
+"poslugy": {
+"t": "Banya services: bath attendant, venik, ice hole, BBQ",
+"d": "Banya services on the Dnipro: steaming with a bath attendant from 700 UAH, oak and birch venik, an ice hole in winter, a grill and towels.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Services"
+}
+]
+}
+]
+},
+"podii": {
+"t": "Celebrations at the banya: birthdays, dates, team events",
+"d": "Celebrations at the banya on the Dnipro: birthdays, a date for two, stag and hen parties, team outings. A private cabin for up to 12 guests.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions"
+}
+]
+}
+]
+},
+"podii/den-narodzhennya": {
+"t": "Birthday at the banya in Kyiv: up to 12 guests",
+"d": "Birthday at the banya right on the Dnipro: a room for the party table, a grill, a bath attendant and an overnight stay for up to 12 guests in Osokorky.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions",
+"item": "https://www.baninadnipri.kiev.ua/en/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Birthday at the banya"
+}
+]
+}
+]
+},
+"podii/dlya-dvokh": {
+"t": "Banya for two in Kyiv on the Dnipro: a romantic evening",
+"d": "Banya for two on the Dnipro: a private wood-fired steam room with Himalayan salt, water views and an ice hole in winter. From 1100 UAH/hour.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions",
+"item": "https://www.baninadnipri.kiev.ua/en/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Banya for two"
+}
+]
+}
+]
+},
+"podii/parubochyi": {
+"t": "Stag and hen parties at a banya in Kyiv | Bani na Dnipri",
+"d": "Stag and hen parties at a banya on the water: up to 12 guests, music, a grill, an ice hole and an overnight stay at Smuggler’s Hideout in Osokorky.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions",
+"item": "https://www.baninadnipri.kiev.ua/en/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Stag and hen parties"
+}
+]
+}
+]
+},
+"podii/korporatyv": {
+"t": "Team outing at the banya in Kyiv: up to 12 people",
+"d": "Team outing at the banya on the Dnipro: up to 12 people, a room for the table, a grill, a bath attendant and an overnight stay at Smuggler’s Hideout.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions",
+"item": "https://www.baninadnipri.kiev.ua/en/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Team outing at the banya"
+}
+]
+}
+]
+},
+"podii/vodokhreshche": {
+"t": "Epiphany plunge in Kyiv: ice hole and banya on the Dnipro",
+"d": "Epiphany plunge at a banya on the Dnipro: a wood-fired steam room with the ice hole next door, 6 or 19 January. How to dip safely.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Occasions",
+"item": "https://www.baninadnipri.kiev.ua/en/podii/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Epiphany at the banya"
+}
+]
+}
+]
+},
+"blog": {
+"t": "Banya blog: how to steam, venik tips, traditions",
+"d": "Banya blog from our bath attendants: how to steam properly, which venik to choose, what to bring, a winter banya with an ice hole and its benefits.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog"
+}
+]
+}
+]
+},
+"blog/shcho-take-laznia": {
+"t": "What is a banya and how is it different from a sauna?",
+"d": "What a banya is, in plain words: the steam room, the stove, steam and the venik. Black and white banyas and how it differs from a sauna.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "What is a banya? How it works and how it differs from a sauna",
+"description": "What a banya is, in plain words: the steam room, the stove, steam and the venik. How a banya is built, what a black and a white banya are, and how it differs from a sauna.",
+"datePublished": "2026-12-22T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/shcho-take-laznia/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "What is a banya? How it works and how it differs from a sauna"
+}
+]
+}
+]
+},
+"blog/banya-z-opolonkoyu-kyiv": {
+"t": "Banya with an ice hole in Kyiv: the Dnipro, not a pool",
+"d": "Banya with an ice hole in Kyiv: wood-fired bathhouses in Osokorky with steps into the Dnipro. Ice hole in winter, river in summer, prices and booking.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Banya with an ice hole in Kyiv: the Dnipro instead of a plunge pool",
+"description": "A wood-fired banya on the Dnipro in Osokorky: an ice hole in winter, the river in summer. Why river water beats a pool, which banya to choose and what it costs.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/banya-z-opolonkoyu-kyiv/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Banya with an ice hole in Kyiv: the Dnipro instead of a plunge pool"
+}
+]
+}
+]
+},
+"blog/yak-pravylno-parytysya": {
+"t": "How to steam properly in a wood-fired banya",
+"d": "How to steam properly in a wood-fired banya: how many rounds to do, how long to stay in, when to use the venik and how to cool down.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "How to steam properly in a wood-fired banya: a step-by-step guide",
+"description": "How many rounds to do, how long to stay in the steam room, when to use the venik and how to cool down. A simple plan for your first wood-fired banya.",
+"datePublished": "2026-12-21T00:00:00.000Z",
+"dateModified": "2026-12-21T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/yak-pravylno-parytysya/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "How to steam properly in a wood-fired banya: a step-by-step guide"
+}
+]
+}
+]
+},
+"blog/shcho-vzyaty-v-laznyu": {
+"t": "What to bring to a banya: a checklist for your group",
+"d": "What to bring to a banya: the must-haves, what you can get on site and what to prepare for a barbecue. A handy checklist.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "What to bring to a banya: a checklist for your group",
+"description": "Packing list for a wood-fired banya: what you must bring, what you can get on site, and what to prepare if you plan a barbecue.",
+"datePublished": "2026-12-20T00:00:00.000Z",
+"dateModified": "2026-12-20T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/shcho-vzyaty-v-laznyu/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "What to bring to a banya: a checklist for your group"
+}
+]
+}
+]
+},
+"blog/laznia-chy-sauna": {
+"t": "Banya vs sauna: what’s the difference and which to pick",
+"d": "Banya vs sauna: temperature, humidity, steam, the venik and cooling down. A comparison table, the hammam and tips on which to choose first.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Banya vs sauna: what’s the difference and which to choose",
+"description": "Banya vs sauna: temperature, humidity, steam, wood-fired stove, the venik and cooling down. A comparison table, the hammam, and tips on which to choose first.",
+"datePublished": "2026-12-19T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/laznia-chy-sauna/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Banya vs sauna: what’s the difference and which to choose"
+}
+]
+}
+]
+},
+"blog/yak-zaparyty-vinyk": {
+"t": "How to soak a venik: birch, oak or linden",
+"d": "How to soak a venik for the banya so the leaves stay on: which one to choose (birch, oak or linden), how long to soak it.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "How to soak a venik: birch, oak or linden",
+"description": "Which venik (bath broom) to pick for a banya, how to soak it so the leaves stay on, and how to use it with a friend. A step-by-step guide.",
+"datePublished": "2026-12-17T00:00:00.000Z",
+"dateModified": "2026-12-17T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/yak-zaparyty-vinyk/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "How to soak a venik: birch, oak or linden"
+}
+]
+}
+]
+},
+"blog/laznia-vzymku-opolonka": {
+"t": "Banya in winter and the ice hole: how to plunge safely",
+"d": "Banya in winter on the Dnipro: how to get into an ice hole after the steam room, how long to stay in, who should skip it and what to bring with you.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Banya in winter and the ice hole: how to take the plunge safely",
+"description": "How to go into an ice hole after the steam room, how long to stay in, who should skip it, and why a winter banya on the Dnipro is something special.",
+"datePublished": "2026-12-15T00:00:00.000Z",
+"dateModified": "2026-12-15T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/laznia-vzymku-opolonka/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Banya in winter and the ice hole: how to take the plunge safely"
+}
+]
+}
+]
+},
+"blog/koryst-lazni": {
+"t": "Banya benefits: what regular steaming does for you",
+"d": "Banya benefits: relaxation, sleep, muscles, hot and cold. How often to go, what to drink, which venik to pick and who should be careful.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Banya benefits: what regular steaming gives you",
+"description": "Why a wood-fired banya is good for you: relaxation, sleep, muscles, hot and cold. How often to go, what to drink, which venik to pick and who should be careful.",
+"datePublished": "2026-12-13T00:00:00.000Z",
+"dateModified": "2026-12-22T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/koryst-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Banya benefits: what regular steaming gives you"
+}
+]
+}
+]
+},
+"blog/den-narodzhennya-v-lazni": {
+"t": "Birthday at a banya: how to plan the party",
+"d": "Birthday at a banya: how to pick a banya for your group size, how long to book, a barbecue and staying overnight. A checklist.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": "Birthday at a banya: how to plan a party for your group",
+"description": "How to celebrate a birthday at a wood-fired banya: picking a banya for your group size, how long to book, barbecue, bath attendant and staying overnight. An organiser’s checklist.",
+"datePublished": "2026-12-11T00:00:00.000Z",
+"dateModified": "2026-12-11T00:00:00.000Z",
+"inLanguage": "en",
+"mainEntityOfPage": "https://www.baninadnipri.kiev.ua/en/blog/den-narodzhennya-v-lazni/",
+"author": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+},
+"publisher": {
+"@type": "Organization",
+"name": "Bani na Dnipri"
+}
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Blog",
+"item": "https://www.baninadnipri.kiev.ua/en/blog/"
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": "Birthday at a banya: how to plan a party for your group"
+}
+]
+}
+]
+},
+"foto": {
+"t": "Banya photos: steam rooms, terraces and river views",
+"d": "Banya photos from all four of our wood-fired bathhouses on the Dnipro: steam rooms, lounges, terraces and steps down to the water.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Photos"
+}
+]
+}
+]
+},
+"faq": {
+"t": "Banya FAQ: prices, booking, ice hole and more",
+"d": "Banya FAQ: how much a wood-fired banya costs in Kyiv, how to book, staying overnight, what to bring and how the ice hole works.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "FAQ"
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Where are you and how do I get there?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "18 Osokorskyi Lane, Kyiv, on the Left Bank in the Osokorky area, near Slavutych metro station. The banyas stand right on an inlet of the Dnipro. Directions are on the Contacts page."
+}
+},
+{
+"@type": "Question",
+"name": "How do I get onto the grounds?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "The grounds are behind a gate. When you arrive, call +38 097 232 70 80 or +38 050 232 70 80 and we will open it for you."
+}
+},
+{
+"@type": "Question",
+"name": "How much does a banya cost?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "From 1,100 UAH an hour on weekdays (White House) to 1,750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
+}
+},
+{
+"@type": "Question",
+"name": "How do I book? Is there a deposit?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Call or message us on Viber at +38 097 232 70 80. We will confirm a free slot and arrange a deposit; once it is paid, the booking is yours."
+}
+},
+{
+"@type": "Question",
+"name": "How many people does each banya hold?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "These are the most comfortable group sizes: White House up to 4, Little Lighthouse up to 6, Silver up to 8 and Smuggler’s Hideout up to 12. A bigger group is possible too, for an extra fee. Give us a call and we will suggest the best option."
+}
+},
+{
+"@type": "Question",
+"name": "Can we stay overnight?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. Smuggler’s Hideout has bedrooms, so you can stay 24 hours or longer. Night and 24-hour rates are by arrangement."
+}
+},
+{
+"@type": "Question",
+"name": "Is there an ice hole or access to the river?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. The banyas stand on a Dnipro inlet: an ice hole in winter and the cool river in summer."
+}
+},
+{
+"@type": "Question",
+"name": "Do you have a bath attendant and veniks?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. A standard steaming session is 700 UAH, a session with cool-downs and re-heats is 1,000 UAH. Veniks (oak or birch) are 300 UAH."
+}
+},
+{
+"@type": "Question",
+"name": "Can we have a barbecue?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. Grill hire is 300 UAH, 3 kg of charcoal is 400 UAH and a grill master is from 500 UAH."
+}
+},
+{
+"@type": "Question",
+"name": "What should I bring?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Just yourselves. Towels, sheets, slippers and sauna hats can be hired on site for 100 UAH each. Every banya has a kettle and a hair dryer."
+}
+},
+{
+"@type": "Question",
+"name": "How is a wood-fired banya different from a sauna?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "A sauna has dry, hot air, usually from an electric heater. In a wood-fired banya the steam is softer and more humid: a fire heats the stones, you pour water on them and you can steam with a venik. All four of our banyas are wood-fired."
+}
+},
+{
+"@type": "Question",
+"name": "Is there a swimming pool?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No pool: we have the Dnipro instead. The banyas stand right on the inlet, so after the steam room you can dip into the river in summer or the ice hole in winter."
+}
+},
+{
+"@type": "Question",
+"name": "Is the price per person or for the whole banya?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Per hour for the whole banya, however many guests you bring within its capacity. For example, White House for 3 hours on a weekday is 3,300 UAH for the whole group. More guests than the banya is designed for is possible for an extra fee; ask by phone."
+}
+},
+{
+"@type": "Question",
+"name": "Is it easy to get there from the city centre?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. We are in Osokorky near Slavutych metro station. From the Right Bank it is a short drive over the Pivdennyi (Southern) Bridge, or take the green metro line (M3) to Slavutych station."
+}
+}
+]
+}
+]
+},
+"kontakty": {
+"t": "Banya in Osokorky, Kyiv: contacts and directions",
+"d": "Banya in Osokorky: 18 Osokorskyi Lane, Kyiv, near Slavutych metro. Phone numbers, a map and how to get through the gate.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "HealthAndBeautyBusiness",
+"@id": "https://www.baninadnipri.kiev.ua/#business",
+"name": "Bani na Dnipri",
+"url": "https://www.baninadnipri.kiev.ua/en/",
+"telephone": [
+"+380972327080",
+"+380502327080"
+],
+"priceRange": "1100–1750 UAH/h",
+"currenciesAccepted": "UAH",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "18 Osokorskyi Lane",
+"addressLocality": "Kyiv",
+"addressCountry": "UA"
+},
+"openingHoursSpecification": [
+{
+"@type": "OpeningHoursSpecification",
+"dayOfWeek": [
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+],
+"opens": "08:00",
+"closes": "23:59"
+}
+],
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 50.3992739,
+"longitude": 30.6000305
+},
+"hasMap": "https://maps.google.com/?cid=12659498005558091542",
+"areaServed": {
+"@type": "City",
+"name": "Kyiv"
+},
+"makesOffer": [
+{
+"@type": "Offer",
+"name": "Smuggler’s Hideout",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/prytulok-kontrabandysta/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1600,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Silver",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/silver/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1300,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "Little Lighthouse",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/mayachok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1200,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+},
+{
+"@type": "Offer",
+"name": "White House",
+"url": "https://www.baninadnipri.kiev.ua/en/lazni/bilyi-budynok/",
+"priceSpecification": {
+"@type": "UnitPriceSpecification",
+"price": 1100,
+"priceCurrency": "UAH",
+"unitCode": "HUR"
+}
+}
+]
+},
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Contacts"
+}
+]
+}
+]
+},
+"pravyla": {
+"t": "House rules for our banyas on the Dnipro | Bani na Dnipri",
+"d": "House rules for our wood-fired banyas on the Dnipro: safety in the water and the ice hole, health, children, pets, alcohol, the grill and tidiness.",
+"ld": [
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://www.baninadnipri.kiev.ua/en/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "House rules"
+}
+]
+}
+]
+}
+}
+}
