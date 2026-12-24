@@ -57,7 +57,7 @@ function book(array $in, ?int $tg = null): array {
     $b = locked(function () use ($idem, $bath, $t0, $t1, $guests, $ex, $total, $pre, $name, $phone, $lang, $tg, $req, $ask) {
         if ($b = by('idem', $idem)) return $b;
         if (clash($bath, $t0, $t1)) throw new Refuse('busy');
-        if (row("SELECT COUNT(*) n FROM booking WHERE phone=? AND ((state='hold' AND hold>?) OR (state='request' AND t0>?))", [$phone, time(), time()])['n'] >= 3) throw new Refuse('many');
+        if (row("SELECT COUNT(*) n FROM booking WHERE phone=? AND ((state='hold' AND hold>?) OR (state IN ('request','check') AND t0>?))", [$phone, time(), time()])['n'] >= 3) throw new Refuse('many');
         return add(['idem' => $idem, 'bath' => $bath, 't0' => $t0, 't1' => $t1, 'guests' => $guests, 'extras' => json_encode((object)$ex), 'total' => $ask ? 0 : $total, 'prepay' => $req ? 0 : $pre,
             'name' => $name, 'phone' => $phone, 'lang' => $lang, 'tg' => $tg, 'state' => $req ? 'request' : 'hold', 'hold' => $req ? 0 : time() + hold_min() * 60]);
     });
@@ -96,20 +96,23 @@ function pay_event(string $invoice, string $status, string $mod, int $amount = 0
 /** Гость прислал квитанцию: время держится, пока администратор проверяет счёт. Опоздавшую тоже принимаем, если время свободно */
 function receipt(int $chat, string $file): ?string {
     $r = locked(function () use ($chat, $file) {
-        $b = row("SELECT * FROM booking WHERE tg=? AND prepay>0 AND paid=0 AND invoice IS NULL AND t1>? AND (state IN ('hold','offer','check') OR (state='expired' AND created>?)) ORDER BY CASE state WHEN 'check' THEN 1 WHEN 'expired' THEN 2 ELSE 0 END, linked DESC, id DESC LIMIT 1", [$chat, time(), time() - 3 * 86400]);
+        $b = row("SELECT * FROM booking WHERE tg=? AND prepay>0 AND paid=0 AND invoice IS NULL AND t1>? AND (state IN ('hold','offer','check') OR (state='expired' AND created>?) OR (state='cancelled' AND receipt IS NULL AND created>?)) ORDER BY CASE state WHEN 'check' THEN 1 WHEN 'expired' THEN 2 WHEN 'cancelled' THEN 3 ELSE 0 END, linked DESC, id DESC LIMIT 1", [$chat, time(), time() - 3 * 86400, time() - 3 * 86400]);
         if (!$b) return null; $id = (int)$b['id'];
+        if ($b['state'] === 'cancelled') { set($id, ['receipt' => $file, 'refund' => 'hand']); return ['gone', $id]; } // скасував, але гроші вже пішли
         if (clash((int)$b['bath'], (int)$b['t0'], (int)$b['t1'], $id)) { set($id, ['state' => 'cancelled', 'hold' => 0, 'receipt' => $file, 'refund' => 'hand']); return ['late', $id]; }
         set($id, ['state' => 'check', 'hold' => time() + 1800, 'receipt' => $file]); return ['check', $id];
     });
-    if (!$r) return null; [$what, $id] = $r; $b = get($id); tell_admins($b, $what === 'late' ? 'lateiban' : 'check'); tell_guest($b, $what); return $what;
+    if (!$r) return null; [$what, $id] = $r; $b = get($id); tell_admins($b, ['late' => 'lateiban', 'gone' => 'gone', 'check' => 'check'][$what]); tell_guest($b, $what); return $what;
 }
 /** Администратор увидел перевод на счёте. Можно и без квитанции: гость мог позвонить */
 function money(int $id, bool $came): array {
     $b = locked(function () use ($id, $came) {
-        $b = get($id); if (!$b || $b['invoice'] || !in_array($b['state'], $came ? ['check', 'hold', 'offer'] : ['check'], true)) throw new Refuse('state');
+        $b = get($id); if (!$b || $b['invoice'] || !in_array($b['state'], $came ? ['check', 'hold', 'offer', 'expired'] : ['check'], true) || !$b['prepay']) throw new Refuse('state');
+        // бронь могла просрочиться, и время уже у другого гостя: деньги пришли, но второй раз час не продаём
+        if ($came && clash((int)$b['bath'], (int)$b['t0'], (int)$b['t1'], $id)) { set($id, ['state' => 'cancelled', 'hold' => 0, 'paid' => (int)$b['prepay'], 'refund' => 'hand']); return get($id); }
         set($id, $came ? ['state' => 'paid', 'hold' => 0, 'paid' => (int)$b['prepay']] : ['state' => 'hold', 'hold' => time() + hold_min() * 60]); return get($id);
     });
-    tell_guest($b, $came ? 'paid' : 'nomoney'); return $b;
+    tell_guest($b, $b['state'] === 'cancelled' ? 'late' : ($came ? 'paid' : 'nomoney')); return $b;
 }
 function sync_pay(array $b): void { // если сообщение банка потерялось, спрашиваем сами
     if (!$b['invoice'] || $b['checked'] > time() - 5) return; set((int)$b['id'], ['checked' => time()]);
@@ -118,10 +121,10 @@ function sync_pay(array $b): void { // если сообщение банка п
 function cancel(int $id, bool $back): array {
     $b = locked(function () use ($id, $back) {
         $b = get($id); if (!$b || in_array($b['state'], ['cancelled', 'expired', 'failed'], true)) throw new Refuse('state');
-        set($id, ['state' => 'cancelled', 'hold' => 0, 'refund' => $back && $b['paid'] ? 'wait' : '']); return $b;
+        set($id, ['state' => 'cancelled', 'hold' => 0, 'refund' => $back && ($b['paid'] || $b['state'] === 'check') ? 'wait' : '']); return $b;
     });
     if ($b['invoice'] && !$b['paid']) mono_drop($b['invoice']);
-    if ($back && $b['paid']) set($id, ['refund' => refund($b)]);
+    if ($back && ($b['paid'] || $b['state'] === 'check')) set($id, ['refund' => refund($b)]);
     $n = get($id); if ($b['state'] !== 'block') tell_guest($n, 'cancelled'); return $n;
 }
 function move(int $id, int $t0): array {
@@ -158,8 +161,8 @@ function tick(bool $force = false): void {
         if ($done && $b['invoice']) mono_drop($b['invoice']);
         if ($done && $b['state'] === 'offer') tell_admins($b, 'expired'); if ($done && ($b['state'] === 'offer' || !$b['invoice'])) tell_guest($b, 'expired');
     }
-    // квитанция ждёт полчаса: напоминаем администратору один раз
-    foreach (q("SELECT * FROM booking WHERE state='check' AND hold>0 AND hold<=?", [time()])->fetchAll() as $b) if (q("UPDATE booking SET hold=0 WHERE id=? AND state='check' AND hold>0", [$b['id']])->rowCount()) tell_admins($b, 'nudge');
+    // квитанция ждёт полчаса: напоминаем администратору, потом раз в час, ночью без звука
+    foreach (q("SELECT * FROM booking WHERE state='check' AND hold<=? AND t1>?", [time(), time()])->fetchAll() as $b) if (q("UPDATE booking SET hold=? WHERE id=? AND state='check' AND hold=?", [time() + 3600, $b['id'], $b['hold']])->rowCount()) tell_admins($b, 'nudge');
     $hs = cfg('remind_hours'); rsort($hs);
     foreach (q("SELECT * FROM booking WHERE state IN ('paid','phone') AND tg IS NOT NULL AND t0>? AND t0<?", [time(), time() + ($hs[0] ?? 0) * 3600])->fetchAll() as $b) {
         $due = null; foreach ($hs as $h) { $w = $b['t0'] - $h * 3600; if (time() >= $w && $b['created'] < $w && (!$b['remind'] || $h < $b['remind'])) $due = $h; }

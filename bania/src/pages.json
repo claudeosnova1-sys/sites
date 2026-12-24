@@ -505,12 +505,12 @@
 [
 "ol",
 [
-"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a>. На сторінці оплати з’являться сума, IBAN, одержувач і призначення, а поруч кнопки «Скопіювати».",
+"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a>. На сторінці оплати з’являться сума, IBAN, одержувач, ІПН і призначення, а поруч кнопки «Скопіювати».",
 "Відкрийте застосунок свого банку й оберіть платіж за IBAN. У різних банках він може називатися «За реквізитами» або «На рахунок».",
-"Вставте IBAN, одержувача та призначення платежу. У призначенні є номер броні, за ним ми знайдемо ваш переказ.",
+"Вставте IBAN, одержувача, ІПН та призначення платежу. У призначенні є номер броні, за ним ми знайдемо ваш переказ.",
 "Впишіть суму передоплати і сплатіть.",
 "Збережіть квитанцію: PDF або знімок екрана.",
-"Поверніться на сайт, натисніть «Надіслати квитанцію в Telegram» і прикріпіть її в чаті з ботом. Адміністратор перевірить переказ, і бот напише, що лазня ваша."
+"Поверніться на сайт, натисніть «Надіслати квитанцію в Telegram» і в чаті, що відкриється, натисніть «Старт» та прикріпіть її. Заходьте в бот саме цією кнопкою: так він знає вашу бронь. Адміністратор перевірить переказ, і бот напише, що лазня ваша."
 ]
 ],
 [
@@ -2917,7 +2917,7 @@
 "h": "Цены на бани на дровах в Киеве"
 },
 "oplata": {
-"t": "Как оплатить предоплату за баню по IBAN",
+"t": "Как внести предоплату за баню по IBAN",
 "d": "Как перевести предоплату за баню на Днепре: IBAN, приложение банка, сумма и квитанция в Telegram-бот. Пошаговая 3D-инструкция.",
 "h": "Как внести предоплату",
 "b": [
@@ -2932,12 +2932,12 @@
 [
 "ol",
 [
-"Выберите баню, дату и время <a href=\"#bron\">на сайте</a>. На странице оплаты появятся сумма, IBAN, получатель и назначение, а рядом кнопки «Скопировать».",
+"Выберите баню, дату и время <a href=\"#bron\">на сайте</a>. На странице оплаты появятся сумма, IBAN, получатель, ИНН и назначение, а рядом кнопки «Скопировать».",
 "Откройте приложение своего банка и выберите платёж по IBAN. В разных банках он может называться «По реквизитам» или «На счёт».",
-"Вставьте IBAN, получателя и назначение платежа. В назначении есть номер брони, по нему мы найдём ваш перевод.",
+"Вставьте IBAN, получателя, ИНН и назначение платежа. В назначении есть номер брони, по нему мы найдём ваш перевод.",
 "Впишите сумму предоплаты и оплатите.",
 "Сохраните квитанцию: PDF или снимок экрана.",
-"Вернитесь на сайт, нажмите «Отправить квитанцию в Telegram» и прикрепите её в чате с ботом. Администратор проверит перевод, и бот напишет, что баня ваша."
+"Вернитесь на сайт, нажмите «Отправить квитанцию в Telegram» и в открывшемся чате нажмите «Старт» и прикрепите её. Заходите в бот именно этой кнопкой: так он знает вашу бронь. Администратор проверит перевод, и бот напишет, что баня ваша."
 ]
 ],
 [
@@ -5359,12 +5359,12 @@
 [
 "ol",
 [
-"Choose a banya, a date and a time <a href=\"#bron\">on the site</a>. The payment page shows the amount, IBAN, recipient and purpose, each with a Copy button.",
+"Choose a banya, a date and a time <a href=\"#bron\">on the site</a>. The payment page shows the amount, IBAN, recipient, tax ID and purpose, each with a Copy button.",
 "Open your bank’s app and choose a payment by IBAN. Some banks call it “By details” or “To an account”.",
-"Paste the IBAN, the recipient and the purpose. The purpose contains your booking number, which is how we find your transfer.",
+"Paste the IBAN, the recipient, the tax ID and the purpose. The purpose contains your booking number, which is how we find your transfer.",
 "Enter the deposit amount and pay.",
 "Save the receipt: a PDF or a screenshot.",
-"Go back to the site, press “Send the receipt in Telegram” and attach it in the chat with the bot. The administrator checks the transfer and the bot tells you the banya is yours."
+"Go back to the site, press “Send the receipt in Telegram” then tap Start in the chat that opens and attach it. Use this button to open the bot: that is how it knows your booking. The administrator checks the transfer and the bot tells you the banya is yours."
 ]
 ],
 [
