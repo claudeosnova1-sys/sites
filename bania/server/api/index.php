@@ -10,7 +10,7 @@ function view(array $b): array {
     if (in_array($b['state'], ['hold', 'offer'], true)) $o['pay'] = $b['payurl']; if (cfg('tg_name')) $o['tg'] = 'https://t.me/' . cfg('tg_name') . '?start=' . $b['code']; return $o;
 }
 $a = is_string($_GET['a'] ?? null) ? $_GET['a'] : ''; $post = $_SERVER['REQUEST_METHOD'] === 'POST'; $raw = $post ? (string)file_get_contents('php://input', false, null, 0, 65536) : ''; $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-$cron = is_string($_GET['key'] ?? null) && hash_equals(hash_hmac('sha256', 'cron', cfg('secret')), $_GET['key']);
+$cron = is_string($_GET['key'] ?? null) && strlen(cfg('cron_key')) >= 16 && hash_equals(cfg('cron_key'), $_GET['key']);
 try {
     if ($a === 'busy') { // занятое время на 1–35 дней
         $bath = int_in($_GET['bath'] ?? null, 0, count(BATHS) - 1, 'bath'); $from = at((string)($_GET['from'] ?? ''), 0); $n = int_in($_GET['days'] ?? 1, 1, 35, 'days');

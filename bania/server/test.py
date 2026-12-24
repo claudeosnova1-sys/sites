@@ -48,11 +48,11 @@ def data(m): return [k.get('callback_data') for r in m['reply_markup']['inline_k
 def sql(s, *a):
     c = sqlite3.connect(D/'data/bania.sqlite', timeout=9); r = c.execute(s, a).fetchall(); c.commit(); c.close(); return r
 
-def conf(pay): (D/'bania-config.php').write_text(re.sub(r"'secret'     => ''", f"'secret' => '{SEC}'", (H/'config.example.php').read_text()).replace("__DIR__ . '/bania-data'", f"'{D}/data'").replace("'pay'        => 'off'", f"'pay' => '{pay}'").replace("'tg_token'   => ''", f"'tg_token' => '{TG}'").replace("'tg_name'    => ''", "'tg_name' => 'bania_bot'").replace("'admin_code' => ''", "'admin_code' => 'very-long-code'").replace('return [', f"return [ 'mono_api'=>'http://127.0.0.1:{F}', 'tg_api'=>'http://127.0.0.1:{F}',"))
+def conf(pay): (D/'bania-config.php').write_text(re.sub(r"'secret'     => ''", f"'secret' => '{SEC}'", (H/'config.example.php').read_text()).replace("__DIR__ . '/bania-data'", f"'{D}/data'").replace("'pay'        => 'off'", f"'pay' => '{pay}'").replace("'tg_token'   => ''", f"'tg_token' => '{TG}'").replace("'tg_name'    => ''", "'tg_name' => 'bania_bot'").replace("'cron_key'   => ''", "'cron_key' => 'cron-key-for-tests'").replace("'admin_code' => ''", "'admin_code' => 'very-long-code'").replace('return [', f"return [ 'mono_api'=>'http://127.0.0.1:{F}', 'tg_api'=>'http://127.0.0.1:{F}',"))
 conf('mono')
 threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', F), Fake).serve_forever, daemon=True).start()
-srv = subprocess.Popen(['php', '-S', f'127.0.0.1:{P}', '-t', D/'www'], env={**os.environ, 'PHP_CLI_SERVER_WORKERS': '10', 'BANIA_CONFIG': str(D/'bania-config.php'), 'no_proxy': '*', 'HTTP_PROXY': '', 'http_proxy': ''}, stdout=subprocess.DEVNULL, stderr=open(D/'err', 'w'))
-CRON = hmac.new(SEC.encode(), b'cron', hashlib.sha256).hexdigest()
+srv = subprocess.Popen(['php', '-d', 'opcache.enable=0', '-S', f'127.0.0.1:{P}', '-t', D/'www'], env={**os.environ, 'PHP_CLI_SERVER_WORKERS': '10', 'BANIA_CONFIG': str(D/'bania-config.php'), 'no_proxy': '*', 'HTTP_PROXY': '', 'http_proxy': ''}, stdout=subprocess.DEVNULL, stderr=open(D/'err', 'w'))
+CRON = 'cron-key-for-tests'
 def later(code, sec): sql('UPDATE booking SET hold=hold-? WHERE code=?', sec, code); req('cron', key=CRON)
 def calls(): sql('DELETE FROM hit')
 try:
