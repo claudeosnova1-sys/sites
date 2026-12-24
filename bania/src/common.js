@@ -10,11 +10,12 @@ function setLang(l){
   $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.a]));
   $('.lang>button').setAttribute('aria-label',t.lang+': '+names[l]);
   $$('.lang li button').forEach(b=>b.setAttribute('aria-current',String(b.lang===l)));
-  $('.toast').textContent='';store.set(l);lists();
+  $('.toast').textContent='';if(!PROD)store.set(l);lists();
 }
 const lb=$('.lang>button'),lu=$('.lang ul');
 const openLang=o=>{lu.hidden=!o;lb.setAttribute('aria-expanded',String(o))};
 if(!PROD)lu.innerHTML=Object.keys(names).map(l=>`<li><button type="button" lang="${l}">${names[l]}</button></li>`).join('');
+if(PROD)lu.addEventListener('click',e=>{const a=e.target.closest('a');if(a)store.set(a.lang)});
 lb.onclick=()=>openLang(lu.hidden);
 lu.onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.lang);openLang(false);lb.focus()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.lang'))openLang(false)});

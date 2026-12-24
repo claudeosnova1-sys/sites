@@ -6,15 +6,15 @@ const DOW = ['', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'];
 const STATES = ['hold' => 'чекає оплати', 'paid' => 'передоплату внесено', 'request' => 'заявка, треба назвати ціну', 'offer' => 'ціну названо, чекає оплати', 'phone' => 'записав адміністратор', 'block' => 'час закрито', 'cancelled' => 'скасовано', 'expired' => 'не оплачено вчасно', 'failed' => 'оплата не пройшла'];
 const SAY = [
     'uk' => ['hello' => "Вітаємо в «Бані на Дніпрі»! Оберіть лазню, дату й час, а ми розтопимо піч.", 'open' => 'Забронювати', 'call' => 'Або подзвоніть: +38 097 232 70 80', 'linked' => 'Готово: підтвердження й нагадування прийдуть сюди.',
-        'paid' => 'Лазня ваша! Чекаємо на вас.', 'request' => 'Заявку отримали. Адміністратор назве ціну і напише або зателефонує.', 'offer' => 'Ціну погоджено. Внесіть передоплату, щоб закріпити час.', 'moved' => 'Вашу бронь перенесено.', 'cancelled' => 'Бронь скасовано.', 'back' => 'Передоплату повертаємо на вашу картку.', 'fix' => 'Передоплату повернемо вручну: адміністратор зв’яжеться з вами.', 'expired' => 'Час на оплату минув, бронь знято. Можна обрати час знову.',
+        'paid' => 'Лазня ваша! Чекаємо на вас.', 'request' => 'Заявку отримали. Адміністратор назве ціну і напише або зателефонує.', 'offer' => 'Ціну погоджено. Внесіть передоплату, щоб закріпити час.', 'moved' => 'Вашу бронь перенесено.', 'cancelled' => 'Бронь скасовано.', 'back' => 'Передоплату повертаємо на вашу картку.', 'known' => 'Заявку отримали. Адміністратор підтвердить час і напише або зателефонує.', 'from' => 'від ', 'fix' => 'Передоплату повернемо вручну: адміністратор зв’яжеться з вами.', 'expired' => 'Час на оплату минув, бронь знято. Можна обрати час знову.',
         'late' => 'Оплата надійшла запізно, цей час уже зайняли. Вибачте!', 'failed' => 'Оплата не пройшла, час знову вільний. Спробуйте ще раз.', 'remind' => 'Нагадуємо: скоро лазня!', 'pay' => 'Внести передоплату', 'route' => 'Маршрут',
         'gate' => 'Осокорський провулок, 18. Територія за воротами: під’їдете, подзвоніть +38 097 232 70 80, і ми відчинимо.', 'sum' => 'Разом', 'pre' => 'Передоплата', 'rest' => 'На місці', 'g' => 'гостей', 'h' => 'год', 'cur' => 'грн', 'bad' => 'Не знайшов такої броні.'],
     'ru' => ['hello' => "Добро пожаловать в «Бани на Днепре»! Выберите баню, дату и время, а мы растопим печь.", 'open' => 'Забронировать', 'call' => 'Или позвоните: +38 097 232 70 80', 'linked' => 'Готово: подтверждение и напоминание придут сюда.',
-        'paid' => 'Баня ваша! Ждём вас.', 'request' => 'Заявку получили. Администратор назовёт цену и напишет или позвонит.', 'offer' => 'Цена согласована. Внесите предоплату, чтобы закрепить время.', 'moved' => 'Вашу бронь перенесли.', 'cancelled' => 'Бронь отменена.', 'back' => 'Предоплату возвращаем на вашу карту.', 'fix' => 'Предоплату вернём вручную: администратор свяжется с вами.', 'expired' => 'Время на оплату вышло, бронь снята. Можно выбрать время снова.',
+        'paid' => 'Баня ваша! Ждём вас.', 'request' => 'Заявку получили. Администратор назовёт цену и напишет или позвонит.', 'offer' => 'Цена согласована. Внесите предоплату, чтобы закрепить время.', 'moved' => 'Вашу бронь перенесли.', 'cancelled' => 'Бронь отменена.', 'back' => 'Предоплату возвращаем на вашу карту.', 'known' => 'Заявку получили. Администратор подтвердит время и напишет или позвонит.', 'from' => 'от ', 'fix' => 'Предоплату вернём вручную: администратор свяжется с вами.', 'expired' => 'Время на оплату вышло, бронь снята. Можно выбрать время снова.',
         'late' => 'Оплата пришла слишком поздно, это время уже заняли. Простите!', 'failed' => 'Оплата не прошла, время снова свободно. Попробуйте ещё раз.', 'remind' => 'Напоминаем: скоро баня!', 'pay' => 'Внести предоплату', 'route' => 'Маршрут',
         'gate' => 'Осокорский переулок, 18. Территория за воротами: подъедете, позвоните +38 097 232 70 80, и мы откроем.', 'sum' => 'Всего', 'pre' => 'Предоплата', 'rest' => 'На месте', 'g' => 'гостей', 'h' => 'час.', 'cur' => 'грн', 'bad' => 'Не нашёл такой брони.'],
     'en' => ['hello' => "Welcome to Bani na Dnipri! Choose a banya, a date and a time, and we will light the stove.", 'open' => 'Book', 'call' => 'Or call: +38 097 232 70 80', 'linked' => 'Done: your confirmation and reminder will come here.',
-        'paid' => 'The banya is yours! See you soon.', 'request' => 'We have your request. The administrator will name the price and write or call you.', 'offer' => 'The price is agreed. Pay the deposit to secure your time.', 'moved' => 'Your booking has been moved.', 'cancelled' => 'Your booking is cancelled.', 'back' => 'Your deposit is on its way back to your card.', 'fix' => 'We will return your deposit manually: the administrator will contact you.', 'expired' => 'The time to pay has run out and the booking was released. You can choose a time again.',
+        'paid' => 'The banya is yours! See you soon.', 'request' => 'We have your request. The administrator will name the price and write or call you.', 'offer' => 'The price is agreed. Pay the deposit to secure your time.', 'moved' => 'Your booking has been moved.', 'cancelled' => 'Your booking is cancelled.', 'back' => 'Your deposit is on its way back to your card.', 'known' => 'We have your request. The administrator will confirm the time and write or call you.', 'from' => 'from ', 'fix' => 'We will return your deposit manually: the administrator will contact you.', 'expired' => 'The time to pay has run out and the booking was released. You can choose a time again.',
         'late' => 'The payment came too late and the time was already taken. Sorry!', 'failed' => 'The payment did not go through and the time is free again. Please try once more.', 'remind' => 'A reminder: your banya is coming up!', 'pay' => 'Pay the deposit', 'route' => 'Directions',
         'gate' => '18 Osokorskyi Lane. The grounds are gated: when you arrive, call +38 097 232 70 80 and we will open.', 'sum' => 'Total', 'pre' => 'Deposit', 'rest' => 'On site', 'g' => 'guests', 'h' => 'h', 'cur' => 'UAH', 'bad' => 'I could not find that booking.'],
 ];
@@ -41,7 +41,7 @@ function when(array $b, string $l = 'uk'): string {
     return ($l === 'uk' ? DOW[(int)date('N', $a)] . ', ' : '') . date('d.m.Y, H:i', $a) . '–' . date('H:i', $z);
 }
 function card(array $b): string {
-    $x = json_decode((string)$b['extras'], true) ?: []; $s = '<b>' . h(BATHS[$b['bath']]['n']['uk']) . "</b>\n" . when($b) . "\n" . STATES[$b['state']];
+    $x = json_decode((string)$b['extras'], true) ?: []; $s = '<b>' . h(BATHS[$b['bath']]['n']['uk']) . "</b>\n" . when($b) . "\n" . ($b['state'] === 'request' && $b['total'] ? 'заявка, підтвердіть час' : STATES[$b['state']]);
     if ($b['state'] === 'block') return $s;
     if ($b['name']) $s .= "\n\n" . h($b['name']) . ', ' . h($b['phone']); $s .= "\nГостей: " . $b['guests'];
     foreach ($x as $i => $n) $s .= "\n" . SERVICES[$i] . ' × ' . $n;
@@ -52,7 +52,7 @@ function card(array $b): string {
 }
 function keys(array $b): array {
     $i = $b['id']; $r = [];
-    if ($b['state'] === 'request') $r[] = [['text' => 'Назвати ціну', 'callback_data' => "pr:$i"]];
+    if ($b['state'] === 'request') $r[] = $b['total'] ? [['text' => 'Підтвердити', 'callback_data' => "ok:$i"], ['text' => 'Інша ціна', 'callback_data' => "pr:$i"]] : [['text' => 'Назвати ціну', 'callback_data' => "pr:$i"]];
     if ($b['state'] === 'offer') $r[] = [['text' => 'Посилання для гостя', 'callback_data' => "ln:$i"]];
     if (in_array($b['state'], ['paid', 'phone', 'request'], true)) $r[] = [['text' => 'Перенести', 'callback_data' => "w:m$i"], ['text' => 'Скасувати', 'callback_data' => "cx:$i"]];
     elseif (in_array($b['state'], ['hold', 'offer'], true)) $r[] = [['text' => 'Скасувати', 'callback_data' => "cx:$i"]];
@@ -64,9 +64,9 @@ function tell_admins(array $b, string $what): void {
     foreach (q('SELECT chat FROM admin')->fetchAll() as $a) push((int)$a['chat'], "<b>$t</b>\n\n" . card($b), keys($b));
 }
 function tell_guest(array $b, string $what): void {
-    if (!$b['tg']) return; $l = $b['lang']; $s = SAY[$l]; $t = '<b>' . $s[$what] . "</b>\n\n" . h(BATHS[$b['bath']]['n'][$l]) . "\n" . when($b, $l) . ", {$b['guests']} {$s['g']}"; $kb = [];
-    if ($b['total'] && in_array($what, ['paid', 'offer', 'moved', 'remind'], true)) {
-        $t .= "\n\n{$s['sum']}: {$b['total']} {$s['cur']}"; $p = $b['paid'] ?: ($what === 'offer' ? $b['prepay'] : 0); if ($p) $t .= "\n{$s['pre']}: $p {$s['cur']}\n{$s['rest']}: " . max(0, $b['total'] - $p) . " {$s['cur']}";
+    if (!$b['tg']) return; $l = $b['lang']; $s = SAY[$l]; $f = isset(json_decode((string)$b['extras'], true)[5]) ? $s['from'] : ''; $t = '<b>' . $s[$what === 'request' && $b['total'] ? 'known' : $what] . "</b>\n\n" . h(BATHS[$b['bath']]['n'][$l]) . "\n" . when($b, $l) . ", {$b['guests']} {$s['g']}"; $kb = [];
+    if ($b['total'] && in_array($what, ['paid', 'offer', 'moved', 'remind', 'request'], true)) {
+        $t .= "\n\n{$s['sum']}: $f{$b['total']} {$s['cur']}"; $p = $b['paid'] ?: ($what === 'offer' ? $b['prepay'] : 0); if ($p) $t .= "\n{$s['pre']}: $p {$s['cur']}\n{$s['rest']}: $f" . max(0, $b['total'] - $p) . " {$s['cur']}";
     }
     if (in_array($what, ['paid', 'moved', 'remind'], true) && $b['state'] !== 'request') { $t .= "\n\n" . $s['gate']; $kb[] = [['text' => $s['route'], 'url' => ROUTE]]; }
     if (in_array($what, ['cancelled', 'late'], true) && $b['refund']) $t .= "\n" . $s[$b['refund'] === 'fail' ? 'fix' : 'back'];
@@ -128,6 +128,7 @@ function act(int $chat, string $d): array {
         $r[] = [['text' => 'Не скасовувати', 'callback_data' => "o:$id"]]; return ["Скасувати бронь?\n\n" . card($b), $r];
     }
     if ($k === 'c0' || $k === 'c1') { $b = cancel($id, $k === 'c1'); return [$b['state'] === 'cancelled' && !$b['name'] ? "Час знову відкрито.\n\n" . card($b) : card($b), MENU]; }
+    if ($k === 'ok') { $b = get($id); if (!$b || $b['state'] !== 'request' || !$b['total']) throw new Refuse('state'); $b = offer($id, (int)$b['total']); return ['<b>Підтверджено.</b> ' . ($b['tg'] ? 'Гість отримав повідомлення.' : 'Зателефонуйте гостю.') . "\n\n" . card($b), keys($b)]; }
     if ($k === 'pr') { $b = get($id); if (!$b || $b['state'] !== 'request') throw new Refuse('state'); waitfor($chat, "pr:$id"); return [card($b) . "\n\n<b>Напишіть ціну за все числом, у гривнях.</b>", [[['text' => 'Назад', 'callback_data' => "o:$id"]]]]; }
     if ($k === 'w') return wizard($chat, $v === '' ? [] : explode('.', $v));
     return ['Що робимо?', MENU];
@@ -138,7 +139,7 @@ function listing(string $v): array {
     else { $a = strtotime('today' . ($v === '1' ? ' +1 day' : '')); $z = strtotime(date('Y-m-d', $a) . ($v === '7' ? ' +7 days' : ' +1 day'));
         $r = q("SELECT * FROM booking WHERE state IN ('paid','phone','block','hold','offer') AND t0<? AND t1>? ORDER BY t0,bath LIMIT 60", [$z, $a])->fetchAll(); }
     $kb = array_map(fn($b) => [['text' => date('d.m H:i', (int)$b['t0']) . '–' . date('H:i', (int)$b['t1']) . ' ' . BATHS[$b['bath']]['n']['uk'] . ', ' . ($b['name'] ?: 'закрито'), 'callback_data' => 'o:' . $b['id']]], $r);
-    return [['0' => 'Сьогодні', '1' => 'Завтра', '7' => 'Найближчі 7 днів', 'r' => 'Заявки', 'a' => 'Усі майбутні'][$v] . ': ' . (count($r) ?: 'нічого немає'), [...$kb, [['text' => 'Меню', 'callback_data' => 'menu']]]];
+    return [['0' => 'Сьогодні', '1' => 'Завтра', '7' => 'Найближчі 7 днів', 'r' => 'Заявки', 'a' => 'Усі майбутні' . (count($r) === 90 ? ', показано перші' : '')][$v] . ': ' . (count($r) ?: 'нічого немає'), [...$kb, [['text' => 'Меню', 'callback_data' => 'menu']]]];
 }
 /** Пошаговый выбор: что.баня.день.час.часов. Шаг хранится прямо в кнопке. a записать гостя, b закрыть время, mID перенести */
 function wizard(int $chat, array $w): array {
