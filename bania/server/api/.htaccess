@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine Off
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex"
+Header set Cache-Control "no-store"
+</IfModule>
