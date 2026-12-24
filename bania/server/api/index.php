@@ -6,7 +6,7 @@ header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: 
 function out(array $x, int $s = 200): void { http_response_code($s); echo json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
 function view(array $b): array {
     $o = ['code' => $b['code'], 'state' => $b['state'], 'bath' => (int)$b['bath'], 't0' => (int)$b['t0'], 'hours' => intdiv($b['t1'] - $b['t0'], 3600), 'day' => date('Y-m-d', (int)$b['t0']), 'hour' => (int)date('G', (int)$b['t0']),
-        'guests' => (int)$b['guests'], 'total' => (int)$b['total'], 'prepay' => (int)($b['paid'] ?: $b['prepay']), 'hold' => (int)$b['hold'], 'left' => max(0, $b['hold'] - time()), 'refund' => $b['refund']];
+        'guests' => (int)$b['guests'], 'from' => isset(json_decode((string)$b['extras'], true)[5]), 'total' => (int)$b['total'], 'prepay' => (int)($b['paid'] ?: $b['prepay']), 'hold' => (int)$b['hold'], 'left' => max(0, $b['hold'] - time()), 'refund' => $b['refund']];
     if (in_array($b['state'], ['hold', 'offer'], true)) $o['pay'] = $b['payurl']; if (cfg('tg_name')) $o['tg'] = 'https://t.me/' . cfg('tg_name') . '?start=' . $b['code']; return $o;
 }
 $a = is_string($_GET['a'] ?? null) ? $_GET['a'] : ''; $post = $_SERVER['REQUEST_METHOD'] === 'POST'; $raw = $post ? (string)file_get_contents('php://input', false, null, 0, 65536) : ''; $ip = $_SERVER['REMOTE_ADDR'] ?? '';

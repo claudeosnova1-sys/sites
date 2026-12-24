@@ -9,7 +9,7 @@ class Refuse extends Exception {} // понятный отказ гостю: т�
 function cfg(?string $k = null) {
     static $c;
     if (!$c) {
-        $f = getenv('BANIA_CONFIG') ?: dirname($_SERVER['DOCUMENT_ROOT'] ?: dirname(__DIR__, 2)) . '/bania-config.php';
+        $f = getenv('BANIA_CONFIG') ?: ($_SERVER['BANIA_CONFIG'] ?? $_SERVER['REDIRECT_BANIA_CONFIG'] ?? '') ?: dirname($_SERVER['DOCUMENT_ROOT'] ?: dirname(__DIR__, 2)) . '/bania-config.php';
         if (!is_file($f)) { http_response_code(503); exit('{"error":"config"}'); }
         $c = (require $f) + ['mono_api' => 'https://api.monobank.ua', 'tg_api' => 'https://api.telegram.org'];
         if (strlen($c['secret']) < 32) { http_response_code(503); exit('{"error":"secret"}'); }
@@ -31,6 +31,7 @@ function db(): PDO {
     if ($d) return $d;
     $c = cfg();
     if (!is_dir($c['data'])) mkdir($c['data'], 0700, true);
+    if (!is_file($c['data'] . '/.htaccess')) copy(__DIR__ . '/.htaccess', $c['data'] . '/.htaccess'); // на случай, если папка окажется видна из сети
     $my = $c['db'] !== '';
     $d = new PDO($my ? $c['db'] : 'sqlite:' . $c['data'] . '/bania.sqlite', $c['db_user'] ?: null, $c['db_pass'] ?: null,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);

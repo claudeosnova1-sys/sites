@@ -54,6 +54,7 @@ def ld(l, slug):
             b = src[l]['faq']['b']; x['mainEntity'] = [{'@type': 'Question', 'name': q[1], 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', b[i + 1][1])}} for i, q in enumerate(b) if q[0] == 'summary']
     return ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in o)
 def head(l, slug, t, d, robots=''):
+    go = "try{const l=localStorage.getItem('bania-lang');if((l==='ru'||l==='en')&&!document.referrer.startsWith(location.origin)&&!location.search)location.replace('/'+l+'/'+location.hash)}catch{}" if l == 'uk' and not slug and not robots else ''
     e = html.escape; u = HOST + url(l, slug); im = f'{HOST}/img/' + OG.get(slug, 'og.jpg')
     alt = ''.join(f'<link rel="alternate" hreflang="{k}" href="{HOST}{url(k, slug)}">' for k in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{HOST}{url("uk", slug)}">' if not robots else ''
     pre = '' if slug or robots else '<link rel="preload" as="image" href="/img/hot-wide.webp" media="(min-width:761px) and (orientation:landscape),(min-width:1101px)"><link rel="preload" as="image" href="/img/hot-tall.webp" media="(max-width:760px),(orientation:portrait) and (max-width:1100px)">'
@@ -61,7 +62,7 @@ def head(l, slug, t, d, robots=''):
     return (f'<!DOCTYPE html>\n<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(t)}</title><meta name="description" content="{e(d)}">{robots}'
         f'<link rel="canonical" href="{u}">{alt}<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME[l]}"><meta property="og:locale" content="{LOC[l]}"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{im}"><meta name="twitter:card" content="summary_large_image">'
         f'<meta name="theme-color" content="#14110f"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/zrub.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/onest-{"latin" if l == "en" else "cyrillic"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
-        f'<link rel="stylesheet" href="{CSS}">{ld(l, slug)}<script>window.BANIA={cfg};{GA}</script><script src="{JS}" defer></script></head>\n')
+        f'<link rel="stylesheet" href="{CSS}">{ld(l, slug)}<script>{go}window.BANIA={cfg};{GA}</script><script src="{JS}" defer></script></head>\n')
 def finish(x, l, home):
     x = re.sub(r'href="#/([\w/-]+)"', lambda m: f'href="{url(l, m[1])}"', x)
     if not home: x = re.sub(r'href="#(top|lazni|posluhy|kontakty|vidguky)"', lambda m: f'href="{url(l)}' + ('' if m[1] == 'top' else '#' + m[1]) + '"', x).replace('href="#main"', 'href="#page"')
@@ -82,7 +83,7 @@ for l in LANGS:
     for slug, p in inner[l].items():
         x = INNER[0] + '<main id="page" tabindex="-1">' + pics(p['h']) + '</main>' + INNER[1]; x = x.replace('loading="lazy"', 'fetchpriority="high"', 1) if 'pp3' in p['h'] else x
         write(l, slug, head(l, slug, p['t'], p['d']) + '<body>' + finish(langs(x, l, slug), l, False) + '</body></html>')
-nf = '<div class="ptop nf"><div><h1>Сюди пара не дійшла</h1><p class="lead">Такої сторінки немає. Можливо, її перенесли.</p><div class="acts"><a class="btn hot" href="/">На головну</a><a class="btn ghost" href="/lazni/">Усі лазні</a></div></div></div>'
+nf = '<div class="ptop nf"><div><h1>Сюди пара не дійшла</h1><p class="lead">Такої сторінки немає. Можливо, її перенесли.</p><p lang="ru">Такой страницы нет. <a href="/ru/">На главную</a></p><p lang="en">This page does not exist. <a href="/en/">Go to the home page</a></p><div class="acts"><a class="btn hot" href="/">На головну</a><a class="btn ghost" href="/lazni/">Усі лазні</a></div></div></div>'
 (O / '404.html').write_text(head('uk', '404', 'Сторінку не знайдено | Бані на Дніпрі', 'Сторінку не знайдено.', '<meta name="robots" content="noindex">') + '<body>' + finish(langs(INNER[0] + f'<main id="page" tabindex="-1">{nf}</main>' + INNER[1], 'uk', ''), 'uk', False) + '</body></html>')
 
 today = date.today().isoformat(); it = ''

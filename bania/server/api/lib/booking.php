@@ -25,9 +25,8 @@ function add(array $a): array {
 }
 function phone(string $p): string {
     $d = preg_replace('/\D+/', '', $p);
-    if (strlen($d) === 10 && $d[0] === '0') $d = '38' . $d;
-    if (strlen($d) < 10 || strlen($d) > 15 || $d[0] === '0') throw new Refuse('phone');
-    if (str_starts_with($d, '380') && strlen($d) !== 12) throw new Refuse('phone');
+    if (preg_match('/^0\d{9}$/', $d)) $d = '38' . $d; elseif (preg_match('/^80\d{9}$/', $d)) $d = '3' . $d;
+    if (!preg_match('/^380[3-9]\d{8}$/', $d) && (!preg_match('/^[1-9]\d{10,14}$/', $d) || str_starts_with($d, '380'))) throw new Refuse('phone');
     return '+' . $d;
 }
 function int_in($v, int $a, int $b, string $err): int { if ((!is_int($v) && !(is_string($v) && ctype_digit($v))) || $v < $a || $v > $b) throw new Refuse($err); return (int)$v; }
@@ -47,15 +46,17 @@ function book(array $in, ?int $tg = null): array {
     $name = trim(preg_replace('/\s+/u', ' ', strip_tags((string)($in['name'] ?? '')))); if (mb_strlen($name) < 2 || mb_strlen($name) > 60) throw new Refuse('name');
     $phone = phone((string)($in['phone'] ?? '')); if (($in['agree'] ?? false) !== true) throw new Refuse('agree');
     $lang = in_array($in['lang'] ?? '', ['uk', 'ru', 'en'], true) ? $in['lang'] : 'uk';
-    $req = $guests > BATHS[$bath]['max'] || night($t0, $t1) || cfg('pay') === 'off';
+    // без администратора в боте бронь никто не увидит: честнее попросить позвонить
+    if (cfg('pay') !== 'test' && !row('SELECT chat FROM admin LIMIT 1')) throw new Refuse('closed');
+    $ask = $guests > BATHS[$bath]['max'] || night($t0, $t1); $req = $ask || cfg('pay') === 'off'; // $ask: цену называет администратор
     $total = price($bath, $t0, $hours, $ex); $pre = prepay($total);
     // гость видел другую сумму (сменился тариф): просим посмотреть ещё раз
-    if (!$req && isset($in['total']) && (int)$in['total'] !== $total) throw new Refuse('price');
-    $b = locked(function () use ($idem, $bath, $t0, $t1, $guests, $ex, $total, $pre, $name, $phone, $lang, $tg, $req) {
+    if (!$ask && isset($in['total']) && (int)$in['total'] !== $total) throw new Refuse('price');
+    $b = locked(function () use ($idem, $bath, $t0, $t1, $guests, $ex, $total, $pre, $name, $phone, $lang, $tg, $req, $ask) {
         if ($b = by('idem', $idem)) return $b;
         if (clash($bath, $t0, $t1)) throw new Refuse('busy');
         if (row("SELECT COUNT(*) n FROM booking WHERE phone=? AND ((state='hold' AND hold>?) OR (state='request' AND t0>?))", [$phone, time(), time()])['n'] >= 3) throw new Refuse('many');
-        return add(['idem' => $idem, 'bath' => $bath, 't0' => $t0, 't1' => $t1, 'guests' => $guests, 'extras' => json_encode((object)$ex), 'total' => $req ? 0 : $total, 'prepay' => $req ? 0 : $pre,
+        return add(['idem' => $idem, 'bath' => $bath, 't0' => $t0, 't1' => $t1, 'guests' => $guests, 'extras' => json_encode((object)$ex), 'total' => $ask ? 0 : $total, 'prepay' => $req ? 0 : $pre,
             'name' => $name, 'phone' => $phone, 'lang' => $lang, 'tg' => $tg, 'state' => $req ? 'request' : 'hold', 'hold' => $req ? 0 : time() + cfg('hold_min') * 60]);
     });
     if ($b['state'] === 'request') { tell_admins($b, 'request'); tell_guest($b, 'request'); return $b; }
@@ -79,13 +80,15 @@ function pay_event(string $invoice, string $status, string $mod, int $amount = 0
         if ($status === 'processing' && $open) set($id, ['hold' => max((int)$b['hold'], time() + 300)]);
         if ($status === 'failure' && $open) { set($id, ['state' => 'failed', 'hold' => 0]); return ['failed', $id]; }
         if ($status === 'expired' && $open) set($id, ['state' => 'expired', 'hold' => 0]);
-        if ($status === 'reversed') set($id, ['refund' => 'done']);
+        if ($status === 'reversed' && $b['refund'] !== 'done') { // возврат сделали в кабинете банка: время свободно
+            $was = $b['state']; set($id, ['refund' => 'done', 'state' => 'cancelled', 'hold' => 0]); return $was === 'cancelled' ? null : ['reversed', $id];
+        }
         return null;
     });
     if (!$say) return; [$what, $id] = $say; $b = get($id);
     if ($what === 'late') { $r = refund($b); set($id, ['refund' => $r]); $b = get($id); }
-    if ($what === 'paid') tell_admins($b, 'paid'); if ($what === 'late') tell_admins($b, 'late');
-    tell_guest($b, $what);
+    if ($what === 'paid') tell_admins($b, 'paid'); if ($what === 'late' || $what === 'reversed') tell_admins($b, $what);
+    tell_guest($b, $what === 'reversed' ? 'cancelled' : $what);
 }
 function sync_pay(array $b): void { // если сообщение банка потерялось, спрашиваем сами
     if (!$b['invoice'] || $b['checked'] > time() - 5) return; set((int)$b['id'], ['checked' => time()]);

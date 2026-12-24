@@ -11,7 +11,7 @@ export async function plunge(host,veil,pack,calm){
  const pS=await I.load('prytulok_steam');await I.people();const pO=await I.load('prytulok_outside');
  // парная
  const A=new Scene();A.add(pS.mesh);const [W,D,H]=pS.j.info.size,s=pS.j.info.steam,at=[s[0],s[2],-s[1]],st=I.steam(A,at,30,[W,D,H]);
- [0,1,2].forEach(i=>{const q=pS.j.seats[i],m=I.human(i+1,q[4],pS.env,pS.j.info,false);m.position.set(q[0],q[2],-q[1]);m.rotation.y=-q[3];A.add(m)});
+ let third;[0,1,2].forEach(i=>{const q=pS.j.seats[i],m=I.human(i+1,q[4],pS.env,pS.j.info,false);m.position.set(q[0],q[2],-q[1]);m.rotation.y=-q[3];A.add(m);if(i===2)third=m});
  // улица: сумерки, лёд, снег
  const B=new Scene(),sk=new Mesh(new SphereGeometry(200,48,24),I.sky(1));sk.renderOrder=-2;B.add(sk);
  const cold=pO.mats.map(m=>{if(!m.lightMap)return m;const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey;c.defines=m.defines;c.color.multiply(new (m.color.constructor)(.80,.88,1.12));return c});B.add(new Mesh(pO.g,cold));
@@ -42,7 +42,7 @@ export async function plunge(host,veil,pack,calm){
  const bc=document.createElement('canvas');bc.width=bc.height=64;{const x=bc.getContext('2d');x.strokeStyle='rgba(225,250,255,.9)';x.lineWidth=3;x.beginPath();x.arc(32,32,26,0,7);x.stroke();const g=x.createRadialGradient(24,22,1,32,32,28);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.25,'rgba(200,240,250,.14)');g.addColorStop(1,'rgba(200,240,250,.10)');x.fillStyle=g;x.fill()}const bt=new CanvasTexture(bc),bub=[...Array(70)].map(()=>{const q=new Sprite(new SpriteMaterial({map:bt,transparent:true,depthWrite:false,opacity:.8}));q.userData={x:(Math.random()-.5)*2.6,z:(Math.random()-.5)*2.2,k:Math.random(),v:.22+Math.random()*.25,r:.012+Math.random()*Math.random()*.06,s:Math.random()*6};C.add(q);return q});
  // путь камеры: [доля, x,y,z, куда смотрим x,y,z, угол]
  const v3=(...a)=>new Vector3(...a),K={
-  a:[[0,1.55,1.32,-1.25,.75,1.05,-2.25,46],[.09,1.25,1.42,-.75,1.5,1.0,-2.4,58],[.20,.6,1.5,-.45,2.6,1.05,-2.2,64],[.27,.6,1.5,-.45,2.7,1.1,-1.6,60]],
+  a:[[0,1.55,1.32,-1.25,.75,1.05,-2.25,46],[.09,1.2,1.5,-.7,1.62,1.3,-2.4,62],[.20,.6,1.55,-.45,2.6,1.22,-2.2,66],[.27,.6,1.5,-.45,2.7,1.1,-1.6,60]],
   b:[[.27,-.1,2.25,-3.75,-.2,1.95,-14,60],[.36,-.35,2.28,-4.5,-.5,1.6,-14,62],[.45,-.5,2.3,-5.15,-1.05,.5,-8.0,64],[.53,-.95,2.05,-5.95,-1.2,-.1,-7.3,64],[.60,-1.2,1.15,-6.75,-1.2,-.4,-7.6,66],[.655,-1.2,.12,-7.15,-1.2,-.7,-7.9,70]],
   c:[[.655,-1.2,-.35,-7.15,-1.25,-1.4,-8.2,70],[.70,-1.25,-1.5,-7.5,-1.2,-1.2,-6.6,72],[.76,-1.35,-2.5,-8.3,-1.2,0,-7.0,66],[.82,-1.25,-1.2,-7.7,-1.2,.4,-7.0,66],[.85,-1.2,-.25,-7.35,-1.2,1.2,-7.0,66]],
   d:[[.85,-1.3,.5,-8.0,-.8,1.6,-4.0,66],[.92,-2.9,1.75,-13.2,-.2,2.5,-3,54],[1,-5.2,2.7,-17.5,.2,2.7,-3,46]]};
@@ -59,7 +59,7 @@ export async function plunge(host,veil,pack,calm){
   const v=still?0:Math.max(1-Math.abs(p-.27)/.055,0),w=still?0:Math.max(1-Math.abs(p-.655)/.018,1-Math.abs(p-.85)/.022,0);veil.style.opacity=Math.max(ease(v),ease(Math.min(1,w*1.3))*.94);veil.style.filter=w>0?'hue-rotate(150deg) saturate(1.6) brightness(.82)':'';
   R.render(S,cam)}
  const loop=t=>{raf=0;const dt=last?Math.max(0,Math.min(.1,(t-last)/1000)):.016;last=t;frame(dt,t/1000);if(!calm())go();else last=0},go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};document.addEventListener('visibilitychange',go);
- new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();go()}).observe(host);
+ new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;third.visible=w>h;cam.updateProjectionMatrix();go()}).observe(host);
  // заранее собираем шейдеры, чтобы прокрутка не дёргалась
  for(const S of[A,B,C])R.compile(S,cam);
  return{to(v){goal=v;go()},see(v){on=v;if(v)go();else if(raf){cancelAnimationFrame(raf);raf=0;last=0}},_jump(v){goal=p=v;frame(.016,performance.now()/1000);frame(.016,performance.now()/1000)}}}

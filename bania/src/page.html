@@ -48,7 +48,7 @@
 <section class="faq light"><h2 class="rise" data-t="q.h">Часті запитання</h2><div class="qs"></div></section>
 <section id="kontakty" class="cont"><div><h2 class="rise" data-t="c.h">Чекаємо на Осокорках</h2><address><span data-t="c.a"></span><span data-t="c.m"></span><span data-t="c.t"></span></address><a class="ph1" href="tel:+380972327080">+38 097 232 70 80</a><a class="ph1" href="tel:+380502327080">+38 050 232 70 80</a>
 <div class="cta2"><a class="btn hot" style="text-decoration:none" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.3992739,30.6000305" target="_blank" rel="noopener" data-t="c.go">Прокласти маршрут</a><a class="btn ghost" style="text-decoration:none" href="viber://chat?number=%2B380972327080" data-t="c.v">Написати у Viber</a></div></div>
-<div class="map"><img class="pic" id="mapbg" src="img/cold-split.webp" alt="" loading="lazy" style="object-position:30% 50%"><button type="button" class="btn ghost" id="map" data-t="c.map">Показати карту</button></div></section>
+<div class="map"><img class="pic" id="mapbg" src="img/cold-split.webp" alt="" loading="lazy" style="object-position:30% 50%"><button type="button" class="btn ghost" data-map data-t="c.map">Показати карту</button></div></section>
 </main>
 <main id="page" hidden tabindex="-1"></main>
 <footer class="foot"><span class="z" data-t="end">З легкою парою!</span><nav class="fnav"><a href="#/lazni" data-t="foot.0"></a><a href="#/tsiny" data-t="nav.2"></a><a href="#/podii" data-t="nav.3"></a><a href="#/blog" data-t="nav.4"></a><a href="#/foto" data-t="foot.1"></a><a href="#/faq" data-t="foot.2"></a><a href="#/pravyla" data-t="foot.3"></a><a href="#/pryvatnist" data-t="foot.4"></a><a href="#/kontakty" data-t="nav.5"></a></nav><span data-t="mock">Макет головної сторінки</span></footer>
@@ -86,7 +86,7 @@ $$('[name=day]').forEach(e=>e.onchange=()=>{pickBath();keep()});/*SHOP*/
 
 setLang(PROD?document.documentElement.lang:T[store.get()]?store.get():'uk');
 document.addEventListener('click',e=>{if(!PROD&&e.target.closest('[data-soon]'))say(L().tg)});
-if(HOME)$('#map').onclick=e=>{const f=el('iframe');f.src='https://maps.google.com/maps?cid=12659498005558091542&z=14&output=embed&hl='+document.documentElement.lang;f.title=L().c.mt;f.referrerPolicy='no-referrer-when-downgrade';$('.map').append(f);e.currentTarget.remove()};
+document.addEventListener('click',e=>{const k=e.target.closest('[data-map]');if(!k)return;const f=el('iframe');f.src='https://maps.google.com/maps?cid=12659498005558091542&z=14&output=embed&hl='+document.documentElement.lang;f.title=L().c.mt;f.referrerPolicy='no-referrer-when-downgrade';k.closest('.map').append(f);k.remove()});
 const mb=$('.menu'),nv=$('.nav'),menu=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))};
 mb.onclick=()=>menu(!nv.classList.contains('open'));nv.onclick=e=>{if(e.target.closest('a'))menu(false)};document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('.head'))menu(false)});
