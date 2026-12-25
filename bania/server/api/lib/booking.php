@@ -42,6 +42,7 @@ function book(array $in, ?int $tg = null): array {
     if ($b = by('idem', $idem)) return $b; // повторное нажатие кнопки не создаёт вторую бронь
     $bath = int_in($in['bath'] ?? null, 0, count(BATHS) - 1, 'bath'); $hours = int_in($in['hours'] ?? null, 1, 24, 'hours'); $guests = int_in($in['guests'] ?? null, 1, 60, 'guests');
     $t0 = at((string)($in['day'] ?? ''), int_in($in['hour'] ?? null, 0, 23, 'time')); $t1 = $t0 + $hours * 3600; $ex = extras($in['extras'] ?? []);
+    if (night($t0, $t1) && !in_array($bath, cfg('night_baths'), true)) throw new Refuse('time');
     if ($t0 < time() + cfg('lead_hours') * 3600) throw new Refuse('late');
     if ($t0 > time() + cfg('days_ahead') * 86400) throw new Refuse('far');
     $name = trim(preg_replace('/\s+/u', ' ', strip_tags((string)($in['name'] ?? '')))); if (mb_strlen($name) < 2 || mb_strlen($name) > 60) throw new Refuse('name');

@@ -11,7 +11,7 @@ function cfg(?string $k = null) {
     if (!$c) {
         $f = getenv('BANIA_CONFIG') ?: ($_SERVER['BANIA_CONFIG'] ?? $_SERVER['REDIRECT_BANIA_CONFIG'] ?? '') ?: dirname($_SERVER['DOCUMENT_ROOT'] ?: dirname(__DIR__, 2)) . '/bania-config.php';
         if (!is_file($f)) { http_response_code(503); exit('{"error":"config"}'); }
-        $c = (require $f) + ['mono_api' => 'https://api.monobank.ua', 'tg_api' => 'https://api.telegram.org', 'iban' => '', 'iban_name' => '', 'iban_code' => '', 'iban_text' => 'Передоплата за лазню, бронь {n}', 'iban_hold_min' => 30];
+        $c = (require $f) + ['mono_api' => 'https://api.monobank.ua', 'tg_api' => 'https://api.telegram.org', 'iban' => '', 'iban_name' => '', 'iban_code' => '', 'iban_text' => 'Передоплата за лазню, бронь {n}', 'iban_hold_min' => 30, 'night_baths' => [0]];
         if (strlen($c['secret']) < 32) { http_response_code(503); exit('{"error":"secret"}'); }
     }
     return $k === null ? $c : $c[$k];
