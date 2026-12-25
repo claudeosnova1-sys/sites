@@ -41,7 +41,7 @@
 <fieldset><legend data-t="b.d">Коли</legend><div class="seg"><label><input type="radio" name="day" value="wd" checked><span data-t="b.wd">Будні</span></label><label><input type="radio" name="day" value="we"><span data-t="b.we">Вихідні</span></label></div></fieldset><p class="big" aria-live="polite"></p></form>
 <ul class="baths"></ul></section>
 <section class="dive" id="oholonka"><div class="ds"><div class="cv" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><p class="dw"></p><div class="dts"></div><p class="dn"></p></div></section>
-<section id="posluhy" class="serv"><div class="tx"><h2 class="rise" data-t="s.h">Паріння, віники і мангал</h2><p class="lead rise" data-t="s.p"></p></div><div class="ph"><img class="pic" src="img/foto/bilyi-06.webp" alt="" loading="lazy"></div><div class="plist"></div><button type="button" class="btn hot tocart" data-cart></button></section>
+<section id="posluhy" class="serv" data-serv><div class="sh-h"><h2 data-t="s.h">Парення, віники і мангал</h2><p class="lead" data-t="s.p"></p></div></section>
 <section class="occ"><h2 class="rise" data-t="e.h">Привід зібратися</h2><ul></ul></section>
 <section id="vidguky" class="light"><h2 class="rise" data-t="r.h">Що кажуть гості</h2><a class="gg" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener"></a><div class="rev"></div><a class="all" href="https://maps.google.com/?cid=12659498005558091542" target="_blank" rel="noopener" data-t="r.a">Усі відгуки на Google Maps</a></section>
 <div id="way" class="way"><div class="scr"><div class="cv"></div><p class="cap" aria-live="polite"></p><button type="button" class="btn hot go"></button></div><ol class="steps"></ol><p class="sm"></p><a class="all" target="_blank" rel="noopener"></a></div>
@@ -68,11 +68,10 @@ const GLOGO='<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><
 const SLUG=['prytulok-kontrabandysta','silver','mayachok','bilyi-budynok'],EV=['den-narodzhennya','parubochyi','korporatyv','dlya-dvokh','vodokhreshche'];
 function pickBath(){if(!HOME)return;const t=L().b;$('#guests').textContent=guests;$('#less').disabled=guests<=1;$('#more').disabled=guests>=12;$('.big').textContent=guests>=12?t.big:'';
  $$('.bath').forEach((li,i)=>{const b=BATHS[i],ok=guests<=b.max,p=b[day()];li.classList.toggle('no',!ok);$('.cost',li).firstChild.data=p+' ';$('.cost small',li).textContent=t.hr;$('.each',li).textContent=ok?t.each(Math.round(p/guests)):t.no(b.max)})}
-function lists(){const t=L();$$('[data-prices]').forEach(fillPrices);cartUI();viewUI();if(!HOME){route(true);return}
+function lists(){const t=L();$$('[data-prices]').forEach(fillPrices);servUI();cartUI();viewUI();if(!HOME){route(true);return}
  $$('[data-l]').forEach(e=>e.setAttribute('aria-label',e.dataset.l.split('.').reduce((o,k)=>o[k],t)));
  if(!$('.bath'))BATHS.forEach((b,i)=>{const li=el('li','bath'),f=el('button','pic3'),im=new Image();f.type='button';f.dataset.foto=i;im.src=facade(b.id);im.loading='lazy';im.width=800;im.height=600;im.alt='';f.append(im);const lk=el('div','lk');[['foto',CAM],['see',CUBE]].forEach(([n,g])=>{const x=el('button','btn ghost '+n);x.type='button';x.dataset[n]=i;x.innerHTML=g;x.append(el('span'));lk.append(x)});const d=el('div','in'),c=el('div','cost','');c.append('0 ',el('small'));const k=el('button','btn hot');k.type='button';k.dataset.take=i;d.append(el('h3'),c,el('div','each'),el('p'),k,lk);li.append(f,d);$('.baths').append(li)});
  $$('.bath').forEach((li,i)=>{const n=t.b.i[i][0];{const k=el('a','',n);k.href=PAGE('lazni/'+SLUG[i]);$('h3',li).replaceChildren(k)}$('p',li).textContent=t.b.i[i][1]+' '+t.b.max(BATHS[i].max).replace(/^./,c=>c.toUpperCase())+'.';for(const [k,x] of [['.foto',t.v.fo],['.see',t.v.see]]){$(k+' span',li).textContent=x;$(k,li).setAttribute('aria-label',x+': '+n.replace('\u00ad',''))}$('.pic3',li).setAttribute('aria-label',n.replace('\u00ad','')+': '+t.v.ph(FOTO[i]));$('.btn.hot',li).textContent=t.book;$('.btn.hot',li).setAttribute('aria-label',t.book+': '+n.replace('\u00ad',''))});
- servUI(t);
  $('.occ ul').replaceChildren(...t.e.i.map(([a,b],i)=>{const li=el('li');li.append(el('h3','',a),el('p','',b));const go=EV[i];if(go){const k=el('a','evl',t.ev);k.href=PAGE('podii/'+go);k.setAttribute('aria-label',t.ev+': '+a);li.append(k)}return li}));
  $('.gg').innerHTML=GLOGO+STARS;$('.gg').append(el('span','',t.r.g));
  $('.rev').replaceChildren(...REVIEWS.map((r,i)=>{const a=el('a','gcard');a.href='https://maps.google.com/?cid=12659498005558091542';a.target='_blank';a.rel='noopener';const h=el('span','who'),av=el('span','av',r.n[0]);av.style.background=['#1a73e8','#00897b','#a142f4'][i];av.setAttribute('aria-hidden','true');const nm=el('span');nm.append(el('b','',r.n));const st=el('span','st');st.innerHTML=STARS;st.setAttribute('role','img');st.setAttribute('aria-label',t.r.st);nm.append(st);h.append(av,nm);h.insertAdjacentHTML('beforeend',GLOGO);const f=el('span','more',t.r.c);a.append(h,el('span','say',r[document.documentElement.lang]));if(t.r.tr)a.append(el('span','tr',t.r.tr));a.append(f);return a}));
@@ -81,6 +80,7 @@ function lists(){const t=L();$$('[data-prices]').forEach(fillPrices);cartUI();vi
 /*COMMON*/
 if(HOME)$('#less').onclick=()=>{guests--;setG(guests)};if(HOME)$('#more').onclick=()=>{guests++;setG(guests)};
 $$('[name=day]').forEach(e=>e.onchange=()=>{pickBath();keep()});/*SHOP*/
+/*SERV*/
 /*GUIDE*/
 /*ROUTER*/
 /*BOOK*/

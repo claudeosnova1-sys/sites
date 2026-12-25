@@ -7,7 +7,7 @@ def data(m):
     p = R/m; kind = {'woff2':'font/woff2','webp':'image/webp'}[p.suffix[1:]]
     return f'data:{kind};base64,' + base64.b64encode(p.read_bytes()).decode()
 b = (s/'page.html').read_text()
-for tag, f in (('<!--HEAD-->','head.html'), ('<!--BAR-->','bar.html'), ('/*TEXT*/','text.js'), ('/*SV*/','services.js'), ('/*COMMON*/','common.js'), ('/*SHOP*/','shop.js'), ('/*GUIDE*/','guide.js'), ('/*ROUTER*/','router.js'), ('/*BOOK*/','book.js')): b = b.replace(tag, (s/f).read_text())
+for tag, f in (('<!--HEAD-->','head.html'), ('<!--BAR-->','bar.html'), ('/*TEXT*/','text.js'), ('/*SV*/','services.js'), ('/*COMMON*/','common.js'), ('/*SHOP*/','shop.js'), ('/*SERV*/','serv.js'), ('/*GUIDE*/','guide.js'), ('/*ROUTER*/','router.js'), ('/*BOOK*/','book.js')): b = b.replace(tag, (s/f).read_text())
 b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
 gz = lambda x: base64.b64encode(gzip.compress(x, 9, mtime=0)).decode()
 def packs():

@@ -95,9 +95,9 @@ def page(lang, slug, P):
         sv = f'<section class="svl"><h2>{u["serv"]}</h2><p class="lead">{u["sp"]}</p><ul data-prices></ul></section>'
         return top(lang, slug, P, h, lead) + f'<section class="light txt">{table(bs[0][1])}</section>' + sv + sections(bs[1:]) + booking(u)
     if slug == 'poslugy':
-        k = next(q for q, x in enumerate(bs) if x[0].startswith('table')); sv = f'<section class="svl"><h2>{bs[k - 1][1]}</h2><ul data-prices></ul></section>'
+        k = next(q for q, x in enumerate(bs) if x[0].startswith('table'))
         rest = [x for x in bs[k + 1:] if not (x[0] == 'p' and re.fullmatch(r'<a href="#bron">[^<]+</a>', x[1]))]
-        return top(lang, slug, P, h, lead, img('silver-08', h)) + sections(bs[:k - 1]) + sv + sections(rest) + booking(u)
+        return f'<section class="serv" data-serv><div class="sh-h">{crumbs(lang, slug, P, h)}<h1>{h}</h1><p class="lead">{lead}</p></div></section>' + sections(bs[:k - 1]) + sections(rest) + booking(u)
     if slug == 'kontakty':
         e = f'<div class="acts"><a class="btn hot" href="{GMAP}">{u["go"]}</a><a class="btn ghost" href="tel:+380972327080">{u["call"]}</a><a class="btn ghost" href="viber://chat?number=%2B380972327080">{u["viber"]}</a></div>'
         m = f'<div class="map cmap"><button type="button" class="btn ghost" data-map>{u["map"]}</button></div>'

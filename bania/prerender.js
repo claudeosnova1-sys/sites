@@ -11,6 +11,7 @@ srv.listen(0, async () => {
     for (let p; p = pages[n++];) { cur = path.relative(D, p); await g.goto(base + '/' + cur.replace(/index\.html$/, ''), {waitUntil: 'load'});
       const x = await g.evaluate(() => { // убираем то, что оживёт заново у гостя
         document.querySelectorAll('.cb,.cf,.reel,.th,#way .cv,.dive .cv,[data-guide]').forEach(e => e.replaceChildren()); document.querySelectorAll('canvas').forEach(e => { e.removeAttribute('width'); e.removeAttribute('height'); e.classList.remove('live'); }); document.querySelectorAll('.seen').forEach(e => e.classList.remove('seen')); document.querySelectorAll('.head').forEach(e => e.classList.remove('over')); document.querySelectorAll('.dive').forEach(e => e.classList.remove('flat', 'on'));
+        document.querySelectorAll('.sh.flat').forEach(e => e.classList.remove('flat')); document.querySelectorAll('.sh-wait').forEach(e => e.textContent = '');
         document.querySelectorAll('.dt,.dn').forEach(e => e.removeAttribute('style')); return document.body.innerHTML; });
       const h = orig[p], i = h.indexOf('<body>'); fs.writeFileSync(p, h.slice(0, i) + '<body>' + x.trim() + '</body></html>'); }
     await g.close(); };
