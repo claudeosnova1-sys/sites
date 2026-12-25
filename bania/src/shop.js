@@ -1,15 +1,15 @@
 // Кошик: лазня, години, послуги. Живе у браузері, на сервер нічого не йде.
-const BAG='bania-cart',bag=(()=>{const d={bath:null,hours:2,q:{},g:0,day:''};try{const o=JSON.parse(localStorage.getItem(BAG));if(!o)return d;if(BATHS[o.bath])d.bath=+o.bath;if(o.w>=0)d.w=o.w|0;if(Array.isArray(o.m))d.m=o.m.filter(i=>PRICES[i]);if(Array.isArray(o.e))d.e=o.e.filter(i=>PRICES[i]);if(o.g>0)d.g=Math.min(24,o.g|0);if(o.day==='we')d.day='we';d.hours=Math.min(24,Math.max(1,+o.hours|0||2));for(const i in o.q||{})if(PRICES[i]&&o.q[i]>0)d.q[i]=Math.min(99,o.q[i]|0)}catch{}return d})();
-const keep=()=>{evSync();bag.g=guests;bag.day=day();try{localStorage.setItem(BAG,JSON.stringify(bag))}catch{}cartUI()};
+const BAG='bania-cart',bag=(()=>{const d={bath:null,hours:2,q:{},g:0,day:''};try{const o=JSON.parse(localStorage.getItem(BAG));if(!o)return d;if(BATHS[o.bath])d.bath=+o.bath;if(o.g>0)d.g=Math.min(24,o.g|0);if(o.day==='we')d.day='we';d.hours=Math.min(24,Math.max(1,+o.hours|0||2));for(const i in o.q||{})if(PRICES[i]&&o.q[i]>0)d.q[i]=Math.min(99,o.q[i]|0)}catch{}return d})();
+const keep=()=>{bag.g=guests;bag.day=day();try{localStorage.setItem(BAG,JSON.stringify(bag))}catch{}cartUI()};
 if(bag.g)guests=bag.g;if(bag.day==='we')setDay('we');
 const stepper=(v,min,max,set,name,unit='',pick=false)=>{const t=L().k,d=el('div','step sm'),m=el('button','','−'),o=el('output','',v+unit),p=el('button','','+');m.type=p.type='button';m.setAttribute('aria-label',t.less+': '+name);p.setAttribute('aria-label',t.more+': '+name);m.disabled=v<=min;p.disabled=v>=max;m.onclick=()=>{const h=d.parentNode;set(v-1);h.isConnected&&h.dataset.v||refocus(d,0)};p.onclick=()=>{const h=d.parentNode;set(v+1);h.isConnected&&h.dataset.v||refocus(d,1)};d.dataset.n=name;if(pick){const w=el('label','pk'),s=el('select');s.setAttribute('aria-label',t.qty+': '+name);for(let i=1;i<=Math.max(v,max<99?max:20);i++)s.append(new Option(i,i,i===v,i===v));s.onchange=()=>{const h=d.parentNode;set(+s.value);if(h.isConnected&&h.dataset.v)return;const n=[...document.querySelectorAll('.step.sm')].find(x=>x.dataset.n===name&&x.offsetParent);n&&$('select',n)?.focus()};w.append(s);d.append(m,w,p)}else d.append(m,o,p);return d};
 // після перемальовування повертаємо фокус на ту саму кнопку
 const refocus=(d,i)=>{const n=[...document.querySelectorAll('.step.sm')].find(e=>e.dataset.n===d.dataset.n&&e.offsetParent);const b=n&&$$('button',n)[i];if(b)(b.disabled?$$('button',n)[1-i]:b).focus();else if($('.cartd').open)$('.cartd [data-close]').focus()};
-const setQ=(i,v)=>{evOwn(+i);v>0?bag.q[i]=v:delete bag.q[i];keep()};
+const setQ=(i,v)=>{v>0?bag.q[i]=v:delete bag.q[i];keep()};
 function cartUI(){const t=L(),k=t.k,n=Object.values(bag.q).reduce((a,b)=>a+b,0)+(bag.bath!=null?1:0),cur=t.s.cur,p=bag.bath!=null?BATHS[bag.bath][day()]:0;
  $('.bag i').textContent=n;$('.bag i').hidden=!n;$('.bag').setAttribute('aria-label',k.open+(n?': '+n:''));$('.cartd [data-close]').setAttribute('aria-label',t.v.close);if(bag.bath==null&&(step==='when'||step==='who'))step='cart';
  let sum=p*bag.hours,from=false;for(const i in bag.q){sum+=PRICES[i]*bag.q[i];if(i==5)from=true}
- evUI();$$('.tocart').forEach(b=>{b.textContent=k.h+(sum?': '+(from?k.from:'')+sum+cur:'');b.hidden=!n});
+ shelfUI();$$('.tocart').forEach(b=>{b.textContent=k.h+(sum?': '+(from?k.from:'')+sum+cur:'');b.hidden=!n});
  if(step!=='cart'){bookUI();return}
  $('#ch').textContent=k.h;const cb=$('.cb');cb.replaceChildren();const row=(name,sub,ctl,cost,del)=>{const r=el('div','crow'),a=el('div');a.append(el('b','',name.replace('\u00ad','')));if(sub)a.append(el('span','',sub));const x=el('button','del',k.del);x.type='button';x.setAttribute('aria-label',k.del+': '+name.replace('\u00ad',''));x.onclick=()=>{del();$('.cartd [data-close]').focus()};r.append(a,el('strong','',cost),ctl,x);cb.append(r)};
  if(!n)cb.append(el('p','emp',k.empty));
