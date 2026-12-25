@@ -724,7 +724,7 @@
 "@context": "https://schema.org",
 "@type": "BlogPosting",
 "headline": "Що взяти з собою в лазню: чек-лист для компанії",
-"description": "Список речей для лазні на дровах: що взяти обов'язково, що можна взяти на місці, і що підготувати, якщо плануєте мангал.",
+"description": "Список речей для лазні на дровах: що взяти обов’язково, що можна взяти на місці і що підготувати, якщо плануєте мангал.",
 "datePublished": "2026-12-20T00:00:00.000Z",
 "dateModified": "2026-12-20T00:00:00.000Z",
 "inLanguage": "uk",
@@ -1123,7 +1123,7 @@
 "name": "Що взяти з собою?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Достатньо гарного настрою. Рушники, простирадла, тапочки й шапочки можна взяти в оренду на місці по 100 грн. У кожній лазні є чайник і фен."
+"text": "Достатньо гарного настрою. Рушники, простирадла, тапочки й шапочки можна взяти на місці по 100 грн. У кожній лазні є чайник і фен."
 }
 },
 {
@@ -1147,7 +1147,7 @@
 "name": "Ціна вказана за людину чи за лазню?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "За всю лазню на годину, незалежно від кількості гостей у межах місткості. Наприклад, Білий Будинок на 3 години в будній день — 3300 грн на всю компанію. Якщо гостей більше, ніж розрахована лазня, — можна за доплатою, уточнюйте по телефону."
+"text": "За всю лазню на годину, незалежно від кількості гостей у межах місткості. Наприклад, Білий Будинок на 3 години в будній день — 3300 грн на всю компанію. Якщо гостей більше, ніж передбачено для лазні, це можливо за доплатою, уточнюйте телефоном."
 }
 },
 {
@@ -1163,7 +1163,7 @@
 ]
 },
 "kontakty": {
-"t": "Баня на Осокорках і Позняках, м. Славутич — контакти",
+"t": "Баня на Осокорках і Позняках, метро Славутич — контакти",
 "d": "Баня на Осокорках і Позняках, біля метро Славутич: Осокорський провулок, 18. Шукаєте сауну? У нас лазні на дровах. Маршрут і контакти.",
 "ld": [
 {
@@ -1303,7 +1303,7 @@
 "ru": {
 "": {
 "t": "Баня на дровах в Киеве на берегу Днепра — Осокорки",
-"d": "Баня на дровах в Киеве прямо на Днепре: 4 частные бани на Осокорках, прорубь зимой, от 1100 грн/час, компании до 12 гостей.",
+"d": "Баня на дровах в Киеве прямо на Днепре: 4 приватные бани на Осокорках, прорубь зимой, от 1100 грн/час, компании до 12 гостей.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -1446,7 +1446,7 @@
 },
 "lazni": {
 "t": "Бани на дровах, левый берег Киева: 4 бани, цены, фото",
-"d": "Бани на дровах на левом берегу Киева, на заливе Днепра в Осокорках: на 4, 6, 8 и 12 гостей, от 1100 грн/час. Сравните цены и фото.",
+"d": "Бани на дровах на левом берегу Киева, на заливе Днепра на Осокорках: на 4, 6, 8 и 12 гостей, от 1100 грн/час. Сравните цены и фото.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -1739,7 +1739,7 @@
 },
 "podii/dlya-dvokh": {
 "t": "Баня для двоих в Киеве на Днепре — романтический вечер",
-"d": "Баня для двоих на Днепре: частная парная на дровах с гималайской солью, вид на воду, тишина и прорубь зимой. От 1100 грн/час.",
+"d": "Баня для двоих на Днепре: приватная парная на дровах с гималайской солью, вид на воду, тишина и прорубь зимой. От 1100 грн/час.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -2424,7 +2424,7 @@
 "name": "Что взять с собой?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Достаточно хорошего настроения. Полотенца, простыни, тапочки и шапочки можно взять в аренду на месте по 100 грн. В каждой бане есть чайник и фен."
+"text": "Достаточно хорошего настроения. Полотенца, простыни, тапочки и шапочки можно взять на месте по 100 грн. В каждой бане есть чайник и фен."
 }
 },
 {
@@ -2722,7 +2722,7 @@
 "name": "How much does a banya cost?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "From 1,100 UAH an hour on weekdays (White House) to 1,750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
+"text": "From 1100 UAH an hour on weekdays (White House) to 1750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
 }
 },
 {
@@ -2965,7 +2965,7 @@
 },
 "poslugy": {
 "t": "Banya services: bath attendant, venik, ice hole, BBQ",
-"d": "Banya services on the Dnipro: steaming with a bath attendant from 700 UAH, oak and birch venik, an ice hole in winter, a grill and towels.",
+"d": "Banya services on the Dnipro: steaming with a bath attendant from 700 UAH, oak and birch veniks, an ice hole in winter, a grill and towels.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -3226,7 +3226,7 @@
 },
 "blog/banya-z-opolonkoyu-kyiv": {
 "t": "Banya with an ice hole in Kyiv: the Dnipro, not a pool",
-"d": "Banya with an ice hole in Kyiv: wood-fired bathhouses in Osokorky with steps into the Dnipro. Ice hole in winter, river in summer, prices and booking.",
+"d": "Banya with an ice hole in Kyiv: wood-fired bathhouses in Osokorky right on the Dnipro. Ice hole in winter, river in summer, prices and booking.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -3414,7 +3414,7 @@
 },
 "blog/yak-zaparyty-vinyk": {
 "t": "How to soak a venik: birch, oak or linden",
-"d": "How to soak a venik for the banya so the leaves stay on: which one to choose (birch, oak or linden), how long to soak it.",
+"d": "How to soak a venik for the banya so the leaves stay on: which one to choose (birch, oak or linden) and how long to soak it.",
 "ld": [
 {
 "@context": "https://schema.org",
@@ -3669,7 +3669,7 @@
 "name": "How much does a banya cost?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "From 1,100 UAH an hour on weekdays (White House) to 1,750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
+"text": "From 1100 UAH an hour on weekdays (White House) to 1750 UAH an hour at weekends (Smuggler’s Hideout). These prices apply from 08:00 to 24:00. Night and 24-hour stays are only at Smuggler’s Hideout, by arrangement."
 }
 },
 {
@@ -3709,7 +3709,7 @@
 "name": "Do you have a bath attendant and veniks?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Yes. A standard steaming session is 700 UAH, a session with cool-downs and re-heats is 1,000 UAH. Veniks (oak or birch) are 300 UAH."
+"text": "Yes. A standard steaming session is 700 UAH, a session with cooling and reheating is 1000 UAH. Veniks (oak or birch) are 300 UAH."
 }
 },
 {
@@ -3725,7 +3725,7 @@
 "name": "What should I bring?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Just yourselves. Towels, sheets, slippers and sauna hats can be hired on site for 100 UAH each. Every banya has a kettle and a hair dryer."
+"text": "Just yourselves. Towels, sheets, slippers and bath hats are available on site for 100 UAH each. Every banya has a kettle and a hair dryer."
 }
 },
 {
@@ -3749,7 +3749,7 @@
 "name": "Is the price per person or for the whole banya?",
 "acceptedAnswer": {
 "@type": "Answer",
-"text": "Per hour for the whole banya, however many guests you bring within its capacity. For example, White House for 3 hours on a weekday is 3,300 UAH for the whole group. More guests than the banya is designed for is possible for an extra fee; ask by phone."
+"text": "Per hour for the whole banya, however many guests you bring within its capacity. For example, White House for 3 hours on a weekday is 3300 UAH for the whole group. A larger group than the banya is designed for is possible for an extra fee; ask by phone."
 }
 },
 {

@@ -44,7 +44,7 @@ LOC = {'uk': 'uk_UA', 'ru': 'ru_UA', 'en': 'en_GB'}; NAME = {'uk': 'Бані н�
 GA = """(()=>{const id='G-9TW6JMKCW2',ads='AW-16962924582',lead='togZCIrMqLEaEKbgxpg_';window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date);gtag('config',id);gtag('config',ads);
 const l=m=>{gtag('event','generate_lead',{method:m});gtag('event','conversion',{send_to:ads+'/'+lead})};window.trackLead=l;
 addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)},3000));
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="viber:"]');if(!a)return;const t=a.href.startsWith('tel:');gtag('event',t?'click_phone':'click_messenger',{link_url:a.href});l(t?'phone':'viber')})})()"""
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="tel:"],a[data-m]');if(!a)return;const t=a.href.startsWith('tel:');gtag('event',t?'click_phone':'click_messenger',{link_url:a.href});l(t?'phone':a.dataset.m)})})()"""
 def ld(l, slug):
     o = json.loads(json.dumps(meta[l].get(slug, {}).get('ld', [])))
     for x in o:
