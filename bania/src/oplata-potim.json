@@ -1,0 +1,152 @@
+{
+ "uk": {
+  "t": "Як сплатити передоплату за лазню за IBAN",
+  "d": "Як переказати передоплату за лазню на Дніпрі: IBAN, застосунок банку, сума і квитанція в Telegram-бот. Покрокова 3D-інструкція.",
+  "h": "Як сплатити передоплату",
+  "b": [
+   [
+    "p",
+    "Кілька хвилин у застосунку вашого банку, квитанція в Telegram, і лазня чекає на вас. Телефон нижче покаже кожен крок."
+   ],
+   [
+    "h2",
+    "Крок за кроком"
+   ],
+   [
+    "ol",
+    [
+     "Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a>. На сторінці оплати з’являться сума, IBAN, одержувач, ІПН і призначення, а поруч кнопки «Скопіювати».",
+     "Відкрийте застосунок свого банку й оберіть платіж за IBAN. У різних банках він може називатися «За реквізитами» або «На рахунок».",
+     "Вставте IBAN, одержувача, ІПН та призначення платежу. У призначенні є номер броні, за ним ми знайдемо ваш переказ.",
+     "Впишіть суму передоплати і сплатіть.",
+     "Збережіть квитанцію: PDF або знімок екрана.",
+     "Поверніться на сайт, натисніть «Надіслати квитанцію в Telegram» і в чаті, що відкриється, натисніть «Старт» та прикріпіть її. Заходьте в бот саме цією кнопкою: так він знає вашу бронь. Адміністратор перевірить переказ, і бот напише, що лазня ваша."
+    ]
+   ],
+   [
+    "h2",
+    "Якщо щось пішло не так"
+   ],
+   [
+    "p",
+    "<b>Скільки є часу на переказ?</b> На сторінці оплати йде відлік. Коли бот отримає квитанцію, відлік зупиниться, і час лишиться за вами до перевірки."
+   ],
+   [
+    "p",
+    "<b>Не встиг, але гроші вже переказав?</b> Надішліть квитанцію в бот. Якщо час ще вільний, ми повернемо його вам, а якщо ні, адміністратор поверне гроші."
+   ],
+   [
+    "p",
+    "<b>У мене немає Telegram, що робити?</b> Подзвоніть <a href=\"tel:+380972327080\">+38 097 232 70 80</a>, адміністратор перевірить переказ за номером броні."
+   ],
+   [
+    "p",
+    "<b>Чи можна сплатити з будь-якого банку?</b> Так, IBAN приймають усі українські банки. Комісію, якщо вона є, встановлює ваш банк."
+   ],
+   [
+    "p",
+    "<b>Як не помилитися рахунком?</b> Реквізити ми показуємо лише на сторінці оплати цього сайту і в нашому Telegram-боті. Якщо вам прислали інший рахунок, спершу подзвоніть нам."
+   ]
+  ]
+ },
+ "ru": {
+  "t": "Как внести предоплату за баню по IBAN",
+  "d": "Как перевести предоплату за баню на Днепре: IBAN, приложение банка, сумма и квитанция в Telegram-бот. Пошаговая 3D-инструкция.",
+  "h": "Как внести предоплату",
+  "b": [
+   [
+    "p",
+    "Несколько минут в приложении вашего банка, квитанция в Telegram, и баня ждёт вас. Телефон ниже покажет каждый шаг."
+   ],
+   [
+    "h2",
+    "Шаг за шагом"
+   ],
+   [
+    "ol",
+    [
+     "Выберите баню, дату и время <a href=\"#bron\">на сайте</a>. На странице оплаты появятся сумма, IBAN, получатель, ИНН и назначение, а рядом кнопки «Скопировать».",
+     "Откройте приложение своего банка и выберите платёж по IBAN. В разных банках он может называться «По реквизитам» или «На счёт».",
+     "Вставьте IBAN, получателя, ИНН и назначение платежа. В назначении есть номер брони, по нему мы найдём ваш перевод.",
+     "Впишите сумму предоплаты и оплатите.",
+     "Сохраните квитанцию: PDF или снимок экрана.",
+     "Вернитесь на сайт и нажмите «Отправить квитанцию в Telegram». В открывшемся чате нажмите «Старт» и прикрепите квитанцию. Заходите в бот именно этой кнопкой: так он знает вашу бронь. Администратор проверит перевод, и бот напишет, что баня ваша."
+    ]
+   ],
+   [
+    "h2",
+    "Если что-то пошло не так"
+   ],
+   [
+    "p",
+    "<b>Сколько времени есть на перевод?</b> На странице оплаты идёт отсчёт. Когда бот получит квитанцию, отсчёт остановится, и время останется за вами до проверки."
+   ],
+   [
+    "p",
+    "<b>Не успел, но деньги уже перевёл?</b> Пришлите квитанцию в бот. Если время ещё свободно, мы вернём его вам, а если нет, администратор вернёт деньги."
+   ],
+   [
+    "p",
+    "<b>У меня нет Telegram, что делать?</b> Позвоните <a href=\"tel:+380972327080\">+38 097 232 70 80</a>, администратор проверит перевод по номеру брони."
+   ],
+   [
+    "p",
+    "<b>Можно ли заплатить из любого банка?</b> Да, IBAN принимают все украинские банки. Комиссию, если она есть, устанавливает ваш банк."
+   ],
+   [
+    "p",
+    "<b>Как не ошибиться счётом?</b> Реквизиты мы показываем только на странице оплаты этого сайта и в нашем Telegram-боте. Если вам прислали другой счёт, сначала позвоните нам."
+   ]
+  ]
+ },
+ "en": {
+  "t": "How to pay the banya deposit by IBAN",
+  "d": "How to transfer the deposit for a banya on the Dnipro: IBAN, your bank’s app, the amount and the receipt in Telegram. A 3D guide, step by step.",
+  "h": "How to pay the deposit",
+  "b": [
+   [
+    "p",
+    "A few minutes in your bank’s app, a receipt in Telegram, and the banya is waiting for you. The phone below shows every step."
+   ],
+   [
+    "h2",
+    "Step by step"
+   ],
+   [
+    "ol",
+    [
+     "Choose a banya, a date and a time <a href=\"#bron\">on the site</a>. The payment page shows the amount, IBAN, recipient, tax ID and purpose, each with a Copy button.",
+     "Open your bank’s app and choose a payment by IBAN. Some banks call it “By details” or “To an account”.",
+     "Paste the IBAN, the recipient, the tax ID and the purpose. The purpose contains your booking number, which is how we find your transfer.",
+     "Enter the deposit amount and pay.",
+     "Save the receipt: a PDF or a screenshot.",
+     "Go back to the site, press “Send the receipt in Telegram”, then tap Start in the chat that opens and attach it. Use this button to open the bot: that is how it knows your booking. The administrator checks the transfer and the bot tells you the banya is yours."
+    ]
+   ],
+   [
+    "h2",
+    "If something goes wrong"
+   ],
+   [
+    "p",
+    "<b>How long do I have to make the transfer?</b> There is a countdown on the payment page. Once the bot has your receipt, the countdown stops and the time stays yours until we check."
+   ],
+   [
+    "p",
+    "<b>What if I was late but the money has already gone?</b> Send the receipt to the bot. If the time is still free, it is yours again. If not, the administrator returns the money."
+   ],
+   [
+    "p",
+    "<b>What if I do not use Telegram?</b> Call <a href=\"tel:+380972327080\">+38 097 232 70 80</a> and the administrator will find the transfer by your booking number."
+   ],
+   [
+    "p",
+    "<b>Can I pay from any bank?</b> Yes, every Ukrainian bank accepts an IBAN. The fee, if there is one, is set by your bank."
+   ],
+   [
+    "p",
+    "<b>How do I know the account is right?</b> We show our bank details only on the payment page of this site and in our Telegram bot. If someone sent you another account, call us first."
+   ]
+  ]
+ }
+}

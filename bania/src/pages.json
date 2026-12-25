@@ -449,9 +449,9 @@
 [
 "ol.prose",
 [
-"Оберіть лазню, дату і час, додайте послуги: сайт одразу покаже суму і передоплату.",
-"Перекажіть передоплату за IBAN у застосунку свого банку і надішліть квитанцію в наш Telegram-бот. <a href=\"#/oplata\">Як це зробити, крок за кроком</a>.",
-"Адміністратор підтверджує переказ, і лазня закріплена за вами. Решту сплачуєте на місці."
+"Оберіть лазню, дату і час, додайте послуги: сайт одразу покаже суму.",
+"Залиште ім’я і телефон та надішліть заявку.",
+"Адміністратор підтвердить час і зателефонує вам."
 ]
 ],
 [
@@ -480,64 +480,14 @@
 ],
 [
 "h2",
-"Як працює передоплата"
+"Як підтверджується бронь"
 ],
 [
 "p",
-"Час, який ви обрали <a href=\"#bron\">на сайті</a>, тримаємо, доки ви робите переказ. Щойно адміністратор побачить гроші, бронь підтверджено. Решту сплачуєте на місці. Ніч, добу й компанії понад норму оформлюйте заявкою: адміністратор назве ціну."
+"Заявку <a href=\"#bron\">із сайту</a> бачить адміністратор: він перевірить час і зателефонує вам. Ніч, добу й компанії понад норму теж оформлюйте заявкою: адміністратор назве ціну."
 ]
 ],
 "h": "Ціни на лазні на дровах у Києві"
-},
-"oplata": {
-"t": "Як сплатити передоплату за лазню за IBAN",
-"d": "Як переказати передоплату за лазню на Дніпрі: IBAN, застосунок банку, сума і квитанція в Telegram-бот. Покрокова 3D-інструкція.",
-"h": "Як сплатити передоплату",
-"b": [
-[
-"p",
-"Кілька хвилин у застосунку вашого банку, квитанція в Telegram, і лазня чекає на вас. Телефон нижче покаже кожен крок."
-],
-[
-"h2",
-"Крок за кроком"
-],
-[
-"ol",
-[
-"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a>. На сторінці оплати з’являться сума, IBAN, одержувач, ІПН і призначення, а поруч кнопки «Скопіювати».",
-"Відкрийте застосунок свого банку й оберіть платіж за IBAN. У різних банках він може називатися «За реквізитами» або «На рахунок».",
-"Вставте IBAN, одержувача, ІПН та призначення платежу. У призначенні є номер броні, за ним ми знайдемо ваш переказ.",
-"Впишіть суму передоплати і сплатіть.",
-"Збережіть квитанцію: PDF або знімок екрана.",
-"Поверніться на сайт, натисніть «Надіслати квитанцію в Telegram» і в чаті, що відкриється, натисніть «Старт» та прикріпіть її. Заходьте в бот саме цією кнопкою: так він знає вашу бронь. Адміністратор перевірить переказ, і бот напише, що лазня ваша."
-]
-],
-[
-"h2",
-"Якщо щось пішло не так"
-],
-[
-"p",
-"<b>Скільки є часу на переказ?</b> На сторінці оплати йде відлік. Коли бот отримає квитанцію, відлік зупиниться, і час лишиться за вами до перевірки."
-],
-[
-"p",
-"<b>Не встиг, але гроші вже переказав?</b> Надішліть квитанцію в бот. Якщо час ще вільний, ми повернемо його вам, а якщо ні, адміністратор поверне гроші."
-],
-[
-"p",
-"<b>У мене немає Telegram, що робити?</b> Подзвоніть <a href=\"tel:+380972327080\">+38 097 232 70 80</a>, адміністратор перевірить переказ за номером броні."
-],
-[
-"p",
-"<b>Чи можна сплатити з будь-якого банку?</b> Так, IBAN приймають усі українські банки. Комісію, якщо вона є, встановлює ваш банк."
-],
-[
-"p",
-"<b>Як не помилитися рахунком?</b> Реквізити ми показуємо лише на сторінці оплати цього сайту і в нашому Telegram-боті. Якщо вам прислали інший рахунок, спершу подзвоніть нам."
-]
-]
 },
 "poslugy": {
 "t": "Послуги лазні: банщик, віники, ополонка, мангал",
@@ -1941,7 +1891,7 @@
 ],
 [
 "p",
-"Вихідні та святкові дні розбирають швидко. <a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a> за 1–2 тижні: назвіть дату, час, кількість гостей і побажання. Ми підтвердимо вільний час і домовимося про передоплату."
+"Вихідні та святкові дні розбирають швидко. <a href=\"viber://chat?number=%2B380972327080\">Зателефонуйте або напишіть у Viber</a> за 1–2 тижні: назвіть дату, час, кількість гостей і побажання. Ми підтвердимо вільний час."
 ],
 [
 "h2",
@@ -2077,11 +2027,11 @@
 ],
 [
 "summary",
-"Як забронювати і чи потрібна передоплата?"
+"Як забронювати лазню?"
 ],
 [
 "p",
-"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a> та <a href=\"#/oplata\">перекажіть передоплату за IBAN</a>, а квитанцію надішліть у Telegram-бот: адміністратор підтвердить бронь. Можна і телефоном чи у Viber: +38 097 232 70 80."
+"Оберіть лазню, дату і час <a href=\"#bron\">на сайті</a> та надішліть заявку: адміністратор підтвердить бронь. Можна і телефоном чи у Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -2321,7 +2271,7 @@
 "Бережіть майно. Якщо щось пошкоджено, вартість ремонту чи заміни відшкодовує гість.",
 "Діти до 14 років перебувають лише з дорослими, які за них відповідають.",
 "Приїзд із тваринами — тільки за попередньою домовленістю.",
-"Адміністратор може відмовити в обслуговуванні або завершити відпочинок раніше, якщо гості порушують правила чи створюють небезпеку собі та іншим. Гроші за оплачений час у такому разі не повертаються."
+"Адміністратор може відмовити в обслуговуванні або завершити відпочинок раніше, якщо гості порушують правила чи створюють небезпеку собі та іншим."
 ]
 ],
 [
@@ -2331,7 +2281,7 @@
 [
 "ul",
 [
-"Лазню бронюють на сайті, телефоном або у Viber і підтверджують передоплатою. Умови перенесення й повернення передоплати уточніть в адміністратора до оплати: +38 097 232 70 80.",
+"Лазню бронюють на сайті, телефоном або у Viber. Якщо треба перенести візит, зателефонуйте адміністратору: +38 097 232 70 80.",
 "Будь ласка, приїжджайте вчасно: час оренди рахується з початку броні.",
 "Звільняйте лазню вчасно: після вас можуть чекати інші гості."
 ]
@@ -2372,7 +2322,6 @@
 [
 "Ім’я і номер телефону.",
 "Дані броні: лазня, дата, час, кількість гостей, послуги, суми.",
-"Квитанцію про переказ, яку ви надсилаєте в Telegram-бот. Її бачить адміністратор.",
 "Якщо ви бронюєте через Telegram, номер вашого чату з ботом, щоб надіслати підтвердження й нагадування."
 ]
 ],
@@ -2384,7 +2333,6 @@
 "ul",
 [
 "Закріпити за вами час і зв’язатися щодо броні.",
-"Прийняти передоплату або повернути її.",
 "Нагадати про візит, якщо ви увімкнули Telegram."
 ]
 ],
@@ -2396,7 +2344,6 @@
 "ul",
 [
 "Адміністратор лазень.",
-"Банк проводить ваш переказ. Дані картки ви вводите у своєму банку, ми їх не бачимо і не зберігаємо.",
 "Telegram, якщо ви користуєтеся ботом.",
 "Google Analytics показує нам знеособлену статистику відвідувань."
 ]
@@ -2876,9 +2823,9 @@
 [
 "ol.prose",
 [
-"Выберите баню, дату и время, добавьте услуги: сайт сразу покажет сумму и предоплату.",
-"Переведите предоплату по IBAN в приложении своего банка и пришлите квитанцию в наш Telegram-бот. <a href=\"#/oplata\">Как это сделать, шаг за шагом</a>.",
-"Администратор подтверждает перевод, и баня закреплена за вами. Остальное оплачиваете на месте."
+"Выберите баню, дату и время, добавьте услуги: сайт сразу покажет сумму.",
+"Оставьте имя и телефон и отправьте заявку.",
+"Администратор подтвердит время и позвонит вам."
 ]
 ],
 [
@@ -2907,64 +2854,14 @@
 ],
 [
 "h2",
-"Как работает предоплата"
+"Как подтверждается бронь"
 ],
 [
 "p",
-"Время, которое вы выбрали <a href=\"#bron\">на сайте</a>, держим, пока вы делаете перевод. Как только администратор увидит деньги, бронь подтверждена. Остальное оплачиваете на месте. Ночь, сутки и компании больше нормы оформляйте заявкой: администратор назовёт цену."
+"Заявку <a href=\"#bron\">с сайта</a> видит администратор: он проверит время и позвонит вам. Ночь, сутки и компании больше нормы тоже оформляйте заявкой: администратор назовёт цену."
 ]
 ],
 "h": "Цены на бани на дровах в Киеве"
-},
-"oplata": {
-"t": "Как внести предоплату за баню по IBAN",
-"d": "Как перевести предоплату за баню на Днепре: IBAN, приложение банка, сумма и квитанция в Telegram-бот. Пошаговая 3D-инструкция.",
-"h": "Как внести предоплату",
-"b": [
-[
-"p",
-"Несколько минут в приложении вашего банка, квитанция в Telegram, и баня ждёт вас. Телефон ниже покажет каждый шаг."
-],
-[
-"h2",
-"Шаг за шагом"
-],
-[
-"ol",
-[
-"Выберите баню, дату и время <a href=\"#bron\">на сайте</a>. На странице оплаты появятся сумма, IBAN, получатель, ИНН и назначение, а рядом кнопки «Скопировать».",
-"Откройте приложение своего банка и выберите платёж по IBAN. В разных банках он может называться «По реквизитам» или «На счёт».",
-"Вставьте IBAN, получателя, ИНН и назначение платежа. В назначении есть номер брони, по нему мы найдём ваш перевод.",
-"Впишите сумму предоплаты и оплатите.",
-"Сохраните квитанцию: PDF или снимок экрана.",
-"Вернитесь на сайт и нажмите «Отправить квитанцию в Telegram». В открывшемся чате нажмите «Старт» и прикрепите квитанцию. Заходите в бот именно этой кнопкой: так он знает вашу бронь. Администратор проверит перевод, и бот напишет, что баня ваша."
-]
-],
-[
-"h2",
-"Если что-то пошло не так"
-],
-[
-"p",
-"<b>Сколько времени есть на перевод?</b> На странице оплаты идёт отсчёт. Когда бот получит квитанцию, отсчёт остановится, и время останется за вами до проверки."
-],
-[
-"p",
-"<b>Не успел, но деньги уже перевёл?</b> Пришлите квитанцию в бот. Если время ещё свободно, мы вернём его вам, а если нет, администратор вернёт деньги."
-],
-[
-"p",
-"<b>У меня нет Telegram, что делать?</b> Позвоните <a href=\"tel:+380972327080\">+38 097 232 70 80</a>, администратор проверит перевод по номеру брони."
-],
-[
-"p",
-"<b>Можно ли заплатить из любого банка?</b> Да, IBAN принимают все украинские банки. Комиссию, если она есть, устанавливает ваш банк."
-],
-[
-"p",
-"<b>Как не ошибиться счётом?</b> Реквизиты мы показываем только на странице оплаты этого сайта и в нашем Telegram-боте. Если вам прислали другой счёт, сначала позвоните нам."
-]
-]
 },
 "poslugy": {
 "t": "Услуги бани: банщик, веники, прорубь, мангал",
@@ -4368,7 +4265,7 @@
 ],
 [
 "p",
-"Выходные и праздничные дни разбирают быстро. <a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a> за 1–2 недели: назовите дату, время, количество гостей и пожелания. Мы подтвердим свободное время и договоримся о предоплате."
+"Выходные и праздничные дни разбирают быстро. <a href=\"viber://chat?number=%2B380972327080\">Позвоните или напишите в Viber</a> за 1–2 недели: назовите дату, время, количество гостей и пожелания. Мы подтвердим свободное время."
 ],
 [
 "h2",
@@ -4504,11 +4401,11 @@
 ],
 [
 "summary",
-"Как забронировать и нужна ли предоплата?"
+"Как забронировать баню?"
 ],
 [
 "p",
-"Выберите баню, дату и время <a href=\"#bron\">на сайте</a> и <a href=\"#/oplata\">переведите предоплату по IBAN</a>, а квитанцию пришлите в Telegram-бот: администратор подтвердит бронь. Можно и по телефону или в Viber: +38 097 232 70 80."
+"Выберите баню, дату и время <a href=\"#bron\">на сайте</a> и отправьте заявку: администратор подтвердит бронь. Можно и по телефону или в Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -4748,7 +4645,7 @@
 "Берегите имущество. Если что-то повреждено, стоимость ремонта или замены возмещает гость.",
 "Дети до 14 лет находятся только со взрослыми, которые за них отвечают.",
 "Приезд с животными — только по предварительной договорённости.",
-"Администратор может отказать в обслуживании или завершить отдых раньше, если гости нарушают правила или создают опасность себе и другим. Оплаченное время в таком случае не возвращается."
+"Администратор может отказать в обслуживании или завершить отдых раньше, если гости нарушают правила или создают опасность себе и другим."
 ]
 ],
 [
@@ -4758,7 +4655,7 @@
 [
 "ul",
 [
-"Баню бронируют на сайте, по телефону или в Viber и подтверждают предоплатой. Условия переноса и возврата предоплаты уточните у администратора до оплаты: +38 097 232 70 80.",
+"Баню бронируют на сайте, по телефону или в Viber. Если нужно перенести визит, позвоните администратору: +38 097 232 70 80.",
 "Пожалуйста, приезжайте вовремя: время аренды считается с начала брони.",
 "Перед отъездом освободите баню вовремя — после вас могут ждать другие гости."
 ]
@@ -4799,7 +4696,6 @@
 [
 "Имя и номер телефона.",
 "Данные брони: баня, дата, время, количество гостей, услуги, суммы.",
-"Квитанцию о переводе, которую вы присылаете в Telegram-бот. Её видит администратор.",
 "Если вы бронируете через Telegram, номер вашего чата с ботом, чтобы прислать подтверждение и напоминание."
 ]
 ],
@@ -4811,7 +4707,6 @@
 "ul",
 [
 "Закрепить за вами время и связаться по поводу брони.",
-"Принять предоплату или вернуть её.",
 "Напомнить о визите, если вы включили Telegram."
 ]
 ],
@@ -4823,7 +4718,6 @@
 "ul",
 [
 "Администратор бань.",
-"Банк проводит ваш перевод. Данные карты вы вводите в своём банке, мы их не видим и не храним.",
 "Telegram, если вы пользуетесь ботом.",
 "Google Analytics показывает нам обезличенную статистику посещений."
 ]
@@ -5303,9 +5197,9 @@
 [
 "ol.prose",
 [
-"Choose a banya, a date and a time and add services: the site shows the total and the deposit right away.",
-"Transfer the deposit by IBAN in your bank’s app and send the receipt to our Telegram bot. <a href=\"#/oplata\">See how, step by step</a>.",
-"The administrator confirms the transfer and the banya is yours. You pay the rest on site."
+"Choose a banya, a date and a time and add services: the site shows the total right away.",
+"Leave your name and phone number and send the request.",
+"The administrator will confirm the time and call you."
 ]
 ],
 [
@@ -5334,64 +5228,14 @@
 ],
 [
 "h2",
-"How the deposit works"
+"How a booking is confirmed"
 ],
 [
 "p",
-"We hold the time you chose <a href=\"#bron\">on the site</a> while you make the transfer. As soon as the administrator sees the money, the booking is confirmed. You pay the rest when you arrive. Nights, 24-hour stays and larger groups are booked by request: the administrator will tell you the price."
+"The administrator sees your request <a href=\"#bron\">from the site</a>, checks the time and calls you. Nights, 24-hour stays and larger groups are also booked by request: the administrator will tell you the price."
 ]
 ],
 "h": "Banya prices in Kyiv"
-},
-"oplata": {
-"t": "How to pay the banya deposit by IBAN",
-"d": "How to transfer the deposit for a banya on the Dnipro: IBAN, your bank’s app, the amount and the receipt in Telegram. A 3D guide, step by step.",
-"h": "How to pay the deposit",
-"b": [
-[
-"p",
-"A few minutes in your bank’s app, a receipt in Telegram, and the banya is waiting for you. The phone below shows every step."
-],
-[
-"h2",
-"Step by step"
-],
-[
-"ol",
-[
-"Choose a banya, a date and a time <a href=\"#bron\">on the site</a>. The payment page shows the amount, IBAN, recipient, tax ID and purpose, each with a Copy button.",
-"Open your bank’s app and choose a payment by IBAN. Some banks call it “By details” or “To an account”.",
-"Paste the IBAN, the recipient, the tax ID and the purpose. The purpose contains your booking number, which is how we find your transfer.",
-"Enter the deposit amount and pay.",
-"Save the receipt: a PDF or a screenshot.",
-"Go back to the site, press “Send the receipt in Telegram”, then tap Start in the chat that opens and attach it. Use this button to open the bot: that is how it knows your booking. The administrator checks the transfer and the bot tells you the banya is yours."
-]
-],
-[
-"h2",
-"If something goes wrong"
-],
-[
-"p",
-"<b>How long do I have to make the transfer?</b> There is a countdown on the payment page. Once the bot has your receipt, the countdown stops and the time stays yours until we check."
-],
-[
-"p",
-"<b>What if I was late but the money has already gone?</b> Send the receipt to the bot. If the time is still free, it is yours again. If not, the administrator returns the money."
-],
-[
-"p",
-"<b>What if I do not use Telegram?</b> Call <a href=\"tel:+380972327080\">+38 097 232 70 80</a> and the administrator will find the transfer by your booking number."
-],
-[
-"p",
-"<b>Can I pay from any bank?</b> Yes, every Ukrainian bank accepts an IBAN. The fee, if there is one, is set by your bank."
-],
-[
-"p",
-"<b>How do I know the account is right?</b> We show our bank details only on the payment page of this site and in our Telegram bot. If someone sent you another account, call us first."
-]
-]
 },
 "poslugy": {
 "t": "Banya services: bath attendant, venik, ice hole, BBQ",
@@ -6791,7 +6635,7 @@
 ],
 [
 "p",
-"Weekends and holidays go quickly. <a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> 1–2 weeks ahead with the date, time, number of guests and any wishes. We will confirm the slot and agree on a deposit."
+"Weekends and holidays go quickly. <a href=\"viber://chat?number=%2B380972327080\">Call or message us on Viber</a> 1–2 weeks ahead with the date, time, number of guests and any wishes. We will confirm the slot."
 ],
 [
 "h2",
@@ -6927,11 +6771,11 @@
 ],
 [
 "summary",
-"How do I book? Is there a deposit?"
+"How do I book?"
 ],
 [
 "p",
-"Choose a banya, a date and a time <a href=\"#bron\">on the site</a> and <a href=\"#/oplata\">transfer the deposit by IBAN</a>, then send the receipt to our Telegram bot: the administrator confirms the booking. You can also call or use Viber: +38 097 232 70 80."
+"Choose a banya, a date and a time <a href=\"#bron\">on the site</a> and send a request: the administrator will confirm the booking. You can also call or use Viber: +38 097 232 70 80."
 ],
 [
 "summary",
@@ -7171,7 +7015,7 @@
 "Take care of the property. Guests pay for repair or replacement of anything damaged.",
 "Children under 14 must be accompanied by a responsible adult at all times.",
 "Pets only by prior arrangement.",
-"The administrator may refuse service or end a visit early if guests break the rules or put themselves or others in danger. Paid time is not refunded in that case."
+"The administrator may refuse service or end a visit early if guests break the rules or put themselves or others in danger."
 ]
 ],
 [
@@ -7181,7 +7025,7 @@
 [
 "ul",
 [
-"Book on the site, by phone or on Viber; a deposit confirms the booking. Please ask the administrator about rescheduling and refund terms before you pay: +38 097 232 70 80.",
+"Book on the site, by phone or on Viber. If you need to move your visit, please call the administrator: +38 097 232 70 80.",
 "Please arrive on time: your rental starts at the booked time.",
 "Please leave on time when your booking ends, as other guests may be waiting."
 ]
@@ -7222,7 +7066,6 @@
 [
 "Your name and phone number.",
 "Booking details: banya, date, time, number of guests, services and amounts.",
-"The transfer receipt you send to our Telegram bot. The administrator sees it.",
 "If you book through Telegram, your chat ID with the bot, so we can send a confirmation and a reminder."
 ]
 ],
@@ -7234,7 +7077,6 @@
 "ul",
 [
 "To hold your time and contact you about the booking.",
-"To take the deposit or return it.",
 "To remind you of your visit if you turned Telegram on."
 ]
 ],
@@ -7246,7 +7088,6 @@
 "ul",
 [
 "The banya administrator.",
-"Your bank processes the transfer. You enter your card details at your own bank; we never see or store them.",
 "Telegram, if you use the bot.",
 "Google Analytics shows us anonymous visit statistics."
 ]
