@@ -1,13 +1,14 @@
 // Сцена при прокрутке: парная, дверь на террасу, лестница, прорубь, тишина под водой, берег.
 import {Scene,Group,Mesh,PlaneGeometry,SphereGeometry,ShaderMaterial,MeshBasicMaterial,Vector3,Sprite,SpriteMaterial,CanvasTexture,BackSide,DoubleSide,Points,BufferGeometry,BufferAttribute,PointsMaterial,AdditiveBlending,CylinderGeometry} from 'three';
 import {create} from './view3d.js';
+import {dots,pace} from './light3d.js';
 const HX=-1.2,HZ=-7.15; // центр проруби, лестница спускается у её края
 const NOISE='float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.35);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.5+n(p*2.1+3.)*.28+n(p*4.3+7.)*.14+n(p*9.1)*.08;}float hole(vec2 p){vec2 q=abs(p-vec2('+HX.toFixed(2)+','+HZ.toFixed(2)+'))-vec2(1.55,1.12);return length(max(q,0.))+min(max(q.x,q.y),0.)-.22+(n(p*2.3)-.5)*.22+(n(p*9.)-.5)*.05;}';
 const VS='varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}';
 const END='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
 const ease=k=>k*k*(3-2*k),seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
 export async function plunge(host,veil,pack,calm){
- const V=create(host,pack,calm),{R,_cam:cam,_i:I}=V;R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.domElement.style.touchAction='';
+ const V=create(host,pack,calm),{R,_cam:cam,_i:I}=V;R.setPixelRatio(dots(1.5,1.25));R.domElement.style.touchAction='';
  const pS=await I.load('prytulok_steam');await I.people();const pO=await I.load('prytulok_outside');
  // парная
  const A=new Scene();A.add(pS.mesh);const [W,D,H]=pS.j.info.size,s=pS.j.info.steam,at=[s[0],s[2],-s[1]],st=I.steam(A,at,30,[W,D,H]);
@@ -58,8 +59,8 @@ export async function plunge(host,veil,pack,calm){
   // переходы: пар у двери, всплеск у воды
   const v=still?0:Math.max(1-Math.abs(p-.27)/.055,0),w=still?0:Math.max(1-Math.abs(p-.655)/.018,1-Math.abs(p-.85)/.022,0);veil.style.opacity=Math.max(ease(v),ease(Math.min(1,w*1.3))*.94);veil.style.filter=w>0?'hue-rotate(150deg) saturate(1.6) brightness(.82)':'';
   R.render(S,cam)}
- const loop=t=>{raf=0;const dt=last?Math.max(0,Math.min(.1,(t-last)/1000)):.016;last=t;frame(dt,t/1000);if(!calm())go();else last=0},go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};document.addEventListener('visibilitychange',go);
- new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;third.visible=w>h;cam.updateProjectionMatrix();go()}).observe(host);
+ const tempo=pace(R),loop=t=>{raf=0;const dt=last?Math.max(0,Math.min(.1,(t-last)/1000)):.016;last=t;tempo(dt);frame(dt,t/1000);if(!calm())go();else last=0},go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};document.addEventListener('visibilitychange',go);
+ const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;third.visible=w>h;cam.updateProjectionMatrix();go()});ro.observe(host);
  // заранее собираем шейдеры, чтобы прокрутка не дёргалась
  for(const S of[A,B,C])R.compile(S,cam);
- return{to(v){goal=v;go()},see(v){on=v;if(v)go();else if(raf){cancelAnimationFrame(raf);raf=0;last=0}},_jump(v){goal=p=v;frame(.016,performance.now()/1000);frame(.016,performance.now()/1000)}}}
+ return{to(v){goal=v;go()},see(v){on=v;if(v)go();else if(raf){cancelAnimationFrame(raf);raf=0;last=0}},kill(){this.see(false);ro.disconnect();document.removeEventListener('visibilitychange',go);V.kill()},_jump(v){goal=p=v;frame(.016,performance.now()/1000);frame(.016,performance.now()/1000)}}}

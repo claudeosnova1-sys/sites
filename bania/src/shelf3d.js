@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {dots} from './light3d.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 let sd=7;const seed=s=>{sd=s*7919%2147483647||1},rnd=()=>(sd=sd*16807%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
 const hash=(x,y,z)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1274126177)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
@@ -128,7 +129,7 @@ export function shelf(host,opt){let sack,sackT;
   const X=L.w/2;fire.position.set(-X-.6,bk.y*.3+.6,2.6);win.position.set(X+.5,bk.y+2.4,1.8);Object.assign(key.shadow.camera,{left:-X-1,right:X+1,top:X,bottom:-X*.9,near:1,far:26});key.shadow.camera.updateProjectionMatrix();key.target.position.set(0,bk.y*.5,-1);R.shadowMap.needsUpdate=true}
 
  let W=0,H=0,base=V(),look=V(),mx=0,my=0,cx=0,cy=0;
- function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;const a=w/h,m=a>1.12?'wide':'tall';if(m!==mode)build(m);R.setPixelRatio(slow<12?Math.min(devicePixelRatio||1,2):1);R.setSize(w,h);cam.aspect=a;const L=LAY[m],hf=Math.tan(cam.fov*PI/360),hv=m==='wide'?6.0:7.5,D=Math.max((L.w)/2/(hf*a),hv/2/hf),ang=m==='wide'?.27:.33,ty=m==='wide'?1.92+(D*hf*2-hv)*.1:2.12,tz=m==='wide'?-.4:-1.3;look.set(0,ty,tz);base.set(0,ty+Math.sin(ang)*D,tz+.6+Math.cos(ang)*D);cam.updateProjectionMatrix();draw(true)}
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;const a=w/h,m=a>1.12?'wide':'tall';if(m!==mode)build(m);R.setPixelRatio(slow<12?dots(2):1);R.setSize(w,h);cam.aspect=a;const L=LAY[m],hf=Math.tan(cam.fov*PI/360),hv=m==='wide'?6.0:7.5,D=Math.max((L.w)/2/(hf*a),hv/2/hf),ang=m==='wide'?.27:.33,ty=m==='wide'?1.92+(D*hf*2-hv)*.1:2.12,tz=m==='wide'?-.4:-1.3;look.set(0,ty,tz);base.set(0,ty+Math.sin(ang)*D,tz+.6+Math.cos(ang)*D);cam.updateProjectionMatrix();draw(true)}
  const ray=new T.Raycaster(),v2=new T.Vector2(),hits=Object.values(it).map(o=>o.hit);
  function pick(e){const r=R.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(v2,cam);hits.forEach(h=>h.visible=true);const q=ray.intersectObjects(hits,false)[0];hits.forEach(h=>h.visible=false);return q?.object.userData.id||null}
  let sel=null,hov=null,vis=true,raf=0,last=0,t=0,slow=0,busy=0,frames=0;const calm=opt.calm;

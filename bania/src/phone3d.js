@@ -1,6 +1,7 @@
 // 3D-інструкція: телефон сам показує, як переказати передоплату на IBAN і надіслати квитанцію в бота.
 // Усе рахується від часу t, тому інструкцію можна зупинити й відкрити з будь-якого кроку.
 import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,Group,Shape,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,CylinderGeometry,TorusGeometry,CircleGeometry,BoxGeometry,MeshStandardMaterial,MeshBasicMaterial,MeshPhysicalMaterial,HemisphereLight,DirectionalLight,PointLight,Vector3,Color,CanvasTexture,SRGBColorSpace,ACESFilmicToneMapping,PCFShadowMap,PMREMGenerator,BackSide,DoubleSide,BufferGeometry,BufferAttribute} from 'three';
+import {dots,pace} from './light3d.js';
 const W=540,H=1170,SW=2.02,SH=SW*H/W,MARKS=[0,4.6,8.4,14.4,19.6,25],END=32;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=x=>x*x*(3-2*x),back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
 const px=(x,y,z=.02)=>new Vector3((x/W-.5)*SW,(.5-y/H)*SH,z);
@@ -9,7 +10,7 @@ function face(w,h,r){const g=new ShapeGeometry(rr(w,h,r),10),p=g.attributes.posi
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},texOf=c=>{const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=8;return t};
 
 export function phone(host,calm,onStep,data){
- const R=new WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.toneMapping=ACESFilmicToneMapping;R.toneMappingExposure=1.05;host.append(R.domElement);
+ const R=new WebGLRenderer({antialias:true});R.setPixelRatio(dots(2,2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.toneMapping=ACESFilmicToneMapping;R.toneMappingExposure=1.05;host.append(R.domElement);
  const S=new Scene(),cam=new PerspectiveCamera(30,1,.1,60);S.background=new Color('#1b120c');
  // віддзеркалення для металу і скла: тепле світло печі зліва, холодне вікно справа
  {const e=new Scene(),box=new Mesh(new BoxGeometry(20,12,20),new MeshBasicMaterial({color:'#1a100a',side:BackSide}));e.add(box);const l=(c,k,x,y,z,w,h)=>{const m=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({color:new Color(c).multiplyScalar(k),side:DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};l('#ff9a4a',9,-8,2,3,3,7);l('#bfe3ff',7,8,3,3,2.500,8);l('#fff0dc',6,0,5.800,2,8,2);const pm=new PMREMGenerator(R);S.environment=pm.fromScene(e,.03).texture;pm.dispose()}
@@ -90,7 +91,7 @@ export function phone(host,calm,onStep,data){
  }
  let t=0,play=false,stop=END,raf=0,last=0,vis=false,step=-1,drawn=-1;
  const draw=(dt,time=performance.now()/1000)=>{if(play){t=Math.min(stop,t+dt);if(t>=stop){play=false;const e=t>=END;onStep(e?MARKS.length-1:step,e)}}let i=MARKS.length-1;while(t<MARKS[i])i--;if(i!==step){step=i;onStep(i,false)}if(play||drawn!==t){screen(t);drawn=t}pose(t,time,calm()&&!play);R.render(S,cam)};
- const loop=q=>{raf=0;const dt=last?cl((q-last)/1000,0,.1):0;last=q;draw(dt,q/1000);go();if(!raf)last=0},go=()=>{if(vis&&!raf&&!document.hidden&&(play||!calm()))raf=requestAnimationFrame(loop)};
+ const tempo=pace(R),loop=q=>{raf=0;const dt=last?cl((q-last)/1000,0,.1):0;last=q;tempo(dt);draw(dt,q/1000);go();if(!raf)last=0},go=()=>{if(vis&&!raf&&!document.hidden&&(play||!calm()))raf=requestAnimationFrame(loop)};
  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();drawn=-1;draw(0)},ro=new ResizeObserver(size);paint();ro.observe(host);document.addEventListener('visibilitychange',go);
  Promise.all(['600 30px Onest','700 30px Onest','500 30px Onest','400 60px Zrub'].map(f=>document.fonts.load(f,'Оплата UA 0123'))).then(()=>{paint();drawn=-1;draw(0)}).catch(()=>{});
  return{see(v){vis=v;if(v)go();else if(raf){cancelAnimationFrame(raf);raf=0;last=0}},play(){if(t>=END)t=0;stop=END;play=true;go()},pause(){play=false},get playing(){return play},jump(i){t=MARKS[i]+.01;stop=END;play=true;drawn=-1;go()},refresh(){paint();drawn=-1;draw(0)},end(){vis=false;play=false;cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('visibilitychange',go);S.traverse(o=>{o.geometry?.dispose();[o.material].flat().forEach(m=>{m?.map?.dispose();m?.dispose()})});R.dispose();R.forceContextLoss();R.domElement.remove()},get t(){return t},_set(v,live){play=false;t=v;screen(t);drawn=t;pose(t,v,!live);R.render(S,cam)}}}

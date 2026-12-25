@@ -4,7 +4,7 @@ prerender.js открывает каждую страницу в браузер�
 import base64, gzip, hashlib, html, json, pathlib, re, shutil, subprocess
 from datetime import date
 from PIL import Image
-import sitepages
+import packs, sitepages
 R = pathlib.Path(__file__).resolve().parent; S = R / 'src'; O = R / 'dist'; HOST = 'https://www.baninadnipri.kiev.ua'; LANGS = ('uk', 'ru', 'en')
 ESB = next((p for p in (R / 'node_modules/.bin/esbuild', pathlib.Path('/tmp/three/node_modules/.bin/esbuild')) if p.exists()), 'esbuild')
 if O.exists(): shutil.rmtree(O)
@@ -22,10 +22,7 @@ for tag, f in (('/*TEXT*/', 'text.js'), ('/*SV*/', 'services.js'), ('/*COMMON*/'
 css = re.sub(r'url\((fonts|img)/', r'url(/\1/', (S / 'common.css').read_text() + hero)
 JS = asset('site.js', mini(js, 'js')); CSS = asset('site.css', mini(css, 'css')); LIB = asset('view3d.js', (R / 'lib/view3d.min.js').read_bytes())
 shutil.copytree(R / 'fonts', O / 'fonts'); shutil.copytree(R / 'img', O / 'img', ignore=shutil.ignore_patterns('still.webp'))
-d3 = R / '3d'; packs = {'tex': {p.stem: b64(p) for p in sorted((d3 / 't').glob('*.webp'))}, 'people': None}; gz = lambda x: base64.b64encode(gzip.compress(x, 9, mtime=0)).decode()
-q = json.loads((d3 / 'people.json').read_text()); packs['people'] = {'list': [{'j': i['j'], 'bin': gz(base64.b64decode(i['bin']))} for i in q['list']]}
-for p in sorted(d3.glob('*_*.bin')): packs[p.stem] = {'j': json.loads((d3 / f'{p.stem}.json').read_text()), 'bin': gz(p.read_bytes()), 'lm': b64(d3 / f'{p.stem}_lm.webp'), 'env': b64(d3 / f'{p.stem}_env.webp')}
-raw = {n: json.dumps(v, separators=(',', ':')).encode() for n, v in packs.items()}; PK = 'm' + hashlib.sha256(b''.join(raw.values())).hexdigest()[:8]; (O / 'assets' / PK).mkdir()
+raw = {n: json.dumps(v, separators=(',', ':')).encode() for n, v in packs.models().items()}; PK = 'm' + hashlib.sha256(b''.join(raw.values())).hexdigest()[:8]; (O / 'assets' / PK).mkdir()
 for n, v in raw.items(): (O / 'assets' / PK / f'{n}.json').write_bytes(v)
 
 # картинки для ссылок в мессенджерах
