@@ -1,6 +1,6 @@
 // Просмотр бань в 3D: свет запечён в Blender, здесь только показ, вода, пар и гости.
 import {WebGLRenderer,Scene,PerspectiveCamera,BufferGeometry,BufferAttribute,Mesh,Group,MeshStandardMaterial,MeshBasicMaterial,ShaderMaterial,Texture,PMREMGenerator,EquirectangularReflectionMapping,SRGBColorSpace,RepeatWrapping,LinearMipmapLinearFilter,Vector3,Color,Sprite,SpriteMaterial,CanvasTexture,AdditiveBlending,ACESFilmicToneMapping,PlaneGeometry,SphereGeometry,RingGeometry,Raycaster,Vector2,BackSide,DoubleSide,MathUtils,Fog} from 'three';
-import {dots,pace} from './light3d.js';
+import {ratio3,pace} from './light3d.js';
 const bytes=b=>{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
 const unz=async b=>new Uint8Array(await new Response(new Blob([bytes(b)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 const pic=(b64,o={})=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const t=new Texture(im);t.colorSpace=SRGBColorSpace;t.flipY=o.flip??true;if(o.wrap)t.wrapS=t.wrapT=RepeatWrapping;if(o.mip){t.minFilter=LinearMipmapLinearFilter;t.anisotropy=o.mip}else t.generateMipmaps=false,t.minFilter=1006;t.needsUpdate=true;ok(t)};im.onerror=no;im.src='data:image/webp;base64,'+b64});
@@ -8,7 +8,7 @@ const puffTex=()=>{const c=document.createElement('canvas');c.width=c.height=128
 const glowTex=()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new CanvasTexture(c)};
 
 export function create(host,pack,calm){
- const R=new WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.toneMapping=ACESFilmicToneMapping;R.setPixelRatio(dots(1.6));host.append(R.domElement);
+ const R=new WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.toneMapping=ACESFilmicToneMapping;R.setPixelRatio(ratio3(1.6));host.append(R.domElement);
  const cam=new PerspectiveCamera(60,1,.05,400),pm=new PMREMGenerator(R),puff=puffTex(),glow=glowTex(),texs={},packs={};let cur=null,raf=0,last=0,on=false,want=null,live=0;const still=()=>calm()&&performance.now()>live;
  const tex=n=>texs[n]??=(async()=>pic((await pack('tex'))[n],{wrap:true,mip:4}))();
  // рассеянный свет берём только из карты света, от окружения остаются блики

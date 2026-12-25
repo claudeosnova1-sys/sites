@@ -1,0 +1,14 @@
+/* Макет там, де скрипти вимкнені: перегляд файлу в Telegram, «Файли» на iPhone. Із скриптами .nj зникає */
+.js .nj{display:none!important}
+html:not(.js) :is(.lang,.pickr,.each,.dive,.go,.sh-s:not(.nj),.sh-p,.qty,.sh-hint,.pic3+.x,[data-cart]:not(a),[data-soon],[data-map],[data-see],[data-take],.lk>button,button.menu,.bag,.toast,dialog){display:none!important}
+html:not(.js) .head{background:var(--coal)}html:not(.js) :is(.steps button,.sh-n,.pic3){pointer-events:none}html:not(.js) .sh-n{text-decoration:none}
+html:not(.js) .nav:target{display:grid}html:not(.js) a.menu{color:inherit}
+html:not(.js) .sh-d[hidden]{display:block!important}
+.sp{display:none;padding:0!important}.sp:target{display:block}html:not(.js){scroll-behavior:auto}html:not(.js) #lazni>.lead{display:none}.sp:target~#main{display:none}
+.njn{margin:0;padding:16px var(--gut);background:#2a1c12;color:#f3eee6;font-size:16px;line-height:1.45}
+.nj.two{font:400 24px/1.1 Zrub,sans-serif;color:var(--brass-l);margin:-2px 0 4px}
+.sti{display:block;width:100%;height:auto}.scr .sti{position:absolute;inset:0;height:100%;object-fit:cover}
+.dvn{padding:0!important;background:#0a0c10;color:#f3eee6}.dvn figure{margin:0;position:relative}.dvn figure::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(8 9 12/.92) 72%)}.dvn figcaption{position:absolute;z-index:1;inset:auto var(--gut) 34px}.dvn h2{margin:0 0 10px;font-size:clamp(36px,10vw,60px)}.dvn p{margin:0;font-size:18px;line-height:1.45}.dvn .sm{padding:22px var(--gut) 46px}
+.rl3{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 12px;margin:0;list-style:none}.rl3 li{flex:0 0 min(84vw,560px);scroll-snap-align:center}.rl3 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.rl3 span{display:block;padding:10px 0 0;font-size:16px}
+.rlh{padding:34px 0 0!important}.rlh h2{padding:0 var(--gut);margin:0 0 18px}
+@media(min-width:761px){.dvn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.dvn h2{font-size:28px}.dvn p{font-size:15px}.dvn .sm{grid-column:1/-1}.js .dvn{display:none}}

@@ -1,8 +1,8 @@
 // Схема дороги від метро «Славутич» до лазні: людина йде маршрутом, камера летить слідом.
 import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,Group,BoxGeometry,CylinderGeometry,SphereGeometry,ConeGeometry,ShapeGeometry,Shape,TubeGeometry,CatmullRomCurve3,MeshStandardMaterial,MeshBasicMaterial,HemisphereLight,DirectionalLight,Vector3,Color,Fog,InstancedMesh,Object3D,CanvasTexture,SRGBColorSpace,PCFShadowMap,LatheGeometry,Vector2,PlaneGeometry} from 'three';
-import {dots,pace} from './light3d.js';
+import {ratio3,pace} from './light3d.js';
 export function route(host,calm,onStep){
- const R=new WebGLRenderer({antialias:true});R.setPixelRatio(dots(2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;host.append(R.domElement);
+ const R=new WebGLRenderer({antialias:true});R.setPixelRatio(ratio3(2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;host.append(R.domElement);
  const S=new Scene(),cam=new PerspectiveCamera(38,1,.1,260);S.background=new Color('#cfe3ee');S.fog=new Fog('#cfe3ee',46,120);S.add(new HemisphereLight('#ffffff','#c9c2ae',1.45));
  const sun=new DirectionalLight('#fff1d8',2.3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;S.add(sun,sun.target);
  const M=(c,o={})=>new MeshStandardMaterial({color:c,roughness:.9,...o}),add=(g,m,x=0,y=0,z=0,p=S)=>{const o=new Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};

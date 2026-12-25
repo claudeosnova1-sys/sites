@@ -1,7 +1,7 @@
 // 3D-інструкція: телефон сам показує, як переказати передоплату на IBAN і надіслати квитанцію в бота.
 // Усе рахується від часу t, тому інструкцію можна зупинити й відкрити з будь-якого кроку.
 import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,Group,Shape,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,CylinderGeometry,TorusGeometry,CircleGeometry,BoxGeometry,MeshStandardMaterial,MeshBasicMaterial,MeshPhysicalMaterial,HemisphereLight,DirectionalLight,PointLight,Vector3,Color,CanvasTexture,SRGBColorSpace,ACESFilmicToneMapping,PCFShadowMap,PMREMGenerator,BackSide,DoubleSide,BufferGeometry,BufferAttribute} from 'three';
-import {dots,pace} from './light3d.js';
+import {ratio3,pace} from './light3d.js';
 const W=540,H=1170,SW=2.02,SH=SW*H/W,MARKS=[0,4.6,8.4,14.4,19.6,25],END=32;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=x=>x*x*(3-2*x),back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
 const px=(x,y,z=.02)=>new Vector3((x/W-.5)*SW,(.5-y/H)*SH,z);
@@ -10,7 +10,7 @@ function face(w,h,r){const g=new ShapeGeometry(rr(w,h,r),10),p=g.attributes.posi
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},texOf=c=>{const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=8;return t};
 
 export function phone(host,calm,onStep,data){
- const R=new WebGLRenderer({antialias:true});R.setPixelRatio(dots(2,2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.toneMapping=ACESFilmicToneMapping;R.toneMappingExposure=1.05;host.append(R.domElement);
+ const R=new WebGLRenderer({antialias:true});R.setPixelRatio(ratio3(2,2));R.shadowMap.enabled=true;R.shadowMap.type=PCFShadowMap;R.toneMapping=ACESFilmicToneMapping;R.toneMappingExposure=1.05;host.append(R.domElement);
  const S=new Scene(),cam=new PerspectiveCamera(30,1,.1,60);S.background=new Color('#1b120c');
  // віддзеркалення для металу і скла: тепле світло печі зліва, холодне вікно справа
  {const e=new Scene(),box=new Mesh(new BoxGeometry(20,12,20),new MeshBasicMaterial({color:'#1a100a',side:BackSide}));e.add(box);const l=(c,k,x,y,z,w,h)=>{const m=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({color:new Color(c).multiplyScalar(k),side:DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};l('#ff9a4a',9,-8,2,3,3,7);l('#bfe3ff',7,8,3,3,2.500,8);l('#fff0dc',6,0,5.800,2,8,2);const pm=new PMREMGenerator(R);S.environment=pm.fromScene(e,.03).texture;pm.dispose()}

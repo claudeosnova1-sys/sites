@@ -21,7 +21,7 @@ page = (S / 'page.html').read_text(); hero = re.search(r'<style>(.*?)</style>', 
 for tag, f in (('/*TEXT*/', 'text.js'), ('/*SV*/', 'services.js'), ('/*COMMON*/', 'common.js'), ('/*SHOP*/', 'shop.js'), ('/*SERV*/', 'serv.js'), ('/*GUIDE*/', 'guide.js'), ('/*ROUTER*/', 'router.js'), ('/*BOOK*/', 'book.js')): js = js.replace(tag, (S / f).read_text())
 css = re.sub(r'url\((fonts|img)/', r'url(/\1/', (S / 'common.css').read_text() + hero)
 JS = asset('site.js', mini(js, 'js')); CSS = asset('site.css', mini(css, 'css')); LIB = asset('view3d.js', (R / 'lib/view3d.min.js').read_bytes())
-shutil.copytree(R / 'fonts', O / 'fonts'); shutil.copytree(R / 'img', O / 'img', ignore=shutil.ignore_patterns('still.webp'))
+shutil.copytree(R / 'fonts', O / 'fonts'); shutil.copytree(R / 'img', O / 'img', ignore=shutil.ignore_patterns('still*'))
 raw = {n: json.dumps(v, separators=(',', ':')).encode() for n, v in packs.models().items()}; PK = 'm' + hashlib.sha256(b''.join(raw.values())).hexdigest()[:8]; (O / 'assets' / PK).mkdir()
 for n, v in raw.items(): (O / 'assets' / PK / f'{n}.json').write_bytes(v)
 

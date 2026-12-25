@@ -1,6 +1,7 @@
 // На сервере каждая страница отдельная (window.BANIA), в макете всё в одном файле
 const PROD=window.BANIA||null,MK=window.MAKET||'',HOME=!!document.getElementById('lazni'),URLOF=(l,s='')=>(l==='uk'?'/':`/${l}/`)+(s?s+'/':''),PAGE=s=>PROD?URLOF(document.documentElement.lang,s):'#/'+s,ANCHOR=h=>PROD&&!HOME?URLOF(document.documentElement.lang)+h:h;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.nj').forEach(e=>e.remove());
 const names={uk:'Українська',ru:'Русский',en:'English'};
 const store={get(){try{return localStorage.getItem('bania-lang')}catch{return null}},set(v){try{localStorage.setItem('bania-lang',v)}catch{}}};
 const tx=s=>String(s).replace(/_/g,'\u00a0'),L=()=>T[document.documentElement.lang];
