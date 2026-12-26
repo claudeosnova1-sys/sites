@@ -24,7 +24,7 @@
     <div class="txt"><h3>${esc(w.title)}</h3><p class="lead">${esc(w.short)}</p><span class="btn">Відкрити проєкт</span></div>
     <div class="duo"><div>${pic(w.cover, w.coverAlt, 1536, 1024, 'Головний екран', 'wide')}${pic(w.phone, w.phoneAlt, 390, 800, 'Телефон', 'tall')}</div></div></a>`).join('');
 
-  /* Сторінка роботи */
+  /* Сторінка роботи. Жива версія важка, тому завантажується лише після натискання */
   function project(w) {
     const next = works[(works.indexOf(w) + 1) % works.length];
     $('project').innerHTML = `
@@ -32,15 +32,18 @@
       <figure class="cover">${pic(w.cover, w.coverAlt, 1536, 1024, 'Головний екран')}</figure>
       ${w.facts ? `<dl class="facts">${w.facts.map(([n, t]) => `<div><dt>${esc(t)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>` : ''}
       <section class="band task"><h2>Завдання</h2><p>${esc(w.task)}</p></section>
-      <section class="band"><h2>Як зроблено</h2><div class="steps">${w.steps.map(([h, t, src, alt]) => `<div>${pic(src, alt, 390, 800, 'Екран телефона')}<h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
+      <section class="band"><h2>${esc(w.stepsTitle || 'Як зроблено')}</h2><div class="steps">${w.steps.map(([h, t, src, alt]) => `<div>${pic(src, alt, 390, 800, 'Екран телефона')}<h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}</div></section>
       <section class="try"><div class="txt"><h2>Результат</h2><p>${esc(w.result)}</p>${w.demo ? '<button class="btn" id="open">Відкрити на весь екран</button>' : ''}${w.note ? `<small>${esc(w.note)}</small>` : ''}</div>
-      <div class="phone">${w.demo ? `<iframe loading="lazy" src="${w.demo}" title="${esc(w.title)}: жива версія"></iframe>` : '<div class="ph"><i></i><span>Жива версія сайту</span></div>'}</div></section>
+      <div class="phone">${pic(w.phone, w.phoneAlt, 390, 800, 'Жива версія сайту')}</div></section>
       <div class="end"><a class="btn" href="#roboty">Усі роботи</a><a class="btn" href="#kontakty">Написати нам</a>${next !== w ? `<a class="btn" href="#${next.id}">Далі: ${esc(next.title)}</a>` : ''}</div>`;
-    if (w.demo) $('open').onclick = () => { $('fullbox').innerHTML = `<iframe src="${w.demo}" title="${esc(w.title)}"></iframe>`; $('full').showModal(); history.pushState({ full: 1 }, ''); };
+    if (w.demo) $('open').onclick = () => { $('fullbox').innerHTML = `<iframe src="${w.demo}" title="${esc(w.title)}"></iframe>`; $('full').showModal(); history.pushState({ full: 1 }, '');
+      /* Esc усередині живої версії теж її закриває, якщо там не відкрито власне вікно */
+      const f = $('fullbox').firstChild;
+      f.onload = () => { try { const d = f.contentDocument; d.addEventListener('keydown', e => e.key === 'Escape' && !d.querySelector('dialog[open]') && $('full').close(), true); } catch {} };
+    };
   }
   /* Команда й контакти */
-  $('coders').innerHTML = TEAM.code.map(n => `<li><b>${esc(n)}</b></li>`).join('');
-  $('others').innerHTML = TEAM.rest.map(([n, r]) => `<li><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join('');
+  $('coders').innerHTML = TEAM.map(n => `<li><b>${esc(n)}</b></li>`).join('');
   $('ways').innerHTML = CONTACTS.map(([n, text, url]) => url
     ? `<li><a href="${esc(url)}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><b>${esc(n)}</b><span>${esc(text)}</span></a></li>`
     : `<li class="soon"><b>${esc(n)}</b><span>тут буде адреса</span></li>`).join('');
